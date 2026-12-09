@@ -64,6 +64,8 @@ def main() -> int:
     parser.add_argument("--no-gate", action="store_true")
     parser.add_argument("--speed", type=float, default=1.0,
                         help="log replay speed; 1.0 is real time")
+    parser.add_argument("--save", type=Path, default=None,
+                        help="save the last plot as PNG/PDF")
     args = parser.parse_args()
     if args.port is None and args.log is None:
         parser.error("give --port or --log")
@@ -152,6 +154,10 @@ def main() -> int:
         if detector is not None:
             detector.close()
         plt.ioff()
+        if args.save is not None:
+            args.save.parent.mkdir(parents=True, exist_ok=True)
+            fig.savefig(args.save, dpi=160)
+            print(f"saved {args.save}")
         print(f"frames={frames}, elapsed={time.time() - started:.1f}s")
     return 0
 

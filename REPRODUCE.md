@@ -90,8 +90,8 @@ python src/eval_gate_132.py \
 |---|---:|---:|
 | 空房事件/小时 | 0.96 | 1.77 |
 | 金属子组事件/小时 | 2.24 | 7.82 |
-| 金属正状态比例 | 0.999 | 0.024 |
-| 人体正状态比例 | 0.9218 | 0.9218 |
+| 金属组判为有人占比 | 99.9% | 2.4% |
+| 人体组判为有人占比 | 92.18% | 92.18% |
 | 静态空房事件/小时 | 1.34 | 1.34 |
 
 加上 `--features 132,152` 会同时评估全特征方案，约多花一倍时间。
@@ -133,6 +133,8 @@ macOS 的串口一般是 `/dev/tty.usbserial-*` 或 `/dev/tty.SLAB_USBtoUART`；
 ```bash
 python src/live_waveform.py --port /dev/tty.usbserial-XXXX --baudrate 921600
 ```
+
+加 `--save waveform.png` 可以把当前画面保存成图片；没有硬件时用 `--log` 回放日志也能画。
 
 默认画最近 10 秒、6 个子载波的幅度。加 `--bundle results/final/model132.joblib` 会在标题里同时显示当前存在值和有人/无人状态。
 
