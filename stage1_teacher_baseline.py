@@ -63,8 +63,8 @@ from csi_baseline import infer_label, parse_csi_line, recording_group  # noqa: E
 
 DATASET = Path(os.environ.get(
     "CSI_DATASET", str(BASE.parent / "数据集/发出给高校学生")))
-CACHE = BASE / "results/baseline/teacher41.npz"
-OUTPUT = BASE / "results/baseline/teacher_baseline_result.json"
+CACHE = BASE / "results/baseline/teacher_baseline/teacher41.npz"
+OUTPUT = BASE / "results/baseline/teacher_baseline/teacher_baseline_result.json"
 
 
 def discover_logs(root: Path) -> list[Path]:

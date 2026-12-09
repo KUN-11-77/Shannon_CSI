@@ -24,7 +24,7 @@ def main() -> int:
     parser.add_argument("--reference", type=Path,
                         default=BASE / "results/baseline/teacher_extended/features120_4000.npz")
     parser.add_argument("--teacher", type=Path,
-                        default=BASE / "results/baseline/teacher41.npz")
+                        default=BASE / "results/baseline/teacher_baseline/teacher41.npz")
     parser.add_argument("--output", type=Path,
                         default=BASE / "results/features128_4000.npz")
     args = parser.parse_args()

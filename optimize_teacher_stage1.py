@@ -21,7 +21,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
 BASE = Path(__file__).resolve().parent
-DEFAULT_CACHE = BASE / "results/baseline/teacher41_rebuilt.npz"
+DEFAULT_CACHE = BASE / "results/baseline/teacher_baseline/teacher41_rebuilt.npz"
 DEFAULT_OUTPUT = BASE / "results/baseline/optimization_stage1/results.json"
 
 

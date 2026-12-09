@@ -142,6 +142,7 @@ python src/live_presence.py --bundle results/final/model152.joblib \
 ## 6. 报告
 
 ```bash
+python src/build_report_assets.py   # 从 results/ 的 JSON 重新生成图和表
 cd report
 xelatex main.tex
 xelatex main.tex
