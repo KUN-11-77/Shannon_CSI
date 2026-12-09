@@ -101,6 +101,9 @@ def parse_columns(spec: str | None) -> list[tuple[int, int]] | None:
 def select_columns(x: np.ndarray, spans: list[tuple[int, int]] | None) -> np.ndarray:
     if spans is None:
         return x
+    for a, b in spans:
+        if a < 0 or b > x.shape[1] or a >= b:
+            raise ValueError(f"column span {a}:{b} outside cache with {x.shape[1]} columns")
     return np.concatenate([x[:, a:b] for a, b in spans], axis=1)
 
 

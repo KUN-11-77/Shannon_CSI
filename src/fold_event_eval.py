@@ -58,6 +58,11 @@ def main() -> int:
                  for part in args.columns.split(",")]
     with np.load(args.cache, allow_pickle=True) as data:
         if spans:
+            limit = data["x"].shape[1]
+            for a, b in spans:
+                if a < 0 or b > limit or a >= b:
+                    raise ValueError(
+                        f"columns {a}:{b} outside cache with {limit} columns")
             x_all = np.concatenate([data["x"][:, a:b] for a, b in spans],
                                    axis=1).astype(np.float32)
         else:

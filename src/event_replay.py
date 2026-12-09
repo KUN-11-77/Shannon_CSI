@@ -87,6 +87,11 @@ def main() -> int:
         if layout:
             spans = [tuple(int(v) for v in part.split(":"))
                      for part in layout.split(",")]
+            limit = data["x"].shape[1]
+            for a, b in spans:
+                if a < 0 or b > limit or a >= b:
+                    raise ValueError(
+                        f"bundle expects columns {a}:{b} but cache has {limit}")
             x = np.concatenate([data["x"][:, a:b] for a, b in spans],
                                axis=1).astype(np.float32)
         else:
