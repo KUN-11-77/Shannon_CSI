@@ -161,6 +161,7 @@ def main() -> int:
     parser.add_argument("--train-cap", type=int, default=0,
                         help="max stratified training windows per fit; 0 = all")
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
 
     if args.reuse and args.cache.exists():
@@ -229,8 +230,8 @@ def main() -> int:
         "features_note": "38 variance + 3 global stats = 41 dims",
         "backend": used,
     }
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 

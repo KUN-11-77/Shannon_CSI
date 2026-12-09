@@ -116,10 +116,7 @@ class Detector:
         raw = float(self.model.decision_function(feat.reshape(1, -1))[0])
         val = self.value(raw)
         if self.gate_on:
-            self.state = 0
-            self.above = 0
-            self.below = 0
-            return raw, val, 0
+            val = 0.0
         if val >= self.enter_thr:
             self.above += 1
             self.below = 0

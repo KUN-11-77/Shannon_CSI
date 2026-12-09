@@ -26,7 +26,7 @@ from optimize_teacher_stage1 import select_windows  # noqa: E402
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path,
-                        default=BASE / "results_legacy/teacher_extended/features120_4000.npz")
+                        default=BASE / "results/features128_4000.npz")
     parser.add_argument("--feature-count", type=int, default=120)
     parser.add_argument("--windows-per-file", type=int, default=160,
                         help="0 uses every window in the cache")

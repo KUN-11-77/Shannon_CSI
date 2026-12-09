@@ -58,8 +58,9 @@ python src/diag_longwindow.py --all-logs --workers 8 --max-frames 0 \
 ## 4. 训练与评估
 
 ```bash
-# 课程基线（41 维 SVM），快速冒烟；去掉这两个参数跑全量
-python stage1_teacher_baseline.py --max-logs 4 --max-frames 3000
+# 课程基线（41 维 SVM），快速冒烟（写到 /tmp，避免覆盖仓库里的完整结果）
+python stage1_teacher_baseline.py --max-logs 4 --max-frames 3000 \
+  --cache /tmp/teacher41_smoke.npz --output /tmp/teacher_baseline_smoke.json
 
 # 按组五折模型筛选（120 维基线）
 # 按组五折模型筛选（120 维基线）
@@ -84,9 +85,43 @@ python src/eval_extra.py
 # 相位消融
 python src/eval_phase.py
 
+# 困难场景时域适配（生成 0.4%/99.5%/98.84%）
+python src/hard_case_stage1.py
+
+# 课程随机 8:2 复核（120 维）
+python src/random_split_check.py --cache results/features128_4000.npz \
+  --feature-count 120 --windows-per-file 0 --output results/random_split_120_all.json
+python src/random_split_check.py --cache results/features128_4000.npz \
+  --feature-count 120 --windows-per-file 160 --output results/random_split_120_160.json
+
+# 按组留出事件评估（120 维与 152 维）
+python src/fold_event_eval.py --cache results/features128_all.npz \
+  --feature-count 120 --train-windows 50000 --enter-quantile 0.999 \
+  --exit-quantile 0.99 --enter-count 8 --exit-count 15 \
+  --output results/fold_event_eval_strict.json
+python src/fold_event_eval.py --cache results/features160_all.npz \
+  --columns "0:120,128:160" --feature-count 152 --train-windows 50000 \
+  --enter-quantile 0.999 --exit-quantile 0.99 --enter-count 8 --exit-count 15 \
+  --output results/fold_event_eval_152.json
+
 # 周期门控的正式 5 折事件评估
 python src/eval_periodic_gate_all.py
 ```
+
+### 3.1 课程协议缓存（可选）
+
+如果要复现课程随机 8:2 的 120 维口径，先生成 4000 帧参考缓存，再切出 128 维子集：
+
+```bash
+python build_teacher_extended_features.py --max-frames 4000 --feature-count 120 \
+  --output results/baseline/teacher_extended/features120_4000.npz
+python stage1_teacher_baseline.py   # 生成 results/baseline/teacher41.npz
+python src/make_4000_subset.py \
+  --reference results/baseline/teacher_extended/features120_4000.npz \
+  --teacher results/baseline/teacher41.npz
+```
+
+之后 `src/eval_models.py --cache results/features128_4000.npz` 就可以直接跑。
 
 ## 5. 回放与演示
 

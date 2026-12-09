@@ -152,7 +152,7 @@ def main() -> int:
         "per_log": [{"file": r[1], "windows": r[2], "frames": r[3]} for r in results],
     }
     if args.verify_file is not None:
-        ref = BASE / "results_legacy/teacher_baseline/teacher41.npz"
+        ref = BASE / "results/baseline/teacher41.npz"
         with np.load(parts[0], allow_pickle=True) as new, np.load(ref, allow_pickle=True) as old:
             mask = old["files"] == str(args.verify_file)
             old_x = old["x"][mask]

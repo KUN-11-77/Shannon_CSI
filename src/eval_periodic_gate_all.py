@@ -19,7 +19,7 @@ import numpy as np
 
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
-from optimize_teacher_stage1 import group_splits, metrics  # noqa: E402
+from optimize_teacher_stage1 import group_splits  # noqa: E402
 from src.train_final import (  # noqa: E402
     balanced_groups, make_model, value_of)
 from src.learning_curve import nested_sample  # noqa: E402

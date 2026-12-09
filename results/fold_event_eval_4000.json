@@ -1,6 +1,6 @@
 {
   "summary": {
-    "cache": "results_legacy/teacher_extended/features120_4000.npz",
+    "cache": "results/baseline/teacher_extended/features120_4000.npz",
     "model": "logreg",
     "C": 0.01,
     "gamma": 0.001,

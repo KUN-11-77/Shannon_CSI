@@ -1,6 +1,6 @@
 {
   "protocol": "stratified random 8:2 (course protocol), seed 42",
-  "cache": "results_legacy/teacher_extended/features120_4000.npz",
+  "cache": "results/baseline/teacher_extended/features120_4000.npz",
   "feature_count": 120,
   "windows_per_file": 160,
   "model": "logreg",

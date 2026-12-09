@@ -1,0 +1,3250 @@
+{
+  "protocol": "nested stratified group CV; each condition/board pair stays together",
+  "cache": "results/baseline/teacher_extended/features120_4000.npz",
+  "source_windows": 228920,
+  "source_files": 59,
+  "sample_windows": 9440,
+  "sample_groups": 29,
+  "windows_per_file": 160,
+  "grid": "expanded",
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "feature_count": 120,
+  "baseline_model": "unscaled RBF SVM C=32 gamma=2 (sklearn LIBSVM)",
+  "tuned_model": "StandardScaler + RBF SVM; group-macro BA selects C/gamma",
+  "summary": {
+    "baseline": {
+      "window_accuracy": 0.7832670454545454,
+      "window_balanced_accuracy": 0.7407552083333333,
+      "group_macro_balanced_accuracy": 0.7463541666666667,
+      "group_majority_accuracy": 0.8266666666666668
+    },
+    "tuned": {
+      "window_accuracy": 0.9071685606060604,
+      "window_balanced_accuracy": 0.9079575892857144,
+      "group_macro_balanced_accuracy": 0.9023177083333334,
+      "group_majority_accuracy": 0.9333333333333332
+    }
+  },
+  "final_choice_for_later_fit": {
+    "C": 10.0,
+    "gamma": 0.0001,
+    "group_macro_ba": 0.8779513888888889
+  },
+  "final_selection_trials": [
+    {
+      "C": 0.1,
+      "gamma": 0.0001,
+      "group_macro_ba": 0.5298115079365079
+    },
+    {
+      "C": 0.1,
+      "gamma": 0.0003,
+      "group_macro_ba": 0.7064484126984126
+    },
+    {
+      "C": 0.1,
+      "gamma": 0.001,
+      "group_macro_ba": 0.8471323164682539
+    },
+    {
+      "C": 0.1,
+      "gamma": 0.003,
+      "group_macro_ba": 0.8608909970238096
+    },
+    {
+      "C": 0.1,
+      "gamma": 0.01,
+      "group_macro_ba": 0.7765624999999999
+    },
+    {
+      "C": 0.1,
+      "gamma": 0.03,
+      "group_macro_ba": 0.6396515376984128
+    },
+    {
+      "C": 0.1,
+      "gamma": 0.1,
+      "group_macro_ba": 0.5383060515873016
+    },
+    {
+      "C": 0.1,
+      "gamma": "scale",
+      "group_macro_ba": 0.7901196676587302
+    },
+    {
+      "C": 0.3,
+      "gamma": 0.0001,
+      "group_macro_ba": 0.7071738591269842
+    },
+    {
+      "C": 0.3,
+      "gamma": 0.0003,
+      "group_macro_ba": 0.8507037450396826
+    },
+    {
+      "C": 0.3,
+      "gamma": 0.001,
+      "group_macro_ba": 0.8613808283730159
+    },
+    {
+      "C": 0.3,
+      "gamma": 0.003,
+      "group_macro_ba": 0.836954365079365
+    },
+    {
+      "C": 0.3,
+      "gamma": 0.01,
+      "group_macro_ba": 0.7469277033730158
+    },
+    {
+      "C": 0.3,
+      "gamma": 0.03,
+      "group_macro_ba": 0.6105282738095238
+    },
+    {
+      "C": 0.3,
+      "gamma": 0.1,
+      "group_macro_ba": 0.5050595238095238
+    },
+    {
+      "C": 0.3,
+      "gamma": "scale",
+      "group_macro_ba": 0.751850818452381
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.0001,
+      "group_macro_ba": 0.8543433779761905
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.0003,
+      "group_macro_ba": 0.870005580357143
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.001,
+      "group_macro_ba": 0.8490699404761904
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.003,
+      "group_macro_ba": 0.7858661954365078
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.01,
+      "group_macro_ba": 0.7301246279761905
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.03,
+      "group_macro_ba": 0.5735119047619048
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.1,
+      "group_macro_ba": 0.5007688492063492
+    },
+    {
+      "C": 1.0,
+      "gamma": "scale",
+      "group_macro_ba": 0.7392361111111111
+    },
+    {
+      "C": 3.0,
+      "gamma": 0.0001,
+      "group_macro_ba": 0.8727027529761905
+    },
+    {
+      "C": 3.0,
+      "gamma": 0.0003,
+      "group_macro_ba": 0.8737754216269842
+    },
+    {
+      "C": 3.0,
+      "gamma": 0.001,
+      "group_macro_ba": 0.8010788690476192
+    },
+    {
+      "C": 3.0,
+      "gamma": 0.003,
+      "group_macro_ba": 0.7701140873015874
+    },
+    {
+      "C": 3.0,
+      "gamma": 0.01,
+      "group_macro_ba": 0.6860336061507937
+    },
+    {
+      "C": 3.0,
+      "gamma": 0.03,
+      "group_macro_ba": 0.529092261904762
+    },
+    {
+      "C": 3.0,
+      "gamma": 0.1,
+      "group_macro_ba": 0.4994047619047619
+    },
+    {
+      "C": 3.0,
+      "gamma": "scale",
+      "group_macro_ba": 0.7116288442460318
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.0001,
+      "group_macro_ba": 0.8779513888888889
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.0003,
+      "group_macro_ba": 0.8150111607142857
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.001,
+      "group_macro_ba": 0.7816499255952382
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.003,
+      "group_macro_ba": 0.7607142857142858
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.01,
+      "group_macro_ba": 0.6124472966269842
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.03,
+      "group_macro_ba": 0.5221664186507937
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.1,
+      "group_macro_ba": 0.49563492063492065
+    },
+    {
+      "C": 10.0,
+      "gamma": "scale",
+      "group_macro_ba": 0.6426928323412698
+    },
+    {
+      "C": 30.0,
+      "gamma": 0.0001,
+      "group_macro_ba": 0.8244109623015873
+    },
+    {
+      "C": 30.0,
+      "gamma": 0.0003,
+      "group_macro_ba": 0.7997860863095237
+    },
+    {
+      "C": 30.0,
+      "gamma": 0.001,
+      "group_macro_ba": 0.7700923859126986
+    },
+    {
+      "C": 30.0,
+      "gamma": 0.003,
+      "group_macro_ba": 0.7335720486111111
+    },
+    {
+      "C": 30.0,
+      "gamma": 0.01,
+      "group_macro_ba": 0.5959635416666665
+    },
+    {
+      "C": 30.0,
+      "gamma": 0.03,
+      "group_macro_ba": 0.5249937996031746
+    },
+    {
+      "C": 30.0,
+      "gamma": 0.1,
+      "group_macro_ba": 0.49528769841269843
+    },
+    {
+      "C": 30.0,
+      "gamma": "scale",
+      "group_macro_ba": 0.6155474950396825
+    }
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "train_groups": 23,
+      "test_groups": 6,
+      "baseline": {
+        "window_accuracy": 0.8854166666666666,
+        "window_balanced_accuracy": 0.8304687500000001,
+        "group_macro_balanced_accuracy": 0.83046875,
+        "group_majority_accuracy": 1.0,
+        "per_group": [
+          {
+            "group": "公寓场景/公寓场景_APSTA间距一堵墙_无人_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 0.740625,
+            "majority_correct": true
+          },
+          {
+            "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在AP侧活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          },
+          {
+            "group": "公寓场景/公寓场景_APSTA间距木柜_无人_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 0.590625,
+            "majority_correct": true
+          },
+          {
+            "group": "公寓场景/公寓场景_APSTA间距木柜_活动人员_在AP侧活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          },
+          {
+            "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近AP_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          },
+          {
+            "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近STA_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.98125,
+            "majority_correct": true
+          }
+        ]
+      },
+      "best": {
+        "C": 30.0,
+        "gamma": 0.0001,
+        "inner_group_macro_ba": 0.8441059027777778,
+        "inner_fold_scores": [
+          0.859375,
+          0.8661458333333334,
+          0.8067968750000001
+        ]
+      },
+      "tuned": {
+        "window_accuracy": 0.9864583333333333,
+        "window_balanced_accuracy": 0.9875,
+        "group_macro_balanced_accuracy": 0.9875,
+        "group_majority_accuracy": 1.0,
+        "per_group": [
+          {
+            "group": "公寓场景/公寓场景_APSTA间距一堵墙_无人_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 0.996875,
+            "majority_correct": true
+          },
+          {
+            "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在AP侧活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.971875,
+            "majority_correct": true
+          },
+          {
+            "group": "公寓场景/公寓场景_APSTA间距木柜_无人_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 0.984375,
+            "majority_correct": true
+          },
+          {
+            "group": "公寓场景/公寓场景_APSTA间距木柜_活动人员_在AP侧活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          },
+          {
+            "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近AP_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.99375,
+            "majority_correct": true
+          },
+          {
+            "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近STA_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.971875,
+            "majority_correct": true
+          }
+        ]
+      },
+      "trials": [
+        {
+          "C": 0.1,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.5096875,
+          "inner_fold_scores": [
+            0.5,
+            0.5290625,
+            0.5
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.6896354166666668,
+          "inner_fold_scores": [
+            0.7175,
+            0.5987500000000001,
+            0.75265625
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8044097222222222,
+          "inner_fold_scores": [
+            0.77,
+            0.8519791666666667,
+            0.79125
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.8169357638888889,
+          "inner_fold_scores": [
+            0.8196875,
+            0.8338541666666667,
+            0.797265625
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.798515625,
+          "inner_fold_scores": [
+            0.8496874999999999,
+            0.8296874999999999,
+            0.7161718749999999
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6696614583333332,
+          "inner_fold_scores": [
+            0.7213541666666666,
+            0.7505208333333333,
+            0.537109375
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5476041666666667,
+          "inner_fold_scores": [
+            0.551875,
+            0.595,
+            0.4959375
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.811484375,
+          "inner_fold_scores": [
+            0.8455208333333334,
+            0.8538541666666666,
+            0.735078125
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.6917013888888889,
+          "inner_fold_scores": [
+            0.7203124999999999,
+            0.5994791666666667,
+            0.7553125
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.8024913194444444,
+          "inner_fold_scores": [
+            0.7634375,
+            0.8533333333333333,
+            0.790703125
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8171267361111111,
+          "inner_fold_scores": [
+            0.8184374999999999,
+            0.8352083333333333,
+            0.797734375
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.8245920138888888,
+          "inner_fold_scores": [
+            0.8515625,
+            0.8291666666666667,
+            0.793046875
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7942274305555556,
+          "inner_fold_scores": [
+            0.8622916666666667,
+            0.8521875,
+            0.668203125
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6387413194444445,
+          "inner_fold_scores": [
+            0.6634375,
+            0.7467708333333334,
+            0.5060156250000001
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5349652777777778,
+          "inner_fold_scores": [
+            0.5407291666666667,
+            0.5679166666666666,
+            0.49625
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.803125,
+          "inner_fold_scores": [
+            0.8674999999999999,
+            0.860625,
+            0.68125
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.8000434027777779,
+          "inner_fold_scores": [
+            0.769375,
+            0.8408333333333333,
+            0.789921875
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.8205381944444444,
+          "inner_fold_scores": [
+            0.815,
+            0.8527083333333333,
+            0.7939062499999999
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8298263888888888,
+          "inner_fold_scores": [
+            0.849375,
+            0.8344791666666667,
+            0.8056249999999999
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.8142534722222222,
+          "inner_fold_scores": [
+            0.8736458333333333,
+            0.8377083333333334,
+            0.73140625
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7585850694444445,
+          "inner_fold_scores": [
+            0.8119791666666667,
+            0.8435416666666666,
+            0.620234375
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.606796875,
+          "inner_fold_scores": [
+            0.5760416666666667,
+            0.7445833333333334,
+            0.49976562500000005
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5262847222222222,
+          "inner_fold_scores": [
+            0.5161458333333333,
+            0.5664583333333333,
+            0.49625
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.7825086805555556,
+          "inner_fold_scores": [
+            0.8588541666666667,
+            0.8484375,
+            0.640234375
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.824375,
+          "inner_fold_scores": [
+            0.8115625,
+            0.865,
+            0.7965625
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.8349826388888889,
+          "inner_fold_scores": [
+            0.8425,
+            0.8591666666666666,
+            0.8032812500000001
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8321961805555556,
+          "inner_fold_scores": [
+            0.8723958333333333,
+            0.8330208333333333,
+            0.7911718750000001
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.8010156250000001,
+          "inner_fold_scores": [
+            0.8786458333333333,
+            0.8422916666666667,
+            0.682109375
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7070399305555556,
+          "inner_fold_scores": [
+            0.7632291666666666,
+            0.834375,
+            0.523515625
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.5631770833333333,
+          "inner_fold_scores": [
+            0.5313541666666668,
+            0.6614583333333334,
+            0.49671875
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5202777777777777,
+          "inner_fold_scores": [
+            0.4979166666666667,
+            0.5660416666666667,
+            0.496875
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.7320486111111112,
+          "inner_fold_scores": [
+            0.7934375,
+            0.8455208333333333,
+            0.5571875000000001
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.8372482638888888,
+          "inner_fold_scores": [
+            0.8396874999999999,
+            0.8726041666666666,
+            0.7994531250000001
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.8409375,
+          "inner_fold_scores": [
+            0.86625,
+            0.85,
+            0.8065625
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8170052083333333,
+          "inner_fold_scores": [
+            0.8642708333333333,
+            0.8413541666666666,
+            0.745390625
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.7744010416666667,
+          "inner_fold_scores": [
+            0.8400000000000001,
+            0.848125,
+            0.6350781249999999
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.6524131944444445,
+          "inner_fold_scores": [
+            0.6601041666666667,
+            0.7979166666666666,
+            0.49921875
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.5249826388888889,
+          "inner_fold_scores": [
+            0.5146875,
+            0.5629166666666666,
+            0.49734375000000003
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5175,
+          "inner_fold_scores": [
+            0.4883333333333333,
+            0.5663541666666667,
+            0.49781250000000005
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.6721701388888889,
+          "inner_fold_scores": [
+            0.6980208333333333,
+            0.8161458333333333,
+            0.50234375
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.8441059027777778,
+          "inner_fold_scores": [
+            0.859375,
+            0.8661458333333334,
+            0.8067968750000001
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.8351128472222221,
+          "inner_fold_scores": [
+            0.8616666666666667,
+            0.85625,
+            0.7874218749999999
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.7847395833333334,
+          "inner_fold_scores": [
+            0.8371875,
+            0.8459375,
+            0.67109375
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.7420486111111111,
+          "inner_fold_scores": [
+            0.809375,
+            0.8420833333333333,
+            0.5746875
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.6228993055555555,
+          "inner_fold_scores": [
+            0.6576041666666667,
+            0.7115625000000001,
+            0.49953125
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.5232986111111112,
+          "inner_fold_scores": [
+            0.5084375000000001,
+            0.5645833333333333,
+            0.496875
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5141319444444444,
+          "inner_fold_scores": [
+            0.4878125,
+            0.5570833333333334,
+            0.49750000000000005
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.6413194444444444,
+          "inner_fold_scores": [
+            0.6739583333333333,
+            0.75,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "train_groups": 23,
+      "test_groups": 6,
+      "baseline": {
+        "window_accuracy": 0.9104166666666667,
+        "window_balanced_accuracy": 0.8921875,
+        "group_macro_balanced_accuracy": 0.8921875,
+        "group_majority_accuracy": 1.0,
+        "per_group": [
+          {
+            "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在STA侧活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          },
+          {
+            "group": "小会议室场景/小会议室_APSTA间距2米_无人_未加干扰_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 0.675,
+            "majority_correct": true
+          },
+          {
+            "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1_在1.5米外活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.975,
+            "majority_correct": true
+          },
+          {
+            "group": "穿墙场景/exist_厚墙STA_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.984375,
+            "majority_correct": true
+          },
+          {
+            "group": "穿墙场景/exist_穿门_室内STA_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.828125,
+            "majority_correct": true
+          },
+          {
+            "group": "穿墙场景/none_穿门无人_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          }
+        ]
+      },
+      "best": {
+        "C": 10.0,
+        "gamma": 0.0001,
+        "inner_group_macro_ba": 0.8910416666666666,
+        "inner_fold_scores": [
+          0.88328125,
+          0.8046875,
+          0.98515625
+        ]
+      },
+      "tuned": {
+        "window_accuracy": 0.9130208333333333,
+        "window_balanced_accuracy": 0.933984375,
+        "group_macro_balanced_accuracy": 0.9339843749999999,
+        "group_majority_accuracy": 1.0,
+        "per_group": [
+          {
+            "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在STA侧活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.9875,
+            "majority_correct": true
+          },
+          {
+            "group": "小会议室场景/小会议室_APSTA间距2米_无人_未加干扰_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 0.99375,
+            "majority_correct": true
+          },
+          {
+            "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1_在1.5米外活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.75625,
+            "majority_correct": true
+          },
+          {
+            "group": "穿墙场景/exist_厚墙STA_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.934375,
+            "majority_correct": true
+          },
+          {
+            "group": "穿墙场景/exist_穿门_室内STA_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.80625,
+            "majority_correct": true
+          },
+          {
+            "group": "穿墙场景/none_穿门无人_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          }
+        ]
+      },
+      "trials": [
+        {
+          "C": 0.1,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.521701388888889,
+          "inner_fold_scores": [
+            0.5,
+            0.5682291666666667,
+            0.49687499999999996
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.7268402777777778,
+          "inner_fold_scores": [
+            0.58515625,
+            0.7711458333333333,
+            0.82421875
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.844201388888889,
+          "inner_fold_scores": [
+            0.8769791666666668,
+            0.7746875,
+            0.8809375
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.88265625,
+          "inner_fold_scores": [
+            0.875,
+            0.786875,
+            0.98609375
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.8340451388888889,
+          "inner_fold_scores": [
+            0.7219791666666667,
+            0.8,
+            0.9801562500000001
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.7323784722222223,
+          "inner_fold_scores": [
+            0.49942708333333335,
+            0.7861458333333333,
+            0.9115625
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.6141493055555555,
+          "inner_fold_scores": [
+            0.4146875,
+            0.5547916666666667,
+            0.87296875
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.8488541666666668,
+          "inner_fold_scores": [
+            0.7638541666666666,
+            0.8005208333333333,
+            0.9821875
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.7433333333333333,
+          "inner_fold_scores": [
+            0.6268229166666667,
+            0.7730208333333333,
+            0.8301562499999999
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.8442361111111111,
+          "inner_fold_scores": [
+            0.87578125,
+            0.7783333333333333,
+            0.8785937500000001
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8847916666666666,
+          "inner_fold_scores": [
+            0.8838020833333333,
+            0.7851041666666667,
+            0.98546875
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.8831770833333333,
+          "inner_fold_scores": [
+            0.8596874999999999,
+            0.8021875,
+            0.9876562499999999
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.8026041666666667,
+          "inner_fold_scores": [
+            0.63765625,
+            0.8115625,
+            0.95859375
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6943229166666667,
+          "inner_fold_scores": [
+            0.4609895833333334,
+            0.7082291666666666,
+            0.9137500000000001
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.6086805555555556,
+          "inner_fold_scores": [
+            0.415625,
+            0.5516666666666667,
+            0.85875
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.821232638888889,
+          "inner_fold_scores": [
+            0.6801041666666667,
+            0.8125,
+            0.9710937500000001
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.8451215277777777,
+          "inner_fold_scores": [
+            0.8764062499999999,
+            0.7783333333333333,
+            0.880625
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.886875,
+          "inner_fold_scores": [
+            0.8871354166666667,
+            0.7895833333333333,
+            0.98390625
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8864062500000002,
+          "inner_fold_scores": [
+            0.8762500000000001,
+            0.7962500000000001,
+            0.9867187500000001
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.8505902777777777,
+          "inner_fold_scores": [
+            0.7609895833333333,
+            0.8053125000000001,
+            0.98546875
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7626215277777778,
+          "inner_fold_scores": [
+            0.5987500000000001,
+            0.7514583333333333,
+            0.9376562500000001
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6834548611111111,
+          "inner_fold_scores": [
+            0.43187499999999995,
+            0.7048958333333334,
+            0.91359375
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5913715277777778,
+          "inner_fold_scores": [
+            0.41624999999999995,
+            0.5536458333333334,
+            0.80421875
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.7855902777777778,
+          "inner_fold_scores": [
+            0.6141145833333335,
+            0.7975000000000001,
+            0.9451562499999999
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.8870138888888889,
+          "inner_fold_scores": [
+            0.8872395833333333,
+            0.7895833333333333,
+            0.9842187499999999
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.8904340277777778,
+          "inner_fold_scores": [
+            0.8839583333333334,
+            0.8018749999999999,
+            0.98546875
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8675868055555555,
+          "inner_fold_scores": [
+            0.8107291666666666,
+            0.8065625000000001,
+            0.98546875
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.813923611111111,
+          "inner_fold_scores": [
+            0.6836979166666666,
+            0.7963541666666667,
+            0.96171875
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7417881944444445,
+          "inner_fold_scores": [
+            0.5610416666666667,
+            0.7241666666666666,
+            0.94015625
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6771354166666667,
+          "inner_fold_scores": [
+            0.42953125,
+            0.704375,
+            0.8975
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5860243055555555,
+          "inner_fold_scores": [
+            0.41624999999999995,
+            0.5541666666666667,
+            0.78765625
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.7484548611111111,
+          "inner_fold_scores": [
+            0.5790104166666666,
+            0.7279166666666668,
+            0.9384375
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.8910416666666666,
+          "inner_fold_scores": [
+            0.88328125,
+            0.8046875,
+            0.98515625
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.8761111111111112,
+          "inner_fold_scores": [
+            0.8231250000000001,
+            0.8214583333333334,
+            0.9837499999999999
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8258506944444445,
+          "inner_fold_scores": [
+            0.7077083333333334,
+            0.80625,
+            0.96359375
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.7731770833333332,
+          "inner_fold_scores": [
+            0.6404687499999999,
+            0.7278125,
+            0.9512499999999999
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7277951388888889,
+          "inner_fold_scores": [
+            0.538125,
+            0.7163541666666666,
+            0.92890625
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6628124999999999,
+          "inner_fold_scores": [
+            0.425625,
+            0.704375,
+            0.8584375
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5812152777777778,
+          "inner_fold_scores": [
+            0.415625,
+            0.5520833333333334,
+            0.7759375000000001
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.7396354166666667,
+          "inner_fold_scores": [
+            0.5585416666666667,
+            0.7183333333333333,
+            0.9420312499999999
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.8807812500000001,
+          "inner_fold_scores": [
+            0.83171875,
+            0.8274999999999999,
+            0.983125
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.8323611111111111,
+          "inner_fold_scores": [
+            0.7147916666666667,
+            0.8279166666666666,
+            0.954375
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.7883333333333334,
+          "inner_fold_scores": [
+            0.6852083333333334,
+            0.7457291666666666,
+            0.9340625
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.7590798611111111,
+          "inner_fold_scores": [
+            0.6245833333333333,
+            0.7215625,
+            0.9310937499999999
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7300347222222223,
+          "inner_fold_scores": [
+            0.53375,
+            0.7185416666666667,
+            0.9378124999999999
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6473784722222223,
+          "inner_fold_scores": [
+            0.4269791666666667,
+            0.6984375,
+            0.81671875
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5788715277777778,
+          "inner_fold_scores": [
+            0.415625,
+            0.5520833333333334,
+            0.76890625
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.7336458333333334,
+          "inner_fold_scores": [
+            0.5527604166666666,
+            0.7167708333333334,
+            0.93140625
+          ]
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "train_groups": 23,
+      "test_groups": 6,
+      "baseline": {
+        "window_accuracy": 0.86875,
+        "window_balanced_accuracy": 0.833984375,
+        "group_macro_balanced_accuracy": 0.833984375,
+        "group_majority_accuracy": 0.8333333333333334,
+        "per_group": [
+          {
+            "group": "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在AP侧活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          },
+          {
+            "group": "公寓场景/公寓场景_APSTA间距二堵墙_无人_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 0.49375,
+            "majority_correct": false
+          },
+          {
+            "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在AP侧活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          },
+          {
+            "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在STA侧活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.996875,
+            "majority_correct": true
+          },
+          {
+            "group": "穿墙场景/exist_薄墙_AP侧_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.75625,
+            "majority_correct": true
+          },
+          {
+            "group": "穿墙场景/none_厚墙无人_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 0.965625,
+            "majority_correct": true
+          }
+        ]
+      },
+      "best": {
+        "C": 3.0,
+        "gamma": 0.001,
+        "inner_group_macro_ba": 0.8758854166666667,
+        "inner_fold_scores": [
+          0.8895833333333333,
+          0.9711979166666667,
+          0.766875
+        ]
+      },
+      "tuned": {
+        "window_accuracy": 0.940625,
+        "window_balanced_accuracy": 0.95546875,
+        "group_macro_balanced_accuracy": 0.95546875,
+        "group_majority_accuracy": 1.0,
+        "per_group": [
+          {
+            "group": "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在AP侧活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          },
+          {
+            "group": "公寓场景/公寓场景_APSTA间距二堵墙_无人_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          },
+          {
+            "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在AP侧活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.9625,
+            "majority_correct": true
+          },
+          {
+            "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在STA侧活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.984375,
+            "majority_correct": true
+          },
+          {
+            "group": "穿墙场景/exist_薄墙_AP侧_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.696875,
+            "majority_correct": true
+          },
+          {
+            "group": "穿墙场景/none_厚墙无人_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          }
+        ]
+      },
+      "trials": [
+        {
+          "C": 0.1,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.5655729166666666,
+          "inner_fold_scores": [
+            0.4996875,
+            0.5,
+            0.69703125
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.562951388888889,
+          "inner_fold_scores": [
+            0.5246875,
+            0.5010416666666667,
+            0.663125
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.7733333333333333,
+          "inner_fold_scores": [
+            0.6526041666666667,
+            0.9622395833333333,
+            0.70515625
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.8351041666666666,
+          "inner_fold_scores": [
+            0.8098958333333333,
+            0.9721354166666667,
+            0.7232812500000001
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.8061979166666666,
+          "inner_fold_scores": [
+            0.8994791666666666,
+            0.7900520833333333,
+            0.7290625
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.65984375,
+          "inner_fold_scores": [
+            0.6463541666666667,
+            0.6120833333333333,
+            0.72109375
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5405034722222223,
+          "inner_fold_scores": [
+            0.5614583333333334,
+            0.5755208333333334,
+            0.48453125
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.8255902777777777,
+          "inner_fold_scores": [
+            0.895,
+            0.8542708333333333,
+            0.7275
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.564236111111111,
+          "inner_fold_scores": [
+            0.5275000000000001,
+            0.5028645833333333,
+            0.66234375
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.7774652777777776,
+          "inner_fold_scores": [
+            0.6514583333333334,
+            0.9721875,
+            0.70875
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8188194444444443,
+          "inner_fold_scores": [
+            0.7591666666666667,
+            0.9724479166666666,
+            0.72484375
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.8682638888888888,
+          "inner_fold_scores": [
+            0.8953125,
+            0.9715104166666666,
+            0.7379687500000001
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7859375000000001,
+          "inner_fold_scores": [
+            0.8507291666666668,
+            0.7689583333333334,
+            0.7381249999999999
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6399826388888888,
+          "inner_fold_scores": [
+            0.6272916666666667,
+            0.6121875,
+            0.68046875
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5413368055555555,
+          "inner_fold_scores": [
+            0.5408333333333334,
+            0.5758333333333333,
+            0.50734375
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.8208854166666666,
+          "inner_fold_scores": [
+            0.8877083333333333,
+            0.8352604166666666,
+            0.7396874999999999
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.7786458333333334,
+          "inner_fold_scores": [
+            0.6517708333333333,
+            0.9736979166666667,
+            0.71046875
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.7906423611111112,
+          "inner_fold_scores": [
+            0.6754166666666667,
+            0.9708854166666667,
+            0.725625
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8660590277777779,
+          "inner_fold_scores": [
+            0.8747916666666667,
+            0.9732291666666666,
+            0.7501562500000001
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.8710069444444444,
+          "inner_fold_scores": [
+            0.8941666666666667,
+            0.9630729166666666,
+            0.75578125
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7410069444444444,
+          "inner_fold_scores": [
+            0.7436458333333333,
+            0.74734375,
+            0.7320312499999999
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6411111111111111,
+          "inner_fold_scores": [
+            0.6226041666666666,
+            0.6144791666666667,
+            0.68625
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5446180555555555,
+          "inner_fold_scores": [
+            0.5257291666666667,
+            0.579375,
+            0.5287499999999999
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.7698263888888889,
+          "inner_fold_scores": [
+            0.7535416666666668,
+            0.80984375,
+            0.74609375
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.7772916666666667,
+          "inner_fold_scores": [
+            0.6448958333333333,
+            0.9660416666666666,
+            0.7209375
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.8449826388888888,
+          "inner_fold_scores": [
+            0.8047916666666666,
+            0.9768749999999999,
+            0.7532812499999999
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8758854166666667,
+          "inner_fold_scores": [
+            0.8895833333333333,
+            0.9711979166666667,
+            0.766875
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.831111111111111,
+          "inner_fold_scores": [
+            0.7751041666666666,
+            0.9457291666666667,
+            0.7725
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7143750000000001,
+          "inner_fold_scores": [
+            0.6703125,
+            0.7378125,
+            0.7350000000000001
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6379513888888889,
+          "inner_fold_scores": [
+            0.6046875,
+            0.6369791666666667,
+            0.6721874999999999
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.553107638888889,
+          "inner_fold_scores": [
+            0.5228125,
+            0.5810416666666667,
+            0.5554687500000001
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.7394444444444445,
+          "inner_fold_scores": [
+            0.6992708333333333,
+            0.7737499999999999,
+            0.7453125
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.8173958333333333,
+          "inner_fold_scores": [
+            0.7230208333333333,
+            0.9744791666666667,
+            0.7546875
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.8601562499999998,
+          "inner_fold_scores": [
+            0.8333333333333333,
+            0.9763541666666666,
+            0.77078125
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8432118055555554,
+          "inner_fold_scores": [
+            0.7788541666666666,
+            0.96390625,
+            0.786875
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.8206076388888889,
+          "inner_fold_scores": [
+            0.7584375,
+            0.9165104166666667,
+            0.786875
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7183506944444445,
+          "inner_fold_scores": [
+            0.6532291666666666,
+            0.7752604166666667,
+            0.7265625
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6347222222222223,
+          "inner_fold_scores": [
+            0.5897916666666667,
+            0.6525000000000001,
+            0.661875
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5469097222222221,
+          "inner_fold_scores": [
+            0.5217708333333333,
+            0.5917708333333332,
+            0.5271874999999999
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.7212847222222222,
+          "inner_fold_scores": [
+            0.6580208333333334,
+            0.7786458333333333,
+            0.7271875
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.8559027777777777,
+          "inner_fold_scores": [
+            0.8052083333333333,
+            0.9765625,
+            0.7859375
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.8505902777777777,
+          "inner_fold_scores": [
+            0.7873958333333334,
+            0.97484375,
+            0.78953125
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8430902777777778,
+          "inner_fold_scores": [
+            0.7787499999999999,
+            0.9559895833333334,
+            0.79453125
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.8026909722222223,
+          "inner_fold_scores": [
+            0.7133333333333334,
+            0.9111458333333333,
+            0.7835937500000001
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7178819444444445,
+          "inner_fold_scores": [
+            0.6310416666666666,
+            0.8005729166666666,
+            0.72203125
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6394791666666667,
+          "inner_fold_scores": [
+            0.590625,
+            0.671875,
+            0.6559375000000001
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5503125000000001,
+          "inner_fold_scores": [
+            0.5217708333333333,
+            0.5957291666666668,
+            0.5334375
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.72546875,
+          "inner_fold_scores": [
+            0.6381249999999999,
+            0.81171875,
+            0.7265625
+          ]
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "train_groups": 23,
+      "test_groups": 6,
+      "baseline": {
+        "window_accuracy": 0.6022727272727273,
+        "window_balanced_accuracy": 0.49765624999999997,
+        "group_macro_balanced_accuracy": 0.453515625,
+        "group_majority_accuracy": 0.5,
+        "per_group": [
+          {
+            "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在中间房间活动_24G频段",
+            "label": 1,
+            "windows": 160,
+            "correct_fraction": 0.175,
+            "majority_correct": false
+          },
+          {
+            "group": "公寓场景/公寓场景_APSTA间距木柜_活动人员_在STA侧活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          },
+          {
+            "group": "小会议室场景/小会议室_APSTA间距2米_无人_加金属设备在LOS径附近转动_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 0.003125,
+            "majority_correct": false
+          },
+          {
+            "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近STA_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          },
+          {
+            "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近AP_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.996875,
+            "majority_correct": true
+          },
+          {
+            "group": "穿墙场景/none_薄墙无人_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 0.225,
+            "majority_correct": false
+          }
+        ]
+      },
+      "best": {
+        "C": 30.0,
+        "gamma": 0.0003,
+        "inner_group_macro_ba": 0.9002256944444444,
+        "inner_fold_scores": [
+          0.9338541666666667,
+          0.9879166666666667,
+          0.77890625
+        ]
+      },
+      "tuned": {
+        "window_accuracy": 0.7926136363636364,
+        "window_balanced_accuracy": 0.7597098214285714,
+        "group_macro_balanced_accuracy": 0.71484375,
+        "group_majority_accuracy": 0.6666666666666666,
+        "per_group": [
+          {
+            "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在中间房间活动_24G频段",
+            "label": 1,
+            "windows": 160,
+            "correct_fraction": 0.1625,
+            "majority_correct": false
+          },
+          {
+            "group": "公寓场景/公寓场景_APSTA间距木柜_活动人员_在STA侧活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          },
+          {
+            "group": "小会议室场景/小会议室_APSTA间距2米_无人_加金属设备在LOS径附近转动_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 0.28125,
+            "majority_correct": false
+          },
+          {
+            "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近STA_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          },
+          {
+            "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近AP_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          },
+          {
+            "group": "穿墙场景/none_薄墙无人_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 0.996875,
+            "majority_correct": true
+          }
+        ]
+      },
+      "trials": [
+        {
+          "C": 0.1,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.475078125,
+          "inner_fold_scores": [
+            0.5,
+            0.5,
+            0.425234375
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.669609375,
+          "inner_fold_scores": [
+            0.9204166666666668,
+            0.5492708333333333,
+            0.539140625
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.7687934027777777,
+          "inner_fold_scores": [
+            0.94,
+            0.5836458333333333,
+            0.782734375
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.7663888888888889,
+          "inner_fold_scores": [
+            0.903125,
+            0.7113541666666667,
+            0.6846875
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.8186024305555556,
+          "inner_fold_scores": [
+            0.8880208333333334,
+            0.9605208333333333,
+            0.6072656249999999
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.7520746527777779,
+          "inner_fold_scores": [
+            0.8759375,
+            0.9061458333333333,
+            0.474140625
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.6557638888888888,
+          "inner_fold_scores": [
+            0.7285416666666666,
+            0.7515624999999999,
+            0.48718749999999994
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.8272743055555556,
+          "inner_fold_scores": [
+            0.8914583333333332,
+            0.9742708333333333,
+            0.6160937500000001
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.6698350694444445,
+          "inner_fold_scores": [
+            0.9230208333333334,
+            0.551875,
+            0.534609375
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.7688194444444445,
+          "inner_fold_scores": [
+            0.9434375,
+            0.5842708333333333,
+            0.7787499999999999
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8320138888888889,
+          "inner_fold_scores": [
+            0.9372916666666666,
+            0.81375,
+            0.745
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.8698784722222221,
+          "inner_fold_scores": [
+            0.9033333333333333,
+            0.9948958333333333,
+            0.71140625
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.8330729166666667,
+          "inner_fold_scores": [
+            0.8921875,
+            0.9865625,
+            0.62046875
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.7177864583333333,
+          "inner_fold_scores": [
+            0.8723958333333334,
+            0.7985416666666667,
+            0.482421875
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.6451736111111112,
+          "inner_fold_scores": [
+            0.7311458333333334,
+            0.71375,
+            0.490625
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.8392968749999999,
+          "inner_fold_scores": [
+            0.8985416666666666,
+            0.9870833333333333,
+            0.6322656249999999
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.7683854166666667,
+          "inner_fold_scores": [
+            0.9460416666666667,
+            0.5886458333333333,
+            0.77046875
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.8350347222222222,
+          "inner_fold_scores": [
+            0.9400000000000001,
+            0.8207291666666667,
+            0.744375
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8882899305555556,
+          "inner_fold_scores": [
+            0.9157291666666667,
+            0.9875,
+            0.7616406250000001
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.877265625,
+          "inner_fold_scores": [
+            0.9063541666666667,
+            0.9877083333333333,
+            0.737734375
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7952256944444445,
+          "inner_fold_scores": [
+            0.8964583333333334,
+            0.8753124999999999,
+            0.61390625
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6971267361111111,
+          "inner_fold_scores": [
+            0.8645833333333334,
+            0.7262500000000001,
+            0.5005468750000001
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.6385763888888889,
+          "inner_fold_scores": [
+            0.7322916666666667,
+            0.6934375,
+            0.49000000000000005
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.8211024305555555,
+          "inner_fold_scores": [
+            0.9044791666666667,
+            0.9209375,
+            0.637890625
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.824375,
+          "inner_fold_scores": [
+            0.9388541666666667,
+            0.7920833333333333,
+            0.7421875
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.8911718750000001,
+          "inner_fold_scores": [
+            0.919375,
+            0.994375,
+            0.759765625
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8944010416666667,
+          "inner_fold_scores": [
+            0.9254166666666668,
+            0.9839583333333333,
+            0.773828125
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.8880815972222224,
+          "inner_fold_scores": [
+            0.9154166666666668,
+            0.9750000000000001,
+            0.773828125
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7489062500000001,
+          "inner_fold_scores": [
+            0.8827083333333334,
+            0.7522916666666667,
+            0.61171875
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6835677083333334,
+          "inner_fold_scores": [
+            0.8403125,
+            0.6950000000000001,
+            0.515390625
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.6359027777777778,
+          "inner_fold_scores": [
+            0.7295833333333334,
+            0.68875,
+            0.489375
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.7720052083333334,
+          "inner_fold_scores": [
+            0.8951041666666668,
+            0.7673958333333334,
+            0.653515625
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.8928125000000001,
+          "inner_fold_scores": [
+            0.921875,
+            0.9962500000000001,
+            0.7603125
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.8987673611111111,
+          "inner_fold_scores": [
+            0.9356249999999999,
+            0.9902083333333334,
+            0.77046875
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8926215277777777,
+          "inner_fold_scores": [
+            0.9166666666666666,
+            0.9813541666666667,
+            0.7798437500000001
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.8280729166666667,
+          "inner_fold_scores": [
+            0.9151041666666666,
+            0.7889583333333334,
+            0.7801562500000001
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7333159722222223,
+          "inner_fold_scores": [
+            0.85375,
+            0.6863541666666667,
+            0.6598437500000001
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6805555555555555,
+          "inner_fold_scores": [
+            0.8405208333333334,
+            0.6752083333333333,
+            0.5259375
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.6354166666666666,
+          "inner_fold_scores": [
+            0.7275,
+            0.691875,
+            0.48687500000000006
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.7408159722222223,
+          "inner_fold_scores": [
+            0.856875,
+            0.6972916666666666,
+            0.6682812499999999
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.9000260416666667,
+          "inner_fold_scores": [
+            0.9357291666666667,
+            0.9942708333333333,
+            0.770078125
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.9002256944444444,
+          "inner_fold_scores": [
+            0.9338541666666667,
+            0.9879166666666667,
+            0.77890625
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.8746701388888889,
+          "inner_fold_scores": [
+            0.9301041666666666,
+            0.909375,
+            0.7845312500000001
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.7800520833333332,
+          "inner_fold_scores": [
+            0.8834375,
+            0.6753125,
+            0.7814062500000001
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7289930555555556,
+          "inner_fold_scores": [
+            0.8391666666666666,
+            0.6728125,
+            0.675
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6866840277777778,
+          "inner_fold_scores": [
+            0.83875,
+            0.6755208333333333,
+            0.54578125
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.634201388888889,
+          "inner_fold_scores": [
+            0.723125,
+            0.6932291666666667,
+            0.48624999999999996
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.7302777777777778,
+          "inner_fold_scores": [
+            0.8417708333333334,
+            0.6740625,
+            0.675
+          ]
+        }
+      ]
+    },
+    {
+      "fold": 5,
+      "train_groups": 24,
+      "test_groups": 5,
+      "baseline": {
+        "window_accuracy": 0.6494791666666667,
+        "window_balanced_accuracy": 0.6494791666666666,
+        "group_macro_balanced_accuracy": 0.7216145833333334,
+        "group_majority_accuracy": 0.8,
+        "per_group": [
+          {
+            "group": "公寓场景/公寓场景_APSTA视距无遮挡_无人_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 0.89375,
+            "majority_correct": true
+          },
+          {
+            "group": "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在STA侧活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          },
+          {
+            "group": "小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段",
+            "label": 0,
+            "windows": 640,
+            "correct_fraction": 0.028125,
+            "majority_correct": false
+          },
+          {
+            "group": "穿墙场景/exist_穿门_室外AP侧_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.975,
+            "majority_correct": true
+          },
+          {
+            "group": "穿墙场景/exist_薄墙_STA侧_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.971875,
+            "majority_correct": true
+          }
+        ]
+      },
+      "best": {
+        "C": 0.3,
+        "gamma": 0.001,
+        "inner_group_macro_ba": 0.78125,
+        "inner_fold_scores": [
+          0.6942708333333334,
+          0.9918750000000001,
+          0.6576041666666667
+        ]
+      },
+      "tuned": {
+        "window_accuracy": 0.903125,
+        "window_balanced_accuracy": 0.903125,
+        "group_macro_balanced_accuracy": 0.9197916666666667,
+        "group_majority_accuracy": 1.0,
+        "per_group": [
+          {
+            "group": "公寓场景/公寓场景_APSTA视距无遮挡_无人_24G频段",
+            "label": 0,
+            "windows": 320,
+            "correct_fraction": 1.0,
+            "majority_correct": true
+          },
+          {
+            "group": "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在STA侧活动_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.9375,
+            "majority_correct": true
+          },
+          {
+            "group": "小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段",
+            "label": 0,
+            "windows": 640,
+            "correct_fraction": 0.8,
+            "majority_correct": true
+          },
+          {
+            "group": "穿墙场景/exist_穿门_室外AP侧_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.959375,
+            "majority_correct": true
+          },
+          {
+            "group": "穿墙场景/exist_薄墙_STA侧_24G频段",
+            "label": 1,
+            "windows": 320,
+            "correct_fraction": 0.921875,
+            "majority_correct": true
+          }
+        ]
+      },
+      "trials": [
+        {
+          "C": 0.1,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.5,
+          "inner_fold_scores": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.5421701388888888,
+          "inner_fold_scores": [
+            0.6309895833333332,
+            0.5020833333333333,
+            0.49343750000000003
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.6427083333333333,
+          "inner_fold_scores": [
+            0.6833333333333333,
+            0.741875,
+            0.5029166666666667
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.7592361111111111,
+          "inner_fold_scores": [
+            0.6661458333333334,
+            0.9811458333333334,
+            0.6304166666666667
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.7232118055555555,
+          "inner_fold_scores": [
+            0.5716145833333334,
+            0.9045833333333333,
+            0.6934374999999999
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6202083333333334,
+          "inner_fold_scores": [
+            0.4802083333333333,
+            0.7317708333333334,
+            0.6486458333333334
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5608159722222222,
+          "inner_fold_scores": [
+            0.46953124999999996,
+            0.6644791666666667,
+            0.5484375
+          ]
+        },
+        {
+          "C": 0.1,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.7265104166666667,
+          "inner_fold_scores": [
+            0.5747395833333334,
+            0.9089583333333333,
+            0.6958333333333333
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.5414756944444444,
+          "inner_fold_scores": [
+            0.62890625,
+            0.5036458333333333,
+            0.491875
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.6398784722222223,
+          "inner_fold_scores": [
+            0.6773437499999999,
+            0.7371875,
+            0.5051041666666667
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.78125,
+          "inner_fold_scores": [
+            0.6942708333333334,
+            0.9918750000000001,
+            0.6576041666666667
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.77296875,
+          "inner_fold_scores": [
+            0.6247395833333333,
+            0.9890625,
+            0.7051041666666666
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.6895138888888889,
+          "inner_fold_scores": [
+            0.559375,
+            0.8336458333333334,
+            0.6755208333333333
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6122048611111112,
+          "inner_fold_scores": [
+            0.5174479166666667,
+            0.7373958333333334,
+            0.5817708333333333
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5540798611111111,
+          "inner_fold_scores": [
+            0.4716145833333334,
+            0.6653125,
+            0.5253125
+          ]
+        },
+        {
+          "C": 0.3,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.6974479166666668,
+          "inner_fold_scores": [
+            0.56171875,
+            0.8454166666666666,
+            0.6852083333333334
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.6407638888888889,
+          "inner_fold_scores": [
+            0.6791666666666667,
+            0.7383333333333333,
+            0.5047916666666667
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.773125,
+          "inner_fold_scores": [
+            0.7,
+            0.978125,
+            0.64125
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.7671875,
+          "inner_fold_scores": [
+            0.6432291666666667,
+            0.9881250000000001,
+            0.6702083333333333
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.7290277777777777,
+          "inner_fold_scores": [
+            0.5869791666666666,
+            0.9275,
+            0.6726041666666667
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.6646527777777779,
+          "inner_fold_scores": [
+            0.5640625000000001,
+            0.826875,
+            0.6030208333333333
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6109722222222222,
+          "inner_fold_scores": [
+            0.5489583333333334,
+            0.7419791666666666,
+            0.5419791666666667
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5528819444444445,
+          "inner_fold_scores": [
+            0.47239583333333335,
+            0.6697916666666667,
+            0.5164583333333334
+          ]
+        },
+        {
+          "C": 1.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.6668750000000001,
+          "inner_fold_scores": [
+            0.5619791666666667,
+            0.826875,
+            0.6117708333333334
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.7531597222222222,
+          "inner_fold_scores": [
+            0.7005208333333333,
+            0.9444791666666668,
+            0.6144791666666666
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.7545833333333333,
+          "inner_fold_scores": [
+            0.6567708333333333,
+            0.9914583333333333,
+            0.6155208333333333
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.7410763888888888,
+          "inner_fold_scores": [
+            0.6234375,
+            0.9626041666666666,
+            0.6371875
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.6949652777777778,
+          "inner_fold_scores": [
+            0.6203124999999999,
+            0.8539583333333333,
+            0.6106250000000001
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.6623090277777778,
+          "inner_fold_scores": [
+            0.5622395833333333,
+            0.8280208333333334,
+            0.5966666666666667
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6177951388888889,
+          "inner_fold_scores": [
+            0.5575520833333333,
+            0.7670833333333333,
+            0.5287499999999999
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5547048611111111,
+          "inner_fold_scores": [
+            0.47265625,
+            0.68125,
+            0.5102083333333334
+          ]
+        },
+        {
+          "C": 3.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.6653993055555556,
+          "inner_fold_scores": [
+            0.5648437500000001,
+            0.8285416666666667,
+            0.6028125
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.7485763888888889,
+          "inner_fold_scores": [
+            0.6515625,
+            0.9920833333333332,
+            0.6020833333333333
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.7420659722222221,
+          "inner_fold_scores": [
+            0.64140625,
+            0.9761458333333333,
+            0.6086458333333333
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.7168229166666666,
+          "inner_fold_scores": [
+            0.6497395833333333,
+            0.8915625,
+            0.6091666666666666
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.6910069444444445,
+          "inner_fold_scores": [
+            0.6197916666666666,
+            0.8483333333333333,
+            0.6048958333333334
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.6497916666666667,
+          "inner_fold_scores": [
+            0.5182291666666665,
+            0.8504166666666667,
+            0.5807291666666667
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6208506944444444,
+          "inner_fold_scores": [
+            0.56796875,
+            0.7757291666666667,
+            0.5188541666666666
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5603472222222222,
+          "inner_fold_scores": [
+            0.47291666666666665,
+            0.6953125,
+            0.5128125
+          ]
+        },
+        {
+          "C": 10.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.6515798611111111,
+          "inner_fold_scores": [
+            0.5117187499999999,
+            0.8508333333333333,
+            0.5921875
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.0001,
+          "inner_group_macro_ba": 0.7337326388888888,
+          "inner_fold_scores": [
+            0.63671875,
+            0.9704166666666667,
+            0.5940624999999999
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.0003,
+          "inner_group_macro_ba": 0.7268229166666668,
+          "inner_fold_scores": [
+            0.66015625,
+            0.9182291666666667,
+            0.6020833333333333
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.001,
+          "inner_group_macro_ba": 0.705920138888889,
+          "inner_fold_scores": [
+            0.6533854166666667,
+            0.8595833333333334,
+            0.6047916666666667
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.003,
+          "inner_group_macro_ba": 0.6868576388888888,
+          "inner_fold_scores": [
+            0.5898437499999999,
+            0.8569791666666666,
+            0.61375
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.01,
+          "inner_group_macro_ba": 0.65453125,
+          "inner_fold_scores": [
+            0.5408854166666667,
+            0.8560416666666667,
+            0.5666666666666667
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.03,
+          "inner_group_macro_ba": 0.6287152777777778,
+          "inner_fold_scores": [
+            0.5828125,
+            0.7836458333333334,
+            0.5196875000000001
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": 0.1,
+          "inner_group_macro_ba": 0.5616493055555556,
+          "inner_fold_scores": [
+            0.47421875,
+            0.6979166666666666,
+            0.5128125
+          ]
+        },
+        {
+          "C": 30.0,
+          "gamma": "scale",
+          "inner_group_macro_ba": 0.6566840277777778,
+          "inner_fold_scores": [
+            0.52578125,
+            0.8628125,
+            0.5814583333333334
+          ]
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 337.31
+}
