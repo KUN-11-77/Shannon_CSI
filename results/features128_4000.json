@@ -1,7 +1,0 @@
-{
-  "windows": 228920,
-  "features": 128,
-  "files": 59,
-  "source": "results/features128_all.npz",
-  "reference": "results/baseline/teacher_extended/features120_4000.npz"
-}

@@ -1,0 +1,21 @@
+{
+  "features": [
+    228920,
+    41
+  ],
+  "labels": 228920,
+  "groups": 29,
+  "protocol_random_8_2": {
+    "accuracy": 0.9081556875764459,
+    "balanced_accuracy": 0.9170472551771147,
+    "seed": 42
+  },
+  "protocol_grouped_5fold": {
+    "accuracy": 0.6258554507567449,
+    "balanced_accuracy": 0.6124327553889409
+  },
+  "svm": "RBF C=32 gamma=2",
+  "preprocessing": "Hampel(40,2.5) + 80-frame + mean normalization",
+  "features_note": "38 variance + 3 global stats = 41 dims",
+  "backend": "libsvm"
+}

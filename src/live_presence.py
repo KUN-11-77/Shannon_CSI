@@ -94,8 +94,12 @@ class Detector:
         if len(teacher) == 0:
             return None
         self.window_count += 1
+        # Match the offline gate protocol: update once every 10 *detection*
+        # windows, so 30 flags cover 300 windows at any replay stride.
+        gate_period = 10 * max(1, self.stride)
         if (self.gate_enabled and self.long_hist is not None
-                and len(self.long_hist) >= 1200 and self.window_count % 10 == 0):
+                and len(self.long_hist) >= 1200
+                and self.window_count % gate_period == 0):
             feats = gate_features(np.asarray(self.long_hist, dtype=np.float64))
             self.gate_flags.append(1.0 if is_periodic_interference(feats) else 0.0)
             self.gate_on = (sum(self.gate_flags) / len(self.gate_flags)) > 0.5
