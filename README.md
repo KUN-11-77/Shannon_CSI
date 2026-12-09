@@ -80,6 +80,8 @@ python src/train_final.py --cache results/features160_all.npz \
 
 python src/live_presence.py --bundle results/final/model132.joblib \
   --log "../数据集/发出给高校学生/公寓场景/<日志>.txt" --mode balanced
+
+python src/live_waveform.py --port /dev/tty.usbserial-XXXX --baudrate 921600
 ```
 
 报告在 [report/main.pdf](report/main.pdf)，源码是 [report/main.tex](report/main.tex)。

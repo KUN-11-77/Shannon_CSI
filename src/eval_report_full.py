@@ -26,6 +26,7 @@ import io
 import json
 import sys
 import time
+import warnings
 from pathlib import Path
 
 import joblib
@@ -34,6 +35,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+
+warnings.filterwarnings("ignore", category=RuntimeWarning)
 
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))

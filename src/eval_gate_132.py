@@ -18,9 +18,12 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
+
+warnings.filterwarnings("ignore", category=RuntimeWarning)
 
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
