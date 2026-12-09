@@ -128,7 +128,13 @@ macOS 的串口一般是 `/dev/tty.usbserial-*` 或 `/dev/tty.SLAB_USBtoUART`；
 
 ## 5. 实时波形
 
-接好路由器和 ESP32-C5 后：
+接好路由器和 ESP32-C5 后，先确认系统识别到串口：
+
+```bash
+python src/live_waveform.py --list-ports
+```
+
+再启动波形：
 
 ```bash
 python src/live_waveform.py --port /dev/tty.usbserial-XXXX --baudrate 921600

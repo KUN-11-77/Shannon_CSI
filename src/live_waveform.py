@@ -51,6 +51,8 @@ def read_line(source, is_serial: bool) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--list-ports", action="store_true",
+                        help="print serial ports and exit")
     parser.add_argument("--port", default=None)
     parser.add_argument("--log", type=Path, default=None)
     parser.add_argument("--baudrate", type=int, default=921600)
@@ -67,6 +69,11 @@ def main() -> int:
     parser.add_argument("--save", type=Path, default=None,
                         help="save the last plot as PNG/PDF")
     args = parser.parse_args()
+    if args.list_ports:
+        from serial.tools import list_ports
+        for item in list_ports.comports():
+            print(f"{item.device}\t{item.description}")
+        return 0
     if args.port is None and args.log is None:
         parser.error("give --port or --log")
 
