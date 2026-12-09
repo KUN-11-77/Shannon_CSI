@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 import time
 from collections import deque
@@ -31,7 +32,8 @@ from src.periodic_gate import gate_features, is_periodic_interference  # noqa: E
 
 
 class Detector:
-    def __init__(self, bundle_path: Path, mode: str = "balanced", gate: bool = True):
+    def __init__(self, bundle_path: Path, mode: str = "balanced", gate: bool = True,
+                 calibration: Path | None = None):
         import joblib
         self.bundle = joblib.load(bundle_path)
         mode_cfg = self.bundle.get("modes", {}).get(mode)
@@ -56,11 +58,25 @@ class Detector:
         hy = self.bundle.get("hysteresis", {})
         self.enter_count = int(hy.get("enter_count", 3))
         self.exit_count = int(hy.get("exit_count", 5))
+        if calibration is not None:
+            local = json.loads(Path(calibration).read_text(encoding="utf-8"))
+            self.center = float(local["center"])
+            self.scale = max(float(local["scale"]), 1e-9)
+            th = local.get("thresholds", {})
+            self.enter_thr = float(th.get("enter", self.enter_thr))
+            self.exit_thr = float(th.get("exit", self.exit_thr))
+            hy = local.get("hysteresis", {})
+            self.enter_count = int(hy.get("enter_count", self.enter_count))
+            self.exit_count = int(hy.get("exit_count", self.exit_count))
         self.stride = 1
         self.reset()
 
     def reset(self):
         self.dp = DataPreprocess(38, 40, self.window_size)
+        # The course preprocessor opens a debug CSV on every construction.
+        # Live inference must not fill the working directory with CSI dumps.
+        self.dp.filted_ampl_fd.close()
+        self.dp.filted_ampl_fd = open(os.devnull, "w")
         self.frames = 0
         self.above = 0
         self.below = 0
@@ -138,7 +154,8 @@ class Detector:
 
 
 def replay(args) -> int:
-    detector = Detector(args.bundle, args.mode, gate=not args.no_gate)
+    detector = Detector(args.bundle, args.mode, gate=not args.no_gate,
+                            calibration=args.calibration)
     detector.stride = max(1, args.stride)
     rows = []
     started = time.perf_counter()
@@ -186,7 +203,8 @@ def replay(args) -> int:
 
 def serial_live(args) -> int:
     import serial
-    detector = Detector(args.bundle, args.mode, gate=not args.no_gate)
+    detector = Detector(args.bundle, args.mode, gate=not args.no_gate,
+                            calibration=args.calibration)
     port = serial.Serial(args.port, args.baudrate, timeout=0.5)
     print(f"listening on {args.port} @ {args.baudrate}; Ctrl-C to stop", flush=True)
     started = time.time()
@@ -232,6 +250,8 @@ def main() -> int:
     parser.add_argument("--mode", choices=("balanced", "sensitive"), default="balanced")
     parser.add_argument("--no-gate", action="store_true",
                         help="disable the periodic-interference gate")
+    parser.add_argument("--calibration", type=Path, default=None,
+                        help="local calibration JSON from src/calibrate_live.py")
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args()
     if args.log is None and args.port is None:

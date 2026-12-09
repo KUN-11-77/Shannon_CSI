@@ -59,6 +59,20 @@ report/              LaTeX 源码、编译好的 PDF、图表
 
 ## 快速开始
 
+### 真实场景部署
+
+如果 132 维模型在当前房间持续输出高分，先运行已训练的优化 SVM 作为现场基线：
+
+```bash
+python src/live_svm.py --port /dev/cu.usbmodem11101 \
+  --bundle results/final/deploy_svm.joblib \
+  --output results/final/live_svm.csv
+```
+
+该 SVM 的 120 维特征与 132 维模型的预处理不同，`src/live_svm.py` 保留其训练时的特征次序、子载波选择、缩放和权重。模型文件从同项目的 `wifi_sensing_baseline/artifacts/optimization/deploy_svm.joblib` 复制到 `results/final/`（此目录被 Git 忽略）。默认进入连续 2 次、离开连续 3 次达到阈值；可用 `--enter-count`、`--exit-count` 调节。每次预测约间隔 1/50 秒，窗口本身仍有约 1.6 秒历史，实际响应要用带进出时间点的日志测量。
+
+132 维模型的本地校准使用 `src/calibrate_live.py`，要求分别记录空房和有人活动的原始 `CSI_DATA` 日志。校准脚本不会重新训练模型；空房/有人分数重叠时必须补采并重训。不能把无标签实时串口流当作准确率或进出延迟验收。
+
 完整步骤见 [REPRODUCE.md](REPRODUCE.md)。最短路径：
 
 ```bash
@@ -93,3 +107,5 @@ python src/live_waveform.py --port /dev/tty.usbserial-XXXX --baudrate 921600
 门控的阈值和金属组评估来自同一个采集组，不是独立留出验证。它说明规则在这组已知干扰上有效，不能说明对未见金属环境泛化。人体和静态空房组的门控前后结果来自其他采集组，可以作为不退化检查。
 
 2 米间距只有 5 组有人日志，按组五折窗口正确率 97.0%–100%，覆盖仍然有限。真实 ESP32-C5 串口联调尚未完成，现有串口路径只做过伪终端回环。
+0～100 映射和双阈值来自训练集。换房间或设备后，空房分数可能整体偏高，状态会停在有人；部署前应先用本地空房数据重标定阈值，必要时补采本地空房样本。
+现场近距离测试中，132 模型的空房分数明显偏高，而课程 41 维 SVM 在同一布置下仍能回落。现有 132 特征对采集几何和增益变化较敏感，不能把 93.79% 理解为任意房间都能直接部署；验收演示优先用 SVM，132 作为拓展。

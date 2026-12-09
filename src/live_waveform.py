@@ -64,6 +64,8 @@ def main() -> int:
                         default="balanced")
     parser.add_argument("--max-seconds", type=float, default=0.0)
     parser.add_argument("--no-gate", action="store_true")
+    parser.add_argument("--calibration", type=Path, default=None,
+                        help="local calibration JSON from src/calibrate_live.py")
     parser.add_argument("--speed", type=float, default=1.0,
                         help="log replay speed; 1.0 is real time")
     parser.add_argument("--save", type=Path, default=None,
@@ -84,7 +86,8 @@ def main() -> int:
     detector = None
     if args.bundle is not None:
         from live_presence import Detector
-        detector = Detector(args.bundle, args.mode, gate=not args.no_gate)
+        detector = Detector(args.bundle, args.mode, gate=not args.no_gate,
+                            calibration=args.calibration)
 
     max_frames = int(args.window_seconds * FS)
     history = deque(maxlen=max_frames)

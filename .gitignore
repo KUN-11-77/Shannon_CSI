@@ -15,6 +15,7 @@ results/full_parts_extra160/
 results/full_parts_phase/
 results/verify_parts/
 results/logs/
+results/final/*raw*.txt
 
 # LaTeX 中间文件，保留 main.pdf
 report/main.aux
