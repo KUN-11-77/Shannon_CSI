@@ -1,0 +1,27 @@
+{
+  "protocol": "stratified random 8:2 (course protocol), seed 42",
+  "cache": "results_legacy/teacher_extended/features120_4000.npz",
+  "feature_count": 120,
+  "windows_per_file": 0,
+  "model": "logreg",
+  "C": 0.01,
+  "gamma": 0.001,
+  "windows_total": 228920,
+  "groups_total": 29,
+  "train_windows": 183136,
+  "test_windows": 45784,
+  "test_positive": 28712,
+  "accuracy": 0.9652280272584309,
+  "balanced_accuracy": 0.9711128068086832,
+  "confusion_matrix": [
+    [
+      16974,
+      98
+    ],
+    [
+      1494,
+      27218
+    ]
+  ],
+  "caveat": "random split leaks adjacent windows from the same recording; use the grouped five-fold result for generalisation claims"
+}

@@ -1,0 +1,40 @@
+{
+  "fold": 4,
+  "results": {
+    "base100k": {
+      "middle_full": 0.5302211302211303,
+      "metal_full": 0.23335672282213846,
+      "metal_board2": 0.1336182102062618,
+      "middle_cap": 0.5331533153315332,
+      "metal_cap": 0.2229222922292229
+    },
+    "apt_specialist": {
+      "middle_full": 0.36957411957411956,
+      "metal_full": 0.15091808918225794,
+      "metal_board2": 0.24908579176596268,
+      "middle_cap": 0.37353735373537356,
+      "metal_cap": 0.14341434143414342
+    },
+    "smallroom_specialist": {
+      "middle_full": 0.9985667485667485,
+      "metal_full": 0.5050949758136127,
+      "metal_board2": 0.47131029665543595,
+      "middle_cap": 0.996999699969997,
+      "metal_cap": 0.49474947494749477
+    },
+    "base+100k_similar": {
+      "middle_full": 0.5434070434070434,
+      "metal_full": 0.3548847808943064,
+      "metal_board2": 0.2461993590270359,
+      "middle_cap": 0.5433543354335434,
+      "metal_cap": 0.3483348334833483
+    },
+    "base+200k_similar": {
+      "middle_full": 0.551965601965602,
+      "metal_full": 0.4418564216565968,
+      "metal_board2": 0.35703426740077243,
+      "middle_cap": 0.5529552955295529,
+      "metal_cap": 0.43114311431143115
+    }
+  }
+}

@@ -1,0 +1,23 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+
+# 原始/中间数据与特征缓存
+data/
+*.npz
+*.joblib
+*.csv
+results/curves/
+results/full_parts/
+results/full_parts_extra/
+results/full_parts_extra160/
+results/full_parts_phase/
+results/verify_parts/
+results/logs/
+
+# LaTeX 中间文件，保留 main.pdf
+report/main.aux
+report/main.log
+report/main.out
+report/main.toc

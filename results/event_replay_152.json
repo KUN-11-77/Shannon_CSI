@@ -1,0 +1,1264 @@
+{
+  "summary": {
+    "bundle": "results/final/model152.joblib",
+    "cache": "results/features160_all.npz",
+    "stride": 3,
+    "warmup_windows": 80,
+    "thresholds": {
+      "enter": 43.027247760324826,
+      "exit": 29.217955807453663
+    },
+    "hysteresis": {
+      "enter_count": 3,
+      "exit_count": 5
+    },
+    "empty_hours": 6.2299,
+    "empty_events": 7,
+    "empty_events_per_hour": 1.124,
+    "empty_mean_positive_fraction": 0.0013360336548651334,
+    "person_hours": 6.3806,
+    "person_mean_positive_fraction": 0.985534665229443,
+    "person_logs_detected": 37,
+    "person_logs_total": 37
+  },
+  "logs": [
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA视距无遮挡_无人_24G频段_开发板1#_0722_171622.txt",
+      "group": "公寓场景/公寓场景_APSTA视距无遮挡_无人_24G频段",
+      "label": 0,
+      "windows": 28807,
+      "hours": 0.16004,
+      "mean_value": 2.6772137612331974,
+      "max_value": 7.757722912200495,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA视距无遮挡_无人_24G频段_开发板2#_0722_171625.txt",
+      "group": "公寓场景/公寓场景_APSTA视距无遮挡_无人_24G频段",
+      "label": 0,
+      "windows": 46103,
+      "hours": 0.25613,
+      "mean_value": 10.148839745377447,
+      "max_value": 27.70400755564498,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在AP侧活动_24G频段_开发板1#_0724_014021.txt",
+      "group": "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在AP侧活动_24G频段",
+      "label": 1,
+      "windows": 22418,
+      "hours": 0.12454,
+      "mean_value": 90.54250191876265,
+      "max_value": 98.90295664469684,
+      "positive_fraction": 0.996119189936658,
+      "state_rises": 1,
+      "state_rises_per_hour": 8.029,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在AP侧活动_24G频段_开发板2#_0724_014023.txt",
+      "group": "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在AP侧活动_24G频段",
+      "label": 1,
+      "windows": 22381,
+      "hours": 0.12434,
+      "mean_value": 80.80383796570473,
+      "max_value": 97.53999257660365,
+      "positive_fraction": 0.9961127742281399,
+      "state_rises": 1,
+      "state_rises_per_hour": 8.043,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在STA侧活动_24G频段_开发板1#__0724_011515.txt",
+      "group": "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在STA侧活动_24G频段",
+      "label": 1,
+      "windows": 19551,
+      "hours": 0.10862,
+      "mean_value": 79.73349438923958,
+      "max_value": 92.47642896339745,
+      "positive_fraction": 0.9955500997391438,
+      "state_rises": 1,
+      "state_rises_per_hour": 9.207,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在STA侧活动_24G频段_开发板2#_0724_011504__有效数据很少.txt",
+      "group": "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在STA侧活动_24G频段",
+      "label": 1,
+      "windows": 4816,
+      "hours": 0.02676,
+      "mean_value": 77.17982735074438,
+      "max_value": 99.09879586471376,
+      "positive_fraction": 0.9819352159468439,
+      "state_rises": 1,
+      "state_rises_per_hour": 37.375,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距一堵墙_无人_24G频段_开发板1#_0722_163518.txt",
+      "group": "公寓场景/公寓场景_APSTA间距一堵墙_无人_24G频段",
+      "label": 0,
+      "windows": 30307,
+      "hours": 0.16837,
+      "mean_value": 4.0838307895179895,
+      "max_value": 91.40085517461594,
+      "positive_fraction": 0.01316527534892929,
+      "state_rises": 2,
+      "state_rises_per_hour": 11.878,
+      "first_rise_seconds": 204.48,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距一堵墙_无人_24G频段_开发板2#_0722_163515.txt",
+      "group": "公寓场景/公寓场景_APSTA间距一堵墙_无人_24G频段",
+      "label": 0,
+      "windows": 30595,
+      "hours": 0.16997,
+      "mean_value": 3.111106355978783,
+      "max_value": 27.757284307167428,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在AP侧活动_24G频段_开发板1#_0722_165458.txt",
+      "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在AP侧活动_24G频段",
+      "label": 1,
+      "windows": 36227,
+      "hours": 0.20126,
+      "mean_value": 74.65410500294588,
+      "max_value": 99.92715973461524,
+      "positive_fraction": 0.9921329395202473,
+      "state_rises": 6,
+      "state_rises_per_hour": 29.812,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在AP侧活动_24G频段_开发板2#_0722_165454.txt",
+      "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在AP侧活动_24G频段",
+      "label": 1,
+      "windows": 36577,
+      "hours": 0.20321,
+      "mean_value": 63.99634069626514,
+      "max_value": 99.96134702563519,
+      "positive_fraction": 0.99179812450447,
+      "state_rises": 5,
+      "state_rises_per_hour": 24.606,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在STA侧活动_24G频段_开发板1#_0722_161615.txt",
+      "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在STA侧活动_24G频段",
+      "label": 1,
+      "windows": 32423,
+      "hours": 0.18013,
+      "mean_value": 76.55354444543077,
+      "max_value": 99.61674391629715,
+      "positive_fraction": 0.9973167196126207,
+      "state_rises": 1,
+      "state_rises_per_hour": 5.552,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在STA侧活动_24G频段_开发板2#_0722_161611.txt",
+      "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在STA侧活动_24G频段",
+      "label": 1,
+      "windows": 32930,
+      "hours": 0.18294,
+      "mean_value": 72.80395333180064,
+      "max_value": 99.05059625365456,
+      "positive_fraction": 0.9951715760704525,
+      "state_rises": 3,
+      "state_rises_per_hour": 16.398,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距二堵墙_无人_24G频段_开发板1#_0723_204005.txt",
+      "group": "公寓场景/公寓场景_APSTA间距二堵墙_无人_24G频段",
+      "label": 0,
+      "windows": 53657,
+      "hours": 0.29809,
+      "mean_value": 14.989080790626042,
+      "max_value": 27.967147984976226,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距二堵墙_无人_24G频段_开发板2#_0723_203956.txt",
+      "group": "公寓场景/公寓场景_APSTA间距二堵墙_无人_24G频段",
+      "label": 0,
+      "windows": 46358,
+      "hours": 0.25754,
+      "mean_value": 11.04591564376636,
+      "max_value": 37.083443850060505,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在AP侧活动_24G频段_开发板1#_0723_223120.txt",
+      "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在AP侧活动_24G频段",
+      "label": 1,
+      "windows": 17863,
+      "hours": 0.09924,
+      "mean_value": 82.78265354210832,
+      "max_value": 96.84070976628166,
+      "positive_fraction": 0.9951295974920226,
+      "state_rises": 1,
+      "state_rises_per_hour": 10.077,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在AP侧活动_24G频段_开发板2#_0723_223122.txt",
+      "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在AP侧活动_24G频段",
+      "label": 1,
+      "windows": 18031,
+      "hours": 0.10017,
+      "mean_value": 77.14618411395993,
+      "max_value": 98.05004142029927,
+      "positive_fraction": 0.9951749764294826,
+      "state_rises": 1,
+      "state_rises_per_hour": 9.983,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在STA侧活动_24G频段_开发板1#_0723_214118.txt",
+      "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在STA侧活动_24G频段",
+      "label": 1,
+      "windows": 18121,
+      "hours": 0.10067,
+      "mean_value": 80.58947614003169,
+      "max_value": 96.77358692318138,
+      "positive_fraction": 0.9951989404558247,
+      "state_rises": 1,
+      "state_rises_per_hour": 9.933,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在STA侧活动_24G频段_开发板2#_0723_214119.txt",
+      "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在STA侧活动_24G频段",
+      "label": 1,
+      "windows": 18351,
+      "hours": 0.10195,
+      "mean_value": 75.7081577892083,
+      "max_value": 95.878544061152,
+      "positive_fraction": 0.9952591139447442,
+      "state_rises": 1,
+      "state_rises_per_hour": 9.809,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在中间房间活动_24G频段_开发板1#_0723_212244.txt",
+      "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在中间房间活动_24G频段",
+      "label": 1,
+      "windows": 24420,
+      "hours": 0.13567,
+      "mean_value": 58.235900390877624,
+      "max_value": 93.84257970434095,
+      "positive_fraction": 0.8142506142506143,
+      "state_rises": 7,
+      "state_rises_per_hour": 51.597,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距木柜_无人_24G频段_开发板1#_0722_153255.txt",
+      "group": "公寓场景/公寓场景_APSTA间距木柜_无人_24G频段",
+      "label": 0,
+      "windows": 37879,
+      "hours": 0.21044,
+      "mean_value": 9.34161387678148,
+      "max_value": 69.7751563143681,
+      "positive_fraction": 0.0072071596399060165,
+      "state_rises": 1,
+      "state_rises_per_hour": 4.752,
+      "first_rise_seconds": 26.22,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距木柜_无人_24G频段_开发板2#_0722_153252.txt",
+      "group": "公寓场景/公寓场景_APSTA间距木柜_无人_24G频段",
+      "label": 0,
+      "windows": 38057,
+      "hours": 0.21143,
+      "mean_value": 7.856286736239873,
+      "max_value": 25.964204233971408,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距木柜_活动人员_在AP侧活动_24G频段_开发板1#_0722_155500.txt",
+      "group": "公寓场景/公寓场景_APSTA间距木柜_活动人员_在AP侧活动_24G频段",
+      "label": 1,
+      "windows": 32359,
+      "hours": 0.17977,
+      "mean_value": 95.68085916557905,
+      "max_value": 99.989507696075,
+      "positive_fraction": 0.9973114125900059,
+      "state_rises": 1,
+      "state_rises_per_hour": 5.563,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距木柜_活动人员_在AP侧活动_24G频段_开发板2#_0722_155457.txt",
+      "group": "公寓场景/公寓场景_APSTA间距木柜_活动人员_在AP侧活动_24G频段",
+      "label": 1,
+      "windows": 32521,
+      "hours": 0.18067,
+      "mean_value": 93.83976804147456,
+      "max_value": 99.99045988011048,
+      "positive_fraction": 0.9973248055102857,
+      "state_rises": 1,
+      "state_rises_per_hour": 5.535,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距木柜_活动人员_在STA侧活动_24G频段_开发板1#_0722_151341.txt",
+      "group": "公寓场景/公寓场景_APSTA间距木柜_活动人员_在STA侧活动_24G频段",
+      "label": 1,
+      "windows": 30472,
+      "hours": 0.16929,
+      "mean_value": 93.1299766724344,
+      "max_value": 99.98229483803247,
+      "positive_fraction": 0.9971449199264899,
+      "state_rises": 1,
+      "state_rises_per_hour": 5.907,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/公寓场景/公寓场景_APSTA间距木柜_活动人员_在STA侧活动_24G频段_开发板2#_0722_151337.txt",
+      "group": "公寓场景/公寓场景_APSTA间距木柜_活动人员_在STA侧活动_24G频段",
+      "label": 1,
+      "windows": 30730,
+      "hours": 0.17072,
+      "mean_value": 90.24513351389201,
+      "max_value": 99.17595773555094,
+      "positive_fraction": 0.9971688903351773,
+      "state_rises": 1,
+      "state_rises_per_hour": 5.857,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_无人_加金属设备在LOS径附近转动_24G频段_开发板1#_0720_113423.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_无人_加金属设备在LOS径附近转动_24G频段",
+      "label": 0,
+      "windows": 63689,
+      "hours": 0.35383,
+      "mean_value": 12.128662222447051,
+      "max_value": 48.76547121746589,
+      "positive_fraction": 0.003061753206990218,
+      "state_rises": 2,
+      "state_rises_per_hour": 5.652,
+      "first_rise_seconds": 532.92,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_无人_加金属设备在LOS径附近转动_24G频段_开发板2#_0720_113425.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_无人_加金属设备在LOS径附近转动_24G频段",
+      "label": 0,
+      "windows": 97352,
+      "hours": 0.54084,
+      "mean_value": 11.938740426305195,
+      "max_value": 32.659496200610974,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_无人_未加干扰_24G频段_开发板1#_0720_122454.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_无人_未加干扰_24G频段",
+      "label": 0,
+      "windows": 88142,
+      "hours": 0.48968,
+      "mean_value": 7.67455506253748,
+      "max_value": 28.105830431186916,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_无人_未加干扰_24G频段_开发板2#_0720_122456.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_无人_未加干扰_24G频段",
+      "label": 0,
+      "windows": 139423,
+      "hours": 0.77457,
+      "mean_value": 8.654548341545574,
+      "max_value": 29.046739564936225,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段_开发板1#__0724_135123.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段",
+      "label": 0,
+      "windows": 65575,
+      "hours": 0.36431,
+      "mean_value": 7.030118237633476,
+      "max_value": 61.39978341546189,
+      "positive_fraction": 0.001418223408311094,
+      "state_rises": 1,
+      "state_rises_per_hour": 2.745,
+      "first_rise_seconds": 9.9,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段_开发板1#__0724_162302.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段",
+      "label": 0,
+      "windows": 64607,
+      "hours": 0.35893,
+      "mean_value": 4.663766948780348,
+      "max_value": 33.36879526344447,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段_开发板2#_0724_162305.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段",
+      "label": 0,
+      "windows": 61480,
+      "hours": 0.34156,
+      "mean_value": 8.148335747062736,
+      "max_value": 41.17968892826801,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段_开发板2#__0724_135126.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段",
+      "label": 0,
+      "windows": 60783,
+      "hours": 0.33768,
+      "mean_value": 5.315724704907651,
+      "max_value": 29.68075957030977,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_活动人员1_在1.5米外活动_24G频段_开发板1#_0727_135531.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1_在1.5米外活动_24G频段",
+      "label": 1,
+      "windows": 29144,
+      "hours": 0.16191,
+      "mean_value": 59.68106737144246,
+      "max_value": 83.93213800650942,
+      "positive_fraction": 0.9970148229481197,
+      "state_rises": 1,
+      "state_rises_per_hour": 6.176,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_活动人员1_在1.5米外活动_24G频段_开发板2#_0727_135533.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1_在1.5米外活动_24G频段",
+      "label": 1,
+      "windows": 59227,
+      "hours": 0.32904,
+      "mean_value": 57.84069792147634,
+      "max_value": 73.39613754094673,
+      "positive_fraction": 0.9974167187262566,
+      "state_rises": 2,
+      "state_rises_per_hour": 6.078,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_活动人员1靠近AP_24G频段_开发板1#_0720_094618.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近AP_24G频段",
+      "label": 1,
+      "windows": 58356,
+      "hours": 0.3242,
+      "mean_value": 84.66066113640385,
+      "max_value": 99.56952360498946,
+      "positive_fraction": 0.998509150730002,
+      "state_rises": 1,
+      "state_rises_per_hour": 3.085,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_活动人员1靠近AP_24G频段_开发板2#_0720_094623.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近AP_24G频段",
+      "label": 1,
+      "windows": 58148,
+      "hours": 0.32304,
+      "mean_value": 70.08078277912435,
+      "max_value": 90.65851368084746,
+      "positive_fraction": 0.9985038178441219,
+      "state_rises": 1,
+      "state_rises_per_hour": 3.096,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_活动人员1靠近STA_24G频段_开发板1#_0720_101928.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近STA_24G频段",
+      "label": 1,
+      "windows": 58230,
+      "hours": 0.3235,
+      "mean_value": 80.38947446433399,
+      "max_value": 99.66995503586796,
+      "positive_fraction": 0.9985059247810407,
+      "state_rises": 1,
+      "state_rises_per_hour": 3.091,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_活动人员1靠近STA_24G频段_开发板2#_0720_101916.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近STA_24G频段",
+      "label": 1,
+      "windows": 58928,
+      "hours": 0.32738,
+      "mean_value": 68.12174523379144,
+      "max_value": 86.30253787918035,
+      "positive_fraction": 0.9985236220472441,
+      "state_rises": 1,
+      "state_rises_per_hour": 3.055,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_活动人员2靠近AP_24G频段_开发板1#_0720_141634.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近AP_24G频段",
+      "label": 1,
+      "windows": 63556,
+      "hours": 0.35309,
+      "mean_value": 73.3748617326561,
+      "max_value": 90.96961018761762,
+      "positive_fraction": 0.9986311284536472,
+      "state_rises": 1,
+      "state_rises_per_hour": 2.832,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_活动人员2靠近AP_24G频段_开发板2#_0720_141635.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近AP_24G频段",
+      "label": 1,
+      "windows": 63707,
+      "hours": 0.35393,
+      "mean_value": 76.49620559315275,
+      "max_value": 92.06410911593606,
+      "positive_fraction": 0.9986343729888395,
+      "state_rises": 1,
+      "state_rises_per_hour": 2.825,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_活动人员2靠近STA_24G频段_开发板1#_0720_151701.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近STA_24G频段",
+      "label": 1,
+      "windows": 45163,
+      "hours": 0.25091,
+      "mean_value": 59.37230256539038,
+      "max_value": 89.4944185973994,
+      "positive_fraction": 0.9890397006399043,
+      "state_rises": 6,
+      "state_rises_per_hour": 23.913,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_活动人员2靠近STA_24G频段_开发板2#_0720_151702.txt",
+      "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近STA_24G频段",
+      "label": 1,
+      "windows": 62269,
+      "hours": 0.34594,
+      "mean_value": 77.83020862028914,
+      "max_value": 91.73983822541977,
+      "positive_fraction": 0.9986028360821597,
+      "state_rises": 1,
+      "state_rises_per_hour": 2.891,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/穿墙场景/exist_厚墙STA__24G频段_开发板1#_0730_142903.txt",
+      "group": "穿墙场景/exist_厚墙STA_24G频段",
+      "label": 1,
+      "windows": 25445,
+      "hours": 0.14136,
+      "mean_value": 67.33102809957239,
+      "max_value": 90.3714054307257,
+      "positive_fraction": 0.9965808606798978,
+      "state_rises": 1,
+      "state_rises_per_hour": 7.074,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/穿墙场景/exist_厚墙STA__24G频段_开发板2#_0730_142905.txt",
+      "group": "穿墙场景/exist_厚墙STA_24G频段",
+      "label": 1,
+      "windows": 26402,
+      "hours": 0.14668,
+      "mean_value": 70.63965023971204,
+      "max_value": 88.60973208669148,
+      "positive_fraction": 0.996704795091281,
+      "state_rises": 1,
+      "state_rises_per_hour": 6.818,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/穿墙场景/exist_穿门_室内STA__24G频段_开发板1#_0730_153615.txt",
+      "group": "穿墙场景/exist_穿门_室内STA_24G频段",
+      "label": 1,
+      "windows": 17331,
+      "hours": 0.09628,
+      "mean_value": 80.25669819686183,
+      "max_value": 97.1123346661495,
+      "positive_fraction": 0.9766314696209105,
+      "state_rises": 3,
+      "state_rises_per_hour": 31.158,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/穿墙场景/exist_穿门_室内STA__24G频段_开发板2#_0730_153621.txt",
+      "group": "穿墙场景/exist_穿门_室内STA_24G频段",
+      "label": 1,
+      "windows": 24103,
+      "hours": 0.13391,
+      "mean_value": 70.63740929373641,
+      "max_value": 99.99995790528142,
+      "positive_fraction": 0.9406297971206904,
+      "state_rises": 8,
+      "state_rises_per_hour": 59.744,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/穿墙场景/exist_穿门_室外AP侧__24G频段_开发板1#_0730_155205.txt",
+      "group": "穿墙场景/exist_穿门_室外AP侧_24G频段",
+      "label": 1,
+      "windows": 5983,
+      "hours": 0.03324,
+      "mean_value": 89.82717904016228,
+      "max_value": 97.95927869820609,
+      "positive_fraction": 0.9854587999331439,
+      "state_rises": 1,
+      "state_rises_per_hour": 30.085,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/穿墙场景/exist_穿门_室外AP侧__24G频段_开发板2#_0730_155209.txt",
+      "group": "穿墙场景/exist_穿门_室外AP侧_24G频段",
+      "label": 1,
+      "windows": 10093,
+      "hours": 0.05607,
+      "mean_value": 86.99236461158532,
+      "max_value": 99.80059618271228,
+      "positive_fraction": 0.9913801644704251,
+      "state_rises": 1,
+      "state_rises_per_hour": 17.834,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/穿墙场景/exist_薄墙_AP侧__24G频段_开发板1#_0730_163742.txt",
+      "group": "穿墙场景/exist_薄墙_AP侧_24G频段",
+      "label": 1,
+      "windows": 10870,
+      "hours": 0.06039,
+      "mean_value": 71.89615014414545,
+      "max_value": 95.73319668556175,
+      "positive_fraction": 0.9470101195952162,
+      "state_rises": 4,
+      "state_rises_per_hour": 66.237,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/穿墙场景/exist_薄墙_AP侧__24G频段_开发板2#_0730_163738.txt",
+      "group": "穿墙场景/exist_薄墙_AP侧_24G频段",
+      "label": 1,
+      "windows": 10870,
+      "hours": 0.06039,
+      "mean_value": 65.48611853236002,
+      "max_value": 87.56804430722552,
+      "positive_fraction": 0.9450781968721251,
+      "state_rises": 4,
+      "state_rises_per_hour": 66.237,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/穿墙场景/exist_薄墙_STA侧__24G频段_开发板1#_0730_162022.txt",
+      "group": "穿墙场景/exist_薄墙_STA侧_24G频段",
+      "label": 1,
+      "windows": 11302,
+      "hours": 0.06279,
+      "mean_value": 85.77927267932712,
+      "max_value": 99.98348755916335,
+      "positive_fraction": 0.9923022473898425,
+      "state_rises": 1,
+      "state_rises_per_hour": 15.926,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/穿墙场景/exist_薄墙_STA侧__24G频段_开发板2#_0730_162028.txt",
+      "group": "穿墙场景/exist_薄墙_STA侧_24G频段",
+      "label": 1,
+      "windows": 19187,
+      "hours": 0.10659,
+      "mean_value": 83.3552005777685,
+      "max_value": 99.88976283141481,
+      "positive_fraction": 0.9895241569812894,
+      "state_rises": 2,
+      "state_rises_per_hour": 18.763,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/穿墙场景/none_厚墙无人__24G频段_开发板1#_0730_151246.txt",
+      "group": "穿墙场景/none_厚墙无人_24G频段",
+      "label": 0,
+      "windows": 18574,
+      "hours": 0.10319,
+      "mean_value": 4.563917156653319,
+      "max_value": 23.492583989136996,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/穿墙场景/none_厚墙无人__24G频段_开发板2#_0730_151254.txt",
+      "group": "穿墙场景/none_厚墙无人_24G频段",
+      "label": 0,
+      "windows": 31002,
+      "hours": 0.17223,
+      "mean_value": 5.92947334349311,
+      "max_value": 38.76467782080163,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/穿墙场景/none_穿门无人__24G频段_开发板1#_0730_155821.txt",
+      "group": "穿墙场景/none_穿门无人_24G频段",
+      "label": 0,
+      "windows": 19797,
+      "hours": 0.10998,
+      "mean_value": 12.85603264424425,
+      "max_value": 34.79268685061585,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/穿墙场景/none_穿门无人__24G频段_开发板2#_0730_155825.txt",
+      "group": "穿墙场景/none_穿门无人_24G频段",
+      "label": 0,
+      "windows": 32024,
+      "hours": 0.17791,
+      "mean_value": 12.075819870432627,
+      "max_value": 24.213356418480952,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/穿墙场景/none_薄墙无人__24G频段_开发板1#_0730_164530.txt",
+      "group": "穿墙场景/none_薄墙无人_24G频段",
+      "label": 0,
+      "windows": 33698,
+      "hours": 0.18721,
+      "mean_value": 13.303237821227015,
+      "max_value": 80.29294115851188,
+      "positive_fraction": 0.004540328802896314,
+      "state_rises": 1,
+      "state_rises_per_hour": 5.342,
+      "first_rise_seconds": 1.74,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    },
+    {
+      "file": "../数据集/发出给高校学生/穿墙场景/none_薄墙无人__24G频段_开发板2#_0730_164535.txt",
+      "group": "穿墙场景/none_薄墙无人_24G频段",
+      "label": 0,
+      "windows": 33473,
+      "hours": 0.18596,
+      "mean_value": 10.853624092310193,
+      "max_value": 27.429014474205857,
+      "positive_fraction": 0.0,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "first_rise_seconds": null,
+      "thresholds": {
+        "enter": 43.027247760324826,
+        "exit": 29.217955807453663
+      }
+    }
+  ],
+  "groups": {
+    "公寓场景/公寓场景_APSTA视距无遮挡_无人_24G频段": {
+      "label": 0,
+      "hours": 0.4162,
+      "windows": 74910,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "mean_positive_fraction": 0.0
+    },
+    "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在AP侧活动_24G频段": {
+      "label": 1,
+      "hours": 0.2489,
+      "windows": 44799,
+      "state_rises": 2,
+      "state_rises_per_hour": 8.036,
+      "mean_positive_fraction": 0.996115982082399
+    },
+    "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在STA侧活动_24G频段": {
+      "label": 1,
+      "hours": 0.1354,
+      "windows": 24367,
+      "state_rises": 2,
+      "state_rises_per_hour": 14.773,
+      "mean_positive_fraction": 0.9887426578429939
+    },
+    "公寓场景/公寓场景_APSTA间距一堵墙_无人_24G频段": {
+      "label": 0,
+      "hours": 0.3383,
+      "windows": 60902,
+      "state_rises": 2,
+      "state_rises_per_hour": 5.911,
+      "mean_positive_fraction": 0.006582637674464645
+    },
+    "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在AP侧活动_24G频段": {
+      "label": 1,
+      "hours": 0.4045,
+      "windows": 72804,
+      "state_rises": 11,
+      "state_rises_per_hour": 27.196,
+      "mean_positive_fraction": 0.9919655320123586
+    },
+    "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在STA侧活动_24G频段": {
+      "label": 1,
+      "hours": 0.3631,
+      "windows": 65353,
+      "state_rises": 4,
+      "state_rises_per_hour": 11.017,
+      "mean_positive_fraction": 0.9962441478415366
+    },
+    "公寓场景/公寓场景_APSTA间距二堵墙_无人_24G频段": {
+      "label": 0,
+      "hours": 0.5556,
+      "windows": 100015,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "mean_positive_fraction": 0.0
+    },
+    "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在AP侧活动_24G频段": {
+      "label": 1,
+      "hours": 0.1994,
+      "windows": 35894,
+      "state_rises": 2,
+      "state_rises_per_hour": 10.03,
+      "mean_positive_fraction": 0.9951522869607525
+    },
+    "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在STA侧活动_24G频段": {
+      "label": 1,
+      "hours": 0.2026,
+      "windows": 36472,
+      "state_rises": 2,
+      "state_rises_per_hour": 9.871,
+      "mean_positive_fraction": 0.9952290272002844
+    },
+    "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在中间房间活动_24G频段": {
+      "label": 1,
+      "hours": 0.1357,
+      "windows": 24420,
+      "state_rises": 7,
+      "state_rises_per_hour": 51.596,
+      "mean_positive_fraction": 0.8142506142506143
+    },
+    "公寓场景/公寓场景_APSTA间距木柜_无人_24G频段": {
+      "label": 0,
+      "hours": 0.4219,
+      "windows": 75936,
+      "state_rises": 1,
+      "state_rises_per_hour": 2.37,
+      "mean_positive_fraction": 0.0036035798199530083
+    },
+    "公寓场景/公寓场景_APSTA间距木柜_活动人员_在AP侧活动_24G频段": {
+      "label": 1,
+      "hours": 0.3604,
+      "windows": 64880,
+      "state_rises": 2,
+      "state_rises_per_hour": 5.549,
+      "mean_positive_fraction": 0.9973181090501457
+    },
+    "公寓场景/公寓场景_APSTA间距木柜_活动人员_在STA侧活动_24G频段": {
+      "label": 1,
+      "hours": 0.34,
+      "windows": 61202,
+      "state_rises": 2,
+      "state_rises_per_hour": 5.882,
+      "mean_positive_fraction": 0.9971569051308335
+    },
+    "小会议室场景/小会议室_APSTA间距2米_无人_加金属设备在LOS径附近转动_24G频段": {
+      "label": 0,
+      "hours": 0.8947,
+      "windows": 161041,
+      "state_rises": 2,
+      "state_rises_per_hour": 2.235,
+      "mean_positive_fraction": 0.001530876603495109
+    },
+    "小会议室场景/小会议室_APSTA间距2米_无人_未加干扰_24G频段": {
+      "label": 0,
+      "hours": 1.2643,
+      "windows": 227565,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "mean_positive_fraction": 0.0
+    },
+    "小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段": {
+      "label": 0,
+      "hours": 1.4025,
+      "windows": 252445,
+      "state_rises": 1,
+      "state_rises_per_hour": 0.713,
+      "mean_positive_fraction": 0.0003545558520777735
+    },
+    "小会议室场景/小会议室_APSTA间距2米_活动人员1_在1.5米外活动_24G频段": {
+      "label": 1,
+      "hours": 0.4909,
+      "windows": 88371,
+      "state_rises": 3,
+      "state_rises_per_hour": 6.111,
+      "mean_positive_fraction": 0.9972157708371882
+    },
+    "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近AP_24G频段": {
+      "label": 1,
+      "hours": 0.6472,
+      "windows": 116504,
+      "state_rises": 2,
+      "state_rises_per_hour": 3.09,
+      "mean_positive_fraction": 0.9985064842870619
+    },
+    "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近STA_24G频段": {
+      "label": 1,
+      "hours": 0.6509,
+      "windows": 117158,
+      "state_rises": 2,
+      "state_rises_per_hour": 3.073,
+      "mean_positive_fraction": 0.9985147734141424
+    },
+    "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近AP_24G频段": {
+      "label": 1,
+      "hours": 0.707,
+      "windows": 127263,
+      "state_rises": 2,
+      "state_rises_per_hour": 2.829,
+      "mean_positive_fraction": 0.9986327507212434
+    },
+    "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近STA_24G频段": {
+      "label": 1,
+      "hours": 0.5969,
+      "windows": 107432,
+      "state_rises": 7,
+      "state_rises_per_hour": 11.728,
+      "mean_positive_fraction": 0.993821268361032
+    },
+    "穿墙场景/exist_厚墙STA_24G频段": {
+      "label": 1,
+      "hours": 0.288,
+      "windows": 51847,
+      "state_rises": 2,
+      "state_rises_per_hour": 6.943,
+      "mean_positive_fraction": 0.9966428278855894
+    },
+    "穿墙场景/exist_穿门_室内STA_24G频段": {
+      "label": 1,
+      "hours": 0.2302,
+      "windows": 41434,
+      "state_rises": 11,
+      "state_rises_per_hour": 47.787,
+      "mean_positive_fraction": 0.9586306333708005
+    },
+    "穿墙场景/exist_穿门_室外AP侧_24G频段": {
+      "label": 1,
+      "hours": 0.0893,
+      "windows": 16076,
+      "state_rises": 2,
+      "state_rises_per_hour": 22.394,
+      "mean_positive_fraction": 0.9884194822017844
+    },
+    "穿墙场景/exist_薄墙_AP侧_24G频段": {
+      "label": 1,
+      "hours": 0.1208,
+      "windows": 21740,
+      "state_rises": 8,
+      "state_rises_per_hour": 66.236,
+      "mean_positive_fraction": 0.9460441582336707
+    },
+    "穿墙场景/exist_薄墙_STA侧_24G频段": {
+      "label": 1,
+      "hours": 0.1694,
+      "windows": 30489,
+      "state_rises": 3,
+      "state_rises_per_hour": 17.712,
+      "mean_positive_fraction": 0.990913202185566
+    },
+    "穿墙场景/none_厚墙无人_24G频段": {
+      "label": 0,
+      "hours": 0.2754,
+      "windows": 49576,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "mean_positive_fraction": 0.0
+    },
+    "穿墙场景/none_穿门无人_24G频段": {
+      "label": 0,
+      "hours": 0.2879,
+      "windows": 51821,
+      "state_rises": 0,
+      "state_rises_per_hour": 0.0,
+      "mean_positive_fraction": 0.0
+    },
+    "穿墙场景/none_薄墙无人_24G频段": {
+      "label": 0,
+      "hours": 0.3732,
+      "windows": 67171,
+      "state_rises": 1,
+      "state_rises_per_hour": 2.68,
+      "mean_positive_fraction": 0.002270164401448157
+    }
+  },
+  "csv": {}
+}

@@ -1,0 +1,96 @@
+{
+  "samples": 16884,
+  "rule": {
+    "dom_mean_1200": [
+      0.25,
+      1.5
+    ],
+    "seg_std_1200": 0.18,
+    "kurtosis_1200": -0.2
+  },
+  "per_group": [
+    {
+      "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在STA侧活动_24G频段",
+      "label": 1,
+      "windows": 1876,
+      "main_positive": 1.0,
+      "gated_positive": 1.0,
+      "rule_flag": 0.0,
+      "flipped": 0
+    },
+    {
+      "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在中间房间活动_24G频段",
+      "label": 1,
+      "windows": 1876,
+      "main_positive": 0.8619402985074627,
+      "gated_positive": 0.8619402985074627,
+      "rule_flag": 0.0,
+      "flipped": 0
+    },
+    {
+      "group": "小会议室场景/小会议室_APSTA间距2米_无人_加金属设备在LOS径附近转动_24G频段",
+      "label": 0,
+      "windows": 3752,
+      "main_positive": 0.0031982942430703624,
+      "gated_positive": 0.0,
+      "rule_flag": 0.7550639658848614,
+      "flipped": 12
+    },
+    {
+      "group": "小会议室场景/小会议室_APSTA间距2米_无人_未加干扰_24G频段",
+      "label": 0,
+      "windows": 1876,
+      "main_positive": 0.0,
+      "gated_positive": 0.0,
+      "rule_flag": 0.0,
+      "flipped": 0
+    },
+    {
+      "group": "小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段",
+      "label": 0,
+      "windows": 3752,
+      "main_positive": 0.0,
+      "gated_positive": 0.0,
+      "rule_flag": 0.0,
+      "flipped": 0
+    },
+    {
+      "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近STA_24G频段",
+      "label": 1,
+      "windows": 1876,
+      "main_positive": 1.0,
+      "gated_positive": 1.0,
+      "rule_flag": 0.0,
+      "flipped": 0
+    },
+    {
+      "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近AP_24G频段",
+      "label": 1,
+      "windows": 1876,
+      "main_positive": 1.0,
+      "gated_positive": 1.0,
+      "rule_flag": 0.0,
+      "flipped": 0
+    }
+  ],
+  "aggregate": {
+    "person": {
+      "groups": 4,
+      "main": 0.9654850746268657,
+      "gated": 0.9654850746268657,
+      "rule_flag": 0.0
+    },
+    "artifact": {
+      "groups": 2,
+      "main": 0.0015991471215351812,
+      "gated": 0.0,
+      "rule_flag": 0.3775319829424307
+    },
+    "static": {
+      "groups": 1,
+      "main": 0.0,
+      "gated": 0.0,
+      "rule_flag": 0.0
+    }
+  }
+}

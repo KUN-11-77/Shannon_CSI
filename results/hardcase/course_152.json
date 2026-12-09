@@ -1,0 +1,16 @@
+{
+  "protocol": "course random 8:2, 4000-frame cache, 152-D",
+  "accuracy": 0.9905643893063079,
+  "balanced_accuracy": 0.9919189632462828,
+  "test_windows": 45784,
+  "confusion": [
+    [
+      17025,
+      47
+    ],
+    [
+      385,
+      28327
+    ]
+  ]
+}

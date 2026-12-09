@@ -1,0 +1,149 @@
+{
+  "baseline": {
+    "metal_test_fpr": 0.7874,
+    "middle_test_recall": 0.6665,
+    "normal_test": {
+      "a1": 0.9999,
+      "a2": 0.9999,
+      "cab": 1.0,
+      "thin": 0.9849
+    },
+    "normal_ba": 0.9924,
+    "combined": 0.716
+  },
+  "configs": [
+    {
+      "config": [
+        0.2,
+        2,
+        10
+      ],
+      "metal_val_tnr": 0.9696,
+      "middle_val_recall": 0.864,
+      "metal_test_fpr": 0.0217,
+      "middle_test_recall": 0.9404,
+      "normal_test": {
+        "a1": 0.9573,
+        "a2": 0.9995,
+        "cab": 1.0,
+        "thin": 0.9426
+      },
+      "normal_ba": 0.9641,
+      "combined": 0.9617
+    },
+    {
+      "config": [
+        0.1,
+        2,
+        10
+      ],
+      "metal_val_tnr": 0.9521,
+      "middle_val_recall": 0.8698,
+      "metal_test_fpr": 0.039,
+      "middle_test_recall": 0.945,
+      "normal_test": {
+        "a1": 0.966,
+        "a2": 0.9998,
+        "cab": 1.0,
+        "thin": 0.9482
+      },
+      "normal_ba": 0.9684,
+      "combined": 0.9607
+    },
+    {
+      "config": [
+        0.2,
+        2,
+        5
+      ],
+      "metal_val_tnr": 0.972,
+      "middle_val_recall": 0.9247,
+      "metal_test_fpr": 0.0197,
+      "middle_test_recall": 0.9717,
+      "normal_test": {
+        "a1": 0.9675,
+        "a2": 0.9997,
+        "cab": 1.0,
+        "thin": 0.8968
+      },
+      "normal_ba": 0.9429,
+      "combined": 0.9594
+    },
+    {
+      "config": [
+        0.1,
+        1,
+        10
+      ],
+      "metal_val_tnr": 0.957,
+      "middle_val_recall": 0.674,
+      "metal_test_fpr": 0.0351,
+      "middle_test_recall": 0.881,
+      "normal_test": {
+        "a1": 0.968,
+        "a2": 0.9998,
+        "cab": 1.0,
+        "thin": 0.9623
+      },
+      "normal_ba": 0.9758,
+      "combined": 0.9494
+    },
+    {
+      "config": [
+        0.2,
+        1,
+        10
+      ],
+      "metal_val_tnr": 0.9717,
+      "middle_val_recall": 0.6702,
+      "metal_test_fpr": 0.019,
+      "middle_test_recall": 0.8757,
+      "normal_test": {
+        "a1": 0.9592,
+        "a2": 0.9995,
+        "cab": 1.0,
+        "thin": 0.9573
+      },
+      "normal_ba": 0.9718,
+      "combined": 0.9501
+    },
+    {
+      "config": [
+        0.2,
+        1,
+        5
+      ],
+      "metal_val_tnr": 0.9733,
+      "middle_val_recall": 0.8023,
+      "metal_test_fpr": 0.0178,
+      "middle_test_recall": 0.9235,
+      "normal_test": {
+        "a1": 0.9698,
+        "a2": 0.9997,
+        "cab": 1.0,
+        "thin": 0.9144
+      },
+      "normal_ba": 0.9521,
+      "combined": 0.9525
+    },
+    {
+      "config": [
+        0.5,
+        2,
+        10
+      ],
+      "metal_val_tnr": 0.9848,
+      "middle_val_recall": 0.8539,
+      "metal_test_fpr": 0.0115,
+      "middle_test_recall": 0.9355,
+      "normal_test": {
+        "a1": 0.9446,
+        "a2": 0.9985,
+        "cab": 1.0,
+        "thin": 0.9396
+      },
+      "normal_ba": 0.9603,
+      "combined": 0.9612
+    }
+  ]
+}

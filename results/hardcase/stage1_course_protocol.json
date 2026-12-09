@@ -1,0 +1,36 @@
+[
+  {
+    "name": "course_random8:2 baseline",
+    "train_windows": 99946,
+    "test_windows": 453978,
+    "accuracy": 0.9819,
+    "balanced_accuracy": 0.982,
+    "confusion": [
+      [
+        222750,
+        1527
+      ],
+      [
+        6706,
+        222995
+      ]
+    ]
+  },
+  {
+    "name": "course_random8:2 adapted",
+    "train_windows": 248537,
+    "test_windows": 453978,
+    "accuracy": 0.9742,
+    "balanced_accuracy": 0.9745,
+    "confusion": [
+      [
+        223795,
+        482
+      ],
+      [
+        11243,
+        218458
+      ]
+    ]
+  }
+]
