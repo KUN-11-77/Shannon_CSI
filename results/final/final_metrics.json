@@ -1,0 +1,353 @@
+{
+ "generated_at": "2026-12-10 01:24:12",
+ "protocol": {
+  "dataset": "29 acquisition groups, 10 domains, 2,269,887 cached windows",
+  "group_5fold": "StratifiedGroupKFold(5, shuffle=True, random_state=42)",
+  "random": "train_test_split(test_size=0.2, random_state=42, stratify=y)",
+  "lodo": "leave-one-domain-out; feature selection/threshold never see the held-out domain",
+  "live": "same ESP32-C5 serial stream, fixed thresholds, no field calibration"
+ },
+ "models": {
+  "teacher41": {
+   "path": "results/final/teacher41_72k.joblib",
+   "features": 41,
+   "model": "RBF SVM C=32 gamma=2 (no scaler)",
+   "bytes": 6183467,
+   "thresholds": {
+    "enter": 46.66678430878381,
+    "exit": 39.84062853805845
+   },
+   "hysteresis": {
+    "enter_count": 5,
+    "exit_count": 8
+   }
+  },
+  "varspan": {
+   "path": "results/final/model_varspan_linear.joblib",
+   "features": 82,
+   "model": "linear SVM C=0.01, ClipStandardScaler",
+   "layout": "0:41,79:120",
+   "bytes": 3012,
+   "thresholds": {
+    "enter": 92.0,
+    "exit": 87.0
+   },
+   "hysteresis": {
+    "enter_count": 12,
+    "exit_count": 18
+   },
+   "threshold_selection": "training empty 99.99th percentile (92.2) rounded up; no live data used"
+  }
+ },
+ "dataset": {
+  "teacher41": {
+   "group_ba": 0.6543,
+   "group_acc": 0.7299,
+   "group_auc": 0.8087,
+   "random_acc": 0.8819,
+   "random_ba": 0.8997,
+   "random_auc": 0.9614,
+   "lodo_ba": 0.79,
+   "lodo_auc": 0.862
+  },
+  "varspan": {
+   "group_ba": 0.9523,
+   "group_acc": 0.943,
+   "group_auc": 0.9766,
+   "random_acc": 0.9623,
+   "random_ba": 0.9697,
+   "random_auc": 0.9937,
+   "lodo_ba": 0.959,
+   "lodo_auc": 0.984
+  }
+ },
+ "event_lodo_varspan": {
+  "person_positive_fraction_mean": 0.943,
+  "clean_empty_positive_fraction": 0.0063,
+  "los_empty_positive_fraction": 0.0,
+  "metal_empty_positive_fraction": 0.7944,
+  "per_domain_median_empty_value": {
+   "会议/clean": 13.03,
+   "会议/metal": 34.03,
+   "会议/plant": 12.06,
+   "公寓/LOS": 16.68,
+   "公寓/cabinet": 15.11,
+   "公寓/wall1": 1.93,
+   "公寓/wall2": 14.95,
+   "穿墙/door": 14.45,
+   "穿墙/thick": 7.31,
+   "穿墙/thin": 13.5
+  }
+ },
+ "live": {
+  "quiet_empty_0112_60s": {
+   "label_note": "按用户约定 01:00 后为空房；60 s real-time serial",
+   "teacher": {
+    "median_value": 13.1,
+    "p90_value": 15.6,
+    "state_positive_fraction": 0.0,
+    "state_rises": 0
+   },
+   "varspan_threshold_70": {
+    "median_value": 22.4,
+    "p90_value": 39.2,
+    "state_positive_fraction": 0.0219,
+    "state_rises": 1
+   },
+   "varspan_threshold_92": {
+    "max_value": 84.7,
+    "state_positive_fraction": 0.0,
+    "state_rises": 0
+   }
+  },
+  "occupied_0118_0123_5min": {
+   "label_note": "房间明显有人/活动；不是空房样本",
+   "teacher": {
+    "median_value": 86.9,
+    "state_positive_fraction": 0.6162,
+    "state_rises": 15
+   },
+   "varspan": {
+    "median_value": 98.0,
+    "state_positive_fraction": 0.6791,
+    "state_rises": 13
+   }
+  },
+  "ensemble_0124_60s": {
+   "label_note": "按约定标注空房，但可能仍有室友/走廊活动",
+   "teacher": {
+    "state_positive_fraction": 0.0052,
+    "state_rises": 1
+   },
+   "aux_high_confidence": {
+    "state_positive_fraction": 0.0,
+    "state_rises": 0,
+    "threshold": 95.0
+   },
+   "final_or": {
+    "state_positive_fraction": 0.0052,
+    "state_rises": 2,
+    "note": "equals teacher after aux threshold raised to 95"
+   },
+   "note": "aux 在 01:21:25 到 93.9，老师只有 8.2；OR 触发一次误报",
+   "longer_replay_0122_0125": {
+    "teacher_positive": 0.55,
+    "fusion_positive": 0.849,
+    "conclusion": "the 3.7 min segment was active; the 60 s sub-segment was not a valid empty sample"
+   }
+  },
+  "person_sitting_0040_60s": {
+   "teacher": {
+    "median_value": 34.5,
+    "state_positive_fraction": 0.43
+   },
+   "varspan_threshold_70": {
+    "median_value": 66.4,
+    "state_positive_fraction": 0.485
+   },
+   "varspan_threshold_92": {
+    "state_positive_fraction": 0.231
+   }
+  },
+  "dataset_walking_120s": {
+   "teacher": {
+    "median_value": 99.9,
+    "state_positive_fraction": 0.997
+   },
+   "varspan": {
+    "median_value": 98.6,
+    "state_positive_fraction": 0.969
+   }
+  }
+ },
+ "caveats": [
+  "Overnight dorm labels are uncertain: roommates may still be present; 01:18-01:23 both models say person.",
+  "No 12-hour empty-room measurement yet; cannot claim zero false triggers.",
+  "Metal rotation remains a known failure without the periodic gate.",
+  "The packaged CSI__50Hz27SBCW150.model expects 59 features (27 subcarriers) and does not match the 38-subcarrier/80-frame runtime script.",
+  "The teacher baseline is a same-window retrain, not the original 228,920-window course model."
+ ],
+ "ablation": {
+  "question": "which feature block makes the live empty score drift?",
+  "live_quiet_empty_01_12_median_value": {
+   "varspan_82_no_spectral": 22.4,
+   "stable100_including_spectral": 73.0,
+   "spec120_all_linear_including_all_blocks": 68.4
+  },
+  "interpretation": "Adding the 8-12 spectral / signal-quality features raises the empty-room score in this room from ~22 to ~70; the 82-D varspan view deliberately excludes them. On the dataset LODO the spectral views are strong, so this is a deployment-domain trade-off, not a feature bug.",
+  "dataset_lodo_ba": {
+   "varspan": 0.959,
+   "spec120_all": 0.975,
+   "stable100": 0.974
+  }
+ },
+ "consistency_check": {
+  "method": "recompute the 160-D feature vector from raw CSI with the live path and compare to the per-log training cache",
+  "logs": [
+   "小会议室_APSTA间距2米_无人_未加干扰_24G频段_开发板1#_0720_122454.txt",
+   "小会议室_APSTA间距2米_活动人员1靠近AP_24G频段_开发板1#_0720_094618.txt"
+  ],
+  "windows_per_log": 300,
+  "max_abs_difference": 0.0,
+  "mean_abs_difference": 0.0,
+  "allclose_atol_1e-4": true,
+  "interpretation": "training and live preprocessing/feature order are identical for the checked logs"
+ },
+ "fusion": {
+  "name": "teacher SVM + temporal presence fusion (TPF)",
+  "script": "src/live_fusion.py",
+  "base_model": "results/final/teacher41_72k.joblib",
+  "parameters": {
+   "slow_q90_window_s": 10.0,
+   "slow_q90_threshold": 50.0,
+   "clear_after_s": 3.0,
+   "clear_below_value": 20.0,
+   "fast_path": "teacher bundle state (enter 46.67 / exit 39.84, 5/8)"
+  },
+  "why": "fast path keeps walking/entry response; slow path accumulates the teacher's own high scores over 10 s to catch stationary/low-activity people; no new features, no field calibration",
+  "live": {
+   "quiet_0112_60s": {
+    "teacher_positive": 0.0035,
+    "fused_positive": 0.0035,
+    "rises": 1,
+    "q90_max": 29.1
+   },
+   "empty4_120s": {
+    "teacher_positive": 0.009,
+    "fused_positive": 0.009,
+    "rises": 2
+   },
+   "person_sitting_60s": {
+    "teacher_positive": 0.43,
+    "fused_positive": 1.0
+   },
+   "person_full_5min": {
+    "teacher_positive": 0.316,
+    "fused_positive": 0.649
+   },
+   "active_0122_3_7min": {
+    "teacher_positive": 0.55,
+    "fused_positive": 0.849
+   },
+   "dataset_walking_120s": {
+    "teacher_positive": 0.997,
+    "fused_positive": 1.0
+   },
+   "realtime_0138_60s": {
+    "final_positive": 0.518,
+    "note": "room was active for ~30 s; not an empty sample"
+   },
+   "morning_true_empty_0803_0858": {
+    "files": 12,
+    "windows": 178860,
+    "hours": 0.994,
+    "teacher_positive": 0.00057,
+    "fusion_positive": 0.00057,
+    "teacher_state_rises": 2,
+    "fusion_state_rises": 2,
+    "fusion_rises_per_hour": 2.01,
+    "median_value": 13.8,
+    "note": "true morning empty period (08:03-08:58, 60 min); activity starts at 09:03"
+   }
+  },
+  "boundary": "The 10 s slow path can hold presence for up to ~3 s after a person leaves (clear timeout); it is not a 2 s-enter guarantee for stationary people. It is a deployment post-processing layer, not a new cross-domain feature model.",
+  "latency": {
+   "entry": "0 extra frames after the person segment boundary; the 80-frame (1.6 s) window is the dominant delay, so ~1.6 s total",
+   "exit": "2.56 s measured on a concatenated person->empty raw-log replay",
+   "protocol": "first 3000 valid frames of a dataset person log concatenated with 3000 valid frames of a dataset empty log, replayed through the same live pipeline"
+  },
+  "dataset_event_5000_windows_per_file": {
+   "empty_hours": 0.6112,
+   "empty_files": 22,
+   "empty_teacher_rises_per_hour": 62.18,
+   "empty_fused_rises_per_hour": 27.82,
+   "empty_teacher_positive": 0.0232,
+   "empty_fused_positive": 0.0752,
+   "person_files": 37,
+   "person_teacher_positive": 0.7945,
+   "person_fused_positive": 0.9555,
+   "person_files_detected_teacher": 30,
+   "person_files_detected_fused": 36
+  },
+  "lodo_event_2000_windows_per_file": {
+   "protocol": "for each domain, train teacher only on the other domains; replay first 2000 windows of every file; fixed fusion parameters",
+   "empty_hours": 0.2444,
+   "empty_rises_teacher": 17,
+   "empty_rises_fusion": 4,
+   "empty_rises_per_hour_teacher": 69.6,
+   "empty_rises_per_hour_fusion": 16.4,
+   "person_positive_teacher": 0.728,
+   "person_positive_fusion": 0.874,
+   "person_files_detected_teacher": 28,
+   "person_files_detected_fusion": 33,
+   "person_files_total": 37,
+   "note": "empty hours are small; treat rates as a paired comparison, not a 12 h guarantee"
+  }
+ },
+ "live_varspan_true_empty_0803_0858": {
+  "files": 12,
+  "windows": 178860,
+  "hours": 0.994,
+  "positive_fraction": 0.00041,
+  "state_rises": 1,
+  "rises_per_hour": 1.01,
+  "median_value": 18.4,
+  "max_value": 96.0,
+  "threshold_enter": 92.0,
+  "note": "82-D varspan, no calibration, same true empty period as the fusion check"
+ },
+ "fan_live": {
+  "fan_on_empty_120s": {
+   "file": "results/live_20261210/fan_on_empty_1725.csv",
+   "teacher_positive": 0.0,
+   "aux_positive": 0.0,
+   "fusion_positive": 0.0,
+   "fusion_rises": 0,
+   "teacher_max": 31.3,
+   "aux_max": 39.5
+  },
+  "fan_on_sitting_60s": {
+   "file": "results/live_20261210/fan_two_phase_1730.csv",
+   "teacher_positive": 0.0,
+   "aux_positive": 0.0,
+   "fusion_positive": 0.0,
+   "teacher_median": 13.0,
+   "aux_median": 18.8
+  },
+  "fan_on_walking_30s": {
+   "file": "results/live_20261210/fan_walk_1735.csv",
+   "teacher_positive": 0.184,
+   "aux_positive": 0.0,
+   "fusion_positive": 0.748,
+   "teacher_median": 22.3,
+   "aux_median": 54.0,
+   "after_stop_fusion_positive": 0.058
+  },
+  "note": "fan empty is safe; fan+walking is detectable by fusion; fan+stationary sitting is lost by all three models"
+ },
+ "varspan_nlos_live": {
+  "file": "results/live_20261210/varspan_nlos_test_1752.csv",
+  "placement": "router in living room, ESP32 in room (through-wall/NLOS), RSSI about -69 dBm",
+  "empty1_60s": {
+   "median_value": 33.6,
+   "positive_fraction": 0.016,
+   "rises": 1
+  },
+  "walk_60s": {
+   "median_value": 74.7,
+   "positive_fraction": 0.46,
+   "rises": 5
+  },
+  "sit_60s": {
+   "median_value": 8.8,
+   "positive_fraction": 0.055,
+   "rises": 1
+  },
+  "empty2_60s": {
+   "median_value": 44.5,
+   "positive_fraction": 0.15,
+   "rises": 6
+  },
+  "note": "82-D is strong in LOS/dataset but not reliable in this through-wall live placement"
+ }
+}

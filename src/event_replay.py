@@ -22,6 +22,8 @@ import joblib
 import numpy as np
 
 BASE = Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(BASE))
 
 
 def value_of(score: np.ndarray, center: float, scale: float) -> np.ndarray:

@@ -12,35 +12,39 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-`requirements.txt` 包含课程 `hampel` 包需要的 pandas，以及串口和绘图依赖。
+国内网络建议加清华源：
+
+```bash
+pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+```
 
 ## 2. 数据
 
 数据集不随仓库分发。默认放在仓库父目录：
 
-```
+```text
 ../数据集/发出给高校学生/
 ├── 公寓场景/
 ├── 小会议室场景/
 └── 穿墙场景/
 ```
 
-如果放在别处，设置环境变量：
+如果放在别处：
 
 ```bash
 export CSI_DATASET=/path/to/数据集/发出给高校学生
 ```
 
-课程预处理工具已经放在 `course_tools/`，不需要再从课程目录拷贝。
+课程预处理工具已经在 `course_tools/`，不需要额外拷贝。
 
 ## 3. 特征缓存
 
-最终方案只需要两份缓存。
+最终流程只需要两份缓存。
 
 ```bash
 # 160 列缓存：120 维幅度特征 + 8 列周期性摘要 + 10 维信号质量
 # + 10 维跨子载波相关 + 12 维多尺度频谱
-# 8 进程约 40 分钟，输出 results/features160_all.npz
+# 8 进程约 40 分钟
 python src/extract_extra.py --workers 8
 
 # 1200 帧长时特征，门控使用；约 30–40 分钟
@@ -48,13 +52,14 @@ python src/diag_longwindow.py --all-logs --workers 8 --max-frames 0 \
   --every 10 --output results/longwindow_all.npz
 ```
 
-两份缓存的窗口顺序一一对应。`extract_extra.py` 会校验前 128 列与基础缓存一致；`diag_longwindow.py` 会写出逐日志窗口数。
+输出：
 
-如果只想先做冒烟测试，加 `--max-logs 2 --max-frames 4000`，确认流程能走通后再跑全量。
+```text
+results/features160_all.npz
+results/longwindow_all.npz
+```
 
-## 4. 复现报告数字
-
-### 4.1 全量按组五折和随机 8:2
+## 4. 数据集结果
 
 ```bash
 python src/eval_report_full.py \
@@ -63,40 +68,67 @@ python src/eval_report_full.py \
   --output results/reference/full_protocol.json
 ```
 
-预期结果：
+预期：
 
-| 特征集 | 按组五折组宏 BA | 随机 8:2 准确率 |
+| 特征集 | 按组五折组宏 BA | 随机 8:2 |
 |---|---:|---:|
 | 41 | 71.13% | 84.37% |
 | 120 | 91.50% | 98.64% |
 | 132 | 93.79% | 99.63% |
 | 152 | 92.07% | 99.71% |
 
-脚本使用 `group_splits(..., seed=42)` 做五折，随机 8:2 使用 `train_test_split(test_size=0.2, random_state=42)`，测试集 453,978 个窗口。每折训练逻辑回归 C=0.01，类别权重平衡。
+## 5. 82 维 varspan 跨域实验
 
-### 4.2 周期门控事件评估
+训练：
 
 ```bash
-python src/eval_gate_132.py \
-  --cache results/features160_all.npz \
-  --long-cache results/longwindow_all.npz \
-  --features 132 \
-  --output results/reference/gate_event.json
+python src/train_robust_svm.py \
+  --view varspan --model linear --C 0.01 --per-group 5000 \
+  --output results/final/model_varspan_linear.joblib
 ```
 
-预期结果：
+留一采集域 LODO 评估：
 
-| 指标 | 频谱增强 | 频谱增强 + 门控 |
-|---|---:|---:|
-| 空房事件/小时 | 0.96 | 1.77 |
-| 金属子组事件/小时 | 2.24 | 7.82 |
-| 金属组判为有人占比 | 99.9% | 2.4% |
-| 人体组判为有人占比 | 92.18% | 92.18% |
-| 静态空房事件/小时 | 1.34 | 1.34 |
+```bash
+python src/eval_lodo_event.py \
+  --view varspan --model linear --C 0.01 --per-group 5000 \
+  --output results/reference/lodo_varspan.json
+```
 
-加上 `--features 132,152` 会同时评估全特征方案，约多花一倍时间。
+预期 LODO BA 约 **95.9%**。
 
-### 4.3 训练最终模型
+## 6. 41 维老师模型 + 时域融合
+
+训练轻量老师模型：
+
+```bash
+python src/train_robust_svm.py \
+  --view 41 --model rbf --C 32 --gamma 2 --per-group 2500 \
+  --output results/final/teacher41_72k.joblib
+```
+
+事件级融合评估：
+
+```bash
+python src/eval_fusion.py \
+  --teacher results/final/teacher41_72k.joblib \
+  --cache results/features160_all.npz \
+  --windows-per-file 2000 \
+  --output results/reference/fusion_event.json
+```
+
+预期：
+
+```text
+空房状态上升：约 16.4 次/小时
+有人覆盖率：约 87.4%
+现场坐着/轻活动：100%
+离开延迟：约 2.56 秒
+```
+
+## 7. 132 维模型和门控
+
+训练：
 
 ```bash
 python src/train_final.py \
@@ -106,52 +138,62 @@ python src/train_final.py \
   --output results/final/model132.joblib
 ```
 
-预期输出：5.5 KB 模型，133 个参数。训练使用 100,000 个采样窗口，按采集组留出 20% 做分数校准，最后在全部采样窗口上重训。
-
-### 4.4 事件回放和在线检测
+门控事件评估：
 
 ```bash
-# 事件级回放
-python src/event_replay.py --bundle results/final/model132.joblib \
-  --cache results/features160_all.npz --stride 3
-
-# 离线回放一条日志
-python src/live_presence.py --bundle results/final/model132.joblib \
-  --log "../数据集/发出给高校学生/公寓场景/<日志>.txt" --mode balanced
-
-# 串口实时检测
-python src/live_presence.py --bundle results/final/model132.joblib \
-  --port /dev/tty.usbserial-XXXX --baudrate 921600 --mode balanced
+python src/eval_gate_132.py \
+  --cache results/features160_all.npz \
+  --long-cache results/longwindow_all.npz \
+  --features 132 \
+  --output results/reference/gate_event.json
 ```
 
-macOS 的串口一般是 `/dev/tty.usbserial-*` 或 `/dev/tty.SLAB_USBtoUART`；Windows 是 `COM3` 这类端口。ESP32-C5 波特率用 921600。
+## 8. 实时绿色窗口
 
-## 5. 实时波形
-
-接好路由器和 ESP32-C5 后，先确认系统识别到串口：
+老师同款绿色 0/1 窗口：
 
 ```bash
-python src/live_waveform.py --list-ports
+# 部署版：41 维 + 融合
+python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
+  --bundle results/final/teacher41_72k.joblib
+
+# 82 维
+python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
+  --bundle results/final/model_varspan_linear.joblib --no-fusion
+
+# 132 维
+python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
+  --bundle results/final/model132.joblib
 ```
 
-再启动波形：
+浏览器版：
 
 ```bash
-python src/live_waveform.py --port /dev/tty.usbserial-XXXX --baudrate 921600
+python src/live_web.py --port /dev/cu.usbmodem11301 \
+  --bundle results/final/model_varspan_linear.joblib
 ```
 
-加 `--save waveform.png` 可以把当前画面保存成图片；没有硬件时用 `--log` 回放日志也能画。
-
-默认画最近 10 秒、6 个子载波的幅度。加 `--bundle results/final/model132.joblib` 会在标题里同时显示当前存在值和有人/无人状态。
-
-没有硬件时可以用日志回放：
+单模型实时检测（不画图）：
 
 ```bash
-python src/live_waveform.py \
-  --log "../数据集/发出给高校学生/小会议室场景/<日志>.txt"
+python src/live_fusion.py --port /dev/cu.usbmodem11301 \
+  --bundle results/final/teacher41_72k.joblib
 ```
 
-## 6. 报告图表
+## 9. 部署要求
+
+```text
+距离：约 2 米视距
+RSSI：约 -35 ～ -60 dBm
+频段：2.4 GHz，20 MHz
+天线：高度和方向与采集时一致
+环境：视距内不要有金属板、机箱、显示器背板
+人员：在路由器和 ESP32 之间活动
+```
+
+近距离强信号会让 132 的空房 value 从约 14 抬到 94；这不是阈值问题，是采集几何超出了训练分布。
+
+## 10. 报告
 
 ```bash
 python src/build_report_assets.py
@@ -160,21 +202,12 @@ xelatex main.tex
 xelatex main.tex
 ```
 
-需要 TeX Live，包含 ctex 和 fandol 字体。编译产物是 `report/main.pdf`。如果 `xelatex` 不在 PATH，直接用 TeX Live 的完整路径。
+需要 TeX Live，包含 ctex 和 fandol 字体。编译产物是 `report/main.pdf`。
 
-## 7. 常见问题
-
-- `ModuleNotFoundError: pandas`：确认虚拟环境已激活，并执行过 `pip install -r requirements.txt`。
-- 找不到日志：检查 `CSI_DATASET` 或 `../数据集/发出给高校学生`。
-- 内存不足：`features160_all.npz` 约 1.3 GB，加载后占 2 GB 左右；先关掉其他程序，或用 `--max-logs` 做小规模测试。
-- 串口没有数据：确认波特率是 921600，ESP32-C5 已上电，日志里能看到 `CSI_DATA`。
-- 门控启动慢：需要 1200 帧历史，约 24 秒；标记平滑还要约 18 秒，冷启动约 42 秒后进入稳定状态。
-- 结果和报告差 0.01 个百分点：检查是否用了相同的 `random_state=42` 和 `test_size=0.2`；类别权重、C 值也必须一致。
-
-## 8. 口径说明
+## 11. 口径说明
 
 - P1 全量按组五折：2,269,887 个窗口，按采集组五折，固定 C=0.01。
-- P2 全量随机 8:2：同样的窗口，按窗口随机划分，测试集 453,978 个。
+- P2 全量随机 8:2：同样的窗口，测试集 453,978 个。
 - P3 事件回放：按组五折，每折训练 5 万个窗口，步长 3，双阈值 8/15。
 - 课程基线复现：课程原来的 228,920 个窗口，41 维 SVM，C=32，gamma=2；随机 8:2 为 90.82%，按组五折为 62.59%。
 

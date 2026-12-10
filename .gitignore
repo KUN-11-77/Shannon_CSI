@@ -17,8 +17,16 @@ results/verify_parts/
 results/logs/
 results/final/*raw*.txt
 
+# 现场实流原始日志（体积大，保留本机复现）
+results/live_20261210/raw/
+results/live_20261210/*.txt
+
 # LaTeX 中间文件，保留 main.pdf
 report/main.aux
 report/main.log
 report/main.out
 report/main.toc
+
+results/live_20261210/
+
+experiments/

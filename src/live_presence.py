@@ -122,16 +122,20 @@ class Detector:
         if self.frames % max(1, self.stride) != 0:
             return None
         base_count = 128 if self.columns else self.feature_count
-        feat = extended_features(np.asarray(teacher, dtype=np.float64), window,
-                                 base_count).astype(np.float32)
-        if self.columns:
-            extra = np.array(
-                e1_features(window, np.asarray(self.rssi_hist, dtype=np.float64))
-                + e2a_features(window)
-                + e2b_features(np.asarray(self.long_hist, dtype=np.float64)),
-                dtype=np.float32)
-            full = np.concatenate((feat, extra))
-            feat = np.concatenate([full[a:b] for a, b in self.columns])
+        try:
+            feat = extended_features(np.asarray(teacher, dtype=np.float64), window,
+                                     base_count).astype(np.float32)
+            if self.columns:
+                extra = np.array(
+                    e1_features(window, np.asarray(self.rssi_hist, dtype=np.float64))
+                    + e2a_features(window)
+                    + e2b_features(np.asarray(self.long_hist, dtype=np.float64)),
+                    dtype=np.float32)
+                full = np.concatenate((feat, extra))
+                feat = np.concatenate([full[a:b] for a, b in self.columns])
+        except (ValueError, FloatingPointError):
+            # NLOS / weak frames can make a subcarrier mean nonpositive.
+            return None
         self.last_feature = feat
         raw = float(self.model.decision_function(feat.reshape(1, -1))[0])
         val = self.value(raw)

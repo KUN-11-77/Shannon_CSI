@@ -1,0 +1,47 @@
+{
+ "bundle_version": 1,
+ "model_type": "robust_rbf",
+ "view": "41",
+ "feature_layout": "0:41",
+ "feature_count": 41,
+ "source_feature_count": 160,
+ "window_size": 80,
+ "C": 32.0,
+ "gamma": 2.0,
+ "scaler": "none",
+ "calibration": {
+  "center": 1.1826070639752637,
+  "scale": 1.2488601445627483,
+  "median_empty": -1.3151132251502329,
+  "median_person": 3.6803273531007603
+ },
+ "thresholds": {
+  "enter": 46.66678430878381,
+  "exit": 39.84062853805845,
+  "enter_raw": 1.0158509326551197,
+  "exit_raw": 0.6679392814956092
+ },
+ "hysteresis": {
+  "enter_count": 5,
+  "exit_count": 8
+ },
+ "training": {
+  "cache": "/Users/kunhongsong/Documents/2026102053_wifi感知实践/原始包/Shannon_CSI/results/features160_all.npz",
+  "windows": 72500,
+  "per_group": 2500,
+  "groups": 29,
+  "domains": 10,
+  "train_balanced_accuracy_at_zero": 0.9116827586206897,
+  "train_tpr_at_enter": 0.7535157894736842,
+  "train_fpr_at_enter": 0.00488,
+  "fit_seconds": 68.27,
+  "model_bytes": 6183467,
+  "seed": 42
+ },
+ "environment": {
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "scikit_learn": "1.6.1"
+ },
+ "created_at": "2026-12-10 00:57:51"
+}
