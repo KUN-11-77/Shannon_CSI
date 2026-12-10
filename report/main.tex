@@ -585,11 +585,14 @@ SVM 需要保存支持向量并计算核函数，模型和计算成本更高。
 训练规模实验表明，训练窗口从 2 千增加到 10 万时，五折平均按组平衡准确率由 90.59\% 提高到 92.48\%；继续增加到 160 万没有稳定收益，部分折反而下降，1.6 百万窗口时为 91.55\%。
 最终取约 10 万窗口训练，实际使用 99{,}946 个。这个数值只适用于当前数据集、模型和随机种子，换条件需要重新确认。
 
-\begin{figure}[htbp]\centering
-\includegraphics[width=0.62\linewidth]{figures/fig_learning_curve.pdf}
-\caption{120 维逻辑回归的训练规模曲线。横轴为训练窗口数，纵轴为五折平均按组平衡准确率；虚线为最终采用的 10 万窗口。}
+\begin{center}
+\begin{minipage}{0.62\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/fig_learning_curve.pdf}
+\captionof{figure}{120 维逻辑回归的训练规模曲线。横轴为训练窗口数，纵轴为五折平均按组平衡准确率；虚线为最终采用的 10 万窗口。}
 \label{fig:learning-curve}
-\end{figure}
+\end{minipage}
+\end{center}
 
 \subsection{典型失效场景与原因分析}\label{sec:failure}
 
