@@ -1000,6 +1000,24 @@ def table_random():
     (TAB / "tab7_random.tex").write_text("\n".join(lines), encoding="utf-8")
 
 
+
+def fig_learning_curve():
+    d = load(BASE / "results/reference/learning_curve_verified.json")
+    sizes = [int(s) for s in d["sizes"]]
+    ba = [d["summary"][str(s)]["group_macro_balanced_accuracy"] * 100 for s in sizes]
+    fig, ax = plt.subplots(figsize=(5.8, 3.4))
+    ax.semilogx(sizes, ba, marker="o", color="#1b6ca8", lw=1.6, ms=4)
+    ax.axvline(100000, color="#d95f02", ls="--", lw=1.0)
+    ax.text(100000 * 1.08, min(ba) + 0.15, "10 万", color="#d95f02",
+            fontsize=8, va="bottom")
+    ax.set_xlabel("训练窗口数")
+    ax.set_ylabel("按组平衡准确率（%）")
+    ax.set_title("训练规模对按组平衡准确率的影响", fontsize=9)
+    ax.set_ylim(min(ba) - 0.3, max(ba) + 0.3)
+    ax.grid(alpha=0.25)
+    fig.tight_layout()
+    save(fig, "fig_learning_curve")
+
 def main() -> int:
     fig_csi_principle()
     fig_csi_preprocess()
@@ -1012,6 +1030,7 @@ def main() -> int:
     fig_failure_timeseries()
     fig_feature_upgrade_full()
     fig_gate_spectrum()
+    fig_learning_curve()
     table_dataset()
     table_reproduction()
     print("done")

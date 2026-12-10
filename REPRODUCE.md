@@ -77,7 +77,20 @@ python src/eval_report_full.py \
 | 132 | 93.79% | 99.63% |
 | 152 | 92.07% | 99.71% |
 
-## 5. 132 维模型和门控
+## 5. 训练规模曲线（可选）
+
+```bash
+python src/learning_curve.py \
+  --cache results/features160_all.npz \
+  --feature-count 120 --model logreg --C 0.01 \
+  --sizes 2000,5000,10000,20000,50000,100000,200000,400000,800000,1600000 \
+  --output results/reference/learning_curve_verified.json
+```
+
+对应报告图 8。全量跑完需要一些时间，可先减小 `--sizes` 做冒烟测试。
+
+## 6. 132 维模型和门控
+
 
 训练：
 
@@ -99,7 +112,7 @@ python src/eval_gate_132.py \
   --output results/reference/gate_event.json
 ```
 
-## 6. 实时绿色窗口
+## 7. 实时绿色窗口
 
 老师同款绿色 0/1 窗口：
 
@@ -119,19 +132,6 @@ python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
 python src/live_web.py --port /dev/cu.usbmodem11301 \
   --bundle results/final/model132.joblib
 ```
-
-## 7. 部署要求
-
-```text
-距离：约 2 米视距
-RSSI：约 -35 ～ -60 dBm
-频段：2.4 GHz，20 MHz
-天线：高度和方向与采集时一致
-环境：视距内不要有金属板、机箱、显示器背板
-人员：在路由器和 ESP32 之间活动
-```
-
-近距离强信号会让 132 的空房 value 从约 14 抬到 94；这不是阈值问题，是采集几何超出了训练分布。
 
 ## 8. 报告
 

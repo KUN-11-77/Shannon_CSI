@@ -8,9 +8,10 @@
 | `gate_event.json` | `python src/eval_gate_132.py --features 132` | 表 7、表 8 的事件级数字 |
 | `live_132.json` | `src/live_presence.py` 回放一条日志 | 3.7.3 节的 311 窗/秒 |
 | `teacher_baseline.json` | 课程基线 41 维 SVM 的复现结果 | 表 3 |
+| `learning_curve_verified.json` | `python src/learning_curve.py --cache results/features160_all.npz --feature-count 120 ...` | 图 8 训练规模曲线 |
 
 折划分在 `results/folds_seed42.json`，由 `group_splits(..., seed=42)` 生成，所有按组五折实验共用。
 
-`full_protocol.json` 中 41/120/132/152 分别对应四组特征列。`gate_event.json` 的 `feature_sets.132` 是 132 维候选，`feature_sets.152` 是对照；部署选择见报告 3.8 节。
+`full_protocol.json` 中 41/120/132/152 分别对应四组特征列。`gate_event.json` 的 `feature_sets.132` 是最终方案，`feature_sets.152` 是对照。
 
 随机 8:2 使用 `train_test_split(test_size=0.2, random_state=42)`，测试集 453,978 个窗口。
