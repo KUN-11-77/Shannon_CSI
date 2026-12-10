@@ -59,7 +59,43 @@ results/features160_all.npz
 results/longwindow_all.npz
 ```
 
-## 4. 数据集结果
+## 4. 课程 SVM 参数搜索
+
+课程要求先把 41 维原始特征上的 RBF-SVM 调到最好，再讨论进一步优化。先在课程同口径的 228,920 个窗口上搜索；缓存由 `stage1_teacher_baseline.py` 生成：
+
+```bash
+# 首次运行会遍历全部日志并生成 41 维缓存，耗时较长；
+# 已有 results/baseline/teacher_baseline/teacher41.npz 时会直接复用。
+python stage1_teacher_baseline.py --reuse
+python src/tune_svm.py \
+  --cache results/baseline/teacher_baseline/teacher41.npz \
+  --dims 41 --per-group 1000 --refit-cap 100000 \
+  --output results/reference/svm_tuning_course.json
+```
+
+`--refit-cap 100000` 表示选参在每组 1000 窗的子集上完成，选定 C/gamma 后用该折约 10 万训练窗口重训。测试窗口始终不抽样。预期五折平均窗口准确率 71.78%、组宏 BA 74.70%。
+
+网格得分热力图的数据由同一段选参过程单独保存：
+
+```bash
+python src/tune_svm.py \
+  --cache results/baseline/teacher_baseline/teacher41.npz \
+  --dims 41 --per-group 1000 --grid-only \
+  --output results/reference/svm_grid_map.json
+```
+
+120 维上的 SVM 对照：
+
+```bash
+python src/tune_svm.py \
+  --cache results/features160_all.npz \
+  --dims 120 --per-group 800 --refit-cap 20000 --compare-logreg \
+  --output results/reference/svm_tuning.json
+```
+
+`--refit-cap 20000` 把重训集限制在约 2 万窗口；`--compare-logreg` 在同一训练集上训练逻辑回归，用于报告 3.3.2 节的分类器对照。
+
+## 5. 数据集结果
 
 ```bash
 python src/eval_report_full.py \
@@ -77,7 +113,7 @@ python src/eval_report_full.py \
 | 132 | 93.79% | 99.63% |
 | 152 | 92.07% | 99.71% |
 
-## 5. 训练规模曲线（可选）
+## 6. 训练规模曲线（可选）
 
 ```bash
 python src/learning_curve.py \
@@ -87,9 +123,9 @@ python src/learning_curve.py \
   --output results/reference/learning_curve_verified.json
 ```
 
-对应报告图 8。全量跑完需要一些时间，可先减小 `--sizes` 做冒烟测试。
+对应报告图 9。全量跑完需要一些时间，可先减小 `--sizes` 做冒烟测试。
 
-## 6. 132 维模型和门控
+## 7. 132 维模型和门控
 
 
 训练：
@@ -112,7 +148,7 @@ python src/eval_gate_132.py \
   --output results/reference/gate_event.json
 ```
 
-## 7. 实时绿色窗口
+## 8. 实时绿色窗口
 
 老师同款绿色 0/1 窗口：
 
@@ -126,7 +162,7 @@ python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
   --bundle results/final/model132.joblib
 ```
 
-## 8. 报告
+## 9. 报告
 
 ```bash
 python src/build_report_assets.py
@@ -137,7 +173,7 @@ xelatex main.tex
 
 需要 TeX Live，包含 ctex 和 fandol 字体。编译产物是 `report/main.pdf`。
 
-## 9. 口径说明
+## 10. 口径说明
 
 - P1 全量按组五折：2,269,887 个窗口，按采集组五折，固定 C=0.01。
 - P2 全量随机 8:2：同样的窗口，测试集 453,978 个。

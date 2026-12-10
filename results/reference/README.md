@@ -4,10 +4,13 @@
 
 | 文件 | 生成命令 | 对应报告 |
 |---|---|---|
-| `full_protocol.json` | `python src/eval_report_full.py` | 表 4、表 6、表 8 的窗口级数字 |
-| `gate_event.json` | `python src/eval_gate_132.py --features 132` | 表 7、表 8 的事件级数字 |
+| `svm_tuning_course.json` | `python src/tune_svm.py --cache results/baseline/teacher_baseline/teacher41.npz --dims 41 --per-group 1000 --refit-cap 100000` | 3.2.4 节课程 SVM 调参 |
+| `svm_grid_map.json` | `python src/tune_svm.py --cache results/baseline/teacher_baseline/teacher41.npz --dims 41 --per-group 1000 --grid-only` | 3.2.4 节 $C/\gamma$ 热力图 |
+| `svm_tuning.json` | `python src/tune_svm.py --cache results/features160_all.npz --dims 120 --per-group 800 --refit-cap 20000 --compare-logreg` | 3.3.2 节 120 维分类器对照 |
+| `full_protocol.json` | `python src/eval_report_full.py` | 表 6、表 9、表 11 的窗口级数字 |
+| `gate_event.json` | `python src/eval_gate_132.py --features 132` | 表 10、表 11 的事件级数字 |
 | `live_132.json` | `src/live_presence.py` 回放一条日志 | 3.7.3 节的 311 窗/秒 |
-| `learning_curve_verified.json` | `python src/learning_curve.py --cache results/features160_all.npz --feature-count 120 ...` | 图 8 训练规模曲线 |
+| `learning_curve_verified.json` | `python src/learning_curve.py --cache results/features160_all.npz --feature-count 120 ...` | 图 9 训练规模曲线 |
 
 `full_protocol.json` 中 41/120/132/152 分别对应四组特征列。`gate_event.json` 的 `feature_sets.132` 是最终方案，`feature_sets.152` 是对照。
 

@@ -507,6 +507,49 @@ def fig_learning_curve():
     fig.tight_layout()
     save(fig, "fig_learning_curve")
 
+def fig_svm_grid():
+    d = load(BASE / "results/reference/svm_grid_map.json")["dimensions"]["41"]
+    matrix = np.asarray(d["mean_grid_group_ba"]) * 100
+    cs = d["grid_C"]
+    gs = d["grid_gamma"]
+    fig, ax = plt.subplots(figsize=(5.4, 3.4))
+    im = ax.imshow(matrix, cmap="viridis", aspect="auto")
+    ax.set_xticks(range(len(gs)))
+    gamma_labels = [
+        f"${g * 1e4:g}\\times10^{{-4}}$" if g < 1e-3
+        else f"${g * 1e3:g}\\times10^{{-3}}$" for g in gs]
+    ax.set_xticklabels(gamma_labels)
+    ax.set_yticks(range(len(cs)))
+    ax.set_yticklabels([f"{c:g}" for c in cs])
+    ax.set_xlabel(r"$\gamma$")
+    ax.set_ylabel(r"$C$")
+    for i in range(len(cs)):
+        for j in range(len(gs)):
+            ax.text(j, i, f"{matrix[i, j]:.1f}", ha="center", va="center",
+                    color="white" if matrix[i, j] < matrix.max() - 4 else "#222222",
+                    fontsize=7.5)
+    best = np.unravel_index(int(np.argmax(matrix)), matrix.shape)
+    ax.add_patch(plt.Rectangle((best[1] - 0.5, best[0] - 0.5), 1, 1,
+                               fill=False, edgecolor="#d95f02", lw=1.8))
+    fig.colorbar(im, ax=ax, label="内层组宏 BA（%）")
+    ax.set_title("课程 41 维 SVM 的 $C/\\gamma$ 网格搜索", fontsize=9)
+    fig.tight_layout()
+    save(fig, "fig_svm_grid")
+
+def table_classifier_compare():
+    d = load(BASE / "results/reference/svm_tuning.json")["dimensions"]["120"]
+    rows = [("RBF-SVM", d["mean_group_macro_balanced_accuracy"],
+             d["mean_window_accuracy"]),
+            ("逻辑回归", d["mean_logreg_group_macro_balanced_accuracy"],
+             d["mean_logreg_window_accuracy"])]
+    lines = [r"\begin{tabular}{lcc}", r"\toprule",
+             r"分类器 & 组宏 BA & 窗口准确率 \\", r"\midrule"]
+    for name, ba, acc in rows:
+        lines.append(f"{name} & {ba*100:.2f}\\% & {acc*100:.2f}\\% \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "tab_classifier_compare.tex").write_text("\n".join(lines),
+                                                   encoding="utf-8")
+
 def table_dataset():
     inv = load(BASE / "results/baseline/inventory.json")
     lines = [r"\begin{tabular}{lrrrr}", r"\toprule",
@@ -530,6 +573,30 @@ def table_reproduction():
     lines += [r"\bottomrule", r"\end{tabular}"]
     (TAB / "tab2_reproduction.tex").write_text("\n".join(lines), encoding="utf-8")
 
+def table_svm_course():
+    d = load(BASE / "results/reference/svm_tuning_course.json")
+    folds = d["dimensions"]["41"]["folds"]
+
+    def gamma_tex(g):
+        if g >= 1e-3:
+            return f"${g * 1e3:g}\\times10^{{-3}}$"
+        return f"${g * 1e4:g}\\times10^{{-4}}$"
+
+    lines = [r"\begin{tabular}{ccccc}", r"\toprule",
+             r"折 & 最优 $C$ & 最优 $\gamma$ & 组宏 BA & 窗口准确率 \\",
+             r"\midrule"]
+    for r in folds:
+        lines.append(f"{r['fold']} & {r['C']:g} & {gamma_tex(r['gamma'])} & "
+                     f"{r['group_macro_balanced_accuracy']*100:.2f}\\% & "
+                     f"{r['window_accuracy']*100:.2f}\\% \\\\")
+    mean_ba = np.mean([r["group_macro_balanced_accuracy"] for r in folds])
+    mean_acc = np.mean([r["window_accuracy"] for r in folds])
+    lines += [r"\midrule",
+              f"平均 & -- & -- & {mean_ba*100:.2f}\\% & {mean_acc*100:.2f}\\% \\\\",
+              r"\bottomrule", r"\end{tabular}"]
+    (TAB / "tab_svm_course.tex").write_text("\n".join(lines), encoding="utf-8")
+
+
 def main() -> int:
     fig_csi_principle()
     fig_csi_preprocess()
@@ -543,8 +610,11 @@ def main() -> int:
     fig_feature_upgrade_full()
     fig_gate_spectrum()
     fig_learning_curve()
+    fig_svm_grid()
     table_dataset()
     table_reproduction()
+    table_svm_course()
+    table_classifier_compare()
     print("done")
     return 0
 
