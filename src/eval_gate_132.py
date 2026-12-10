@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Formal five-fold event evaluation of the periodic-interference gate.
 
-For every group-wise fold the script trains the same logistic regression as
-the strict event protocol: 50k windows sampled across the training groups,
-20% of those groups held out for score calibration, C=0.01, enter/exit
-thresholds at the 99.9%/99% quantiles of empty calibration scores, and 8/15
-hysteresis.  It then replays every held-out group and compares the main and
-gated state sequences.
+The feature sets 120/124/128/132/152 are supported.  For every group-wise
+fold the script trains the same logistic regression as the strict event
+protocol: 50k windows sampled across the training groups, 20% of those groups
+held out for score calibration, C=0.01, enter/exit thresholds at the
+99.9%/99% quantiles of empty calibration scores, and 8/15 hysteresis.  It then
+replays every held-out group and compares the main and gated state sequences.
 
 Gate: trailing 1200 filtered amplitude frames, five conditions (dominant
 frequency 0.20-1.5 Hz, segment-frequency std < 0.26, kurtosis < -0.1,
@@ -64,6 +64,12 @@ def gate_positions(path: Path, files: np.ndarray) -> tuple[np.ndarray, np.ndarra
 
 
 def feature_matrix(x_all: np.ndarray, name: str) -> np.ndarray:
+    if name == "120":
+        return x_all[:, :120]
+    if name == "124":
+        return np.concatenate([x_all[:, :120], x_all[:, 148:152]], axis=1)
+    if name == "128":
+        return np.concatenate([x_all[:, :120], x_all[:, 148:156]], axis=1)
     if name == "132":
         return np.concatenate([x_all[:, :120], x_all[:, 148:160]], axis=1)
     if name == "152":

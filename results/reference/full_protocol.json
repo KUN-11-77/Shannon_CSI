@@ -438,7 +438,437 @@
    "train_windows": 1815909,
    "test_windows": 453978,
    "model_bytes": 5217,
-   "seconds": 6.9
+   "seconds": 7.5
+  },
+  "124": {
+   "window_accuracy": 0.990274859134143,
+   "window_balanced_accuracy": 0.9903455851606013,
+   "group_macro_balanced_accuracy": 0.9816445159532974,
+   "group_majority_accuracy": 1.0,
+   "per_group": [
+    {
+     "group": "公寓场景/公寓场景_APSTA视距无遮挡_无人_24G频段",
+     "label": 0,
+     "windows": 14838,
+     "correct_fraction": 0.9964954845666532,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在AP侧活动_24G频段",
+     "label": 1,
+     "windows": 8948,
+     "correct_fraction": 1.0,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在STA侧活动_24G频段",
+     "label": 1,
+     "windows": 4895,
+     "correct_fraction": 0.9863125638406537,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距一堵墙_无人_24G频段",
+     "label": 0,
+     "windows": 12162,
+     "correct_fraction": 0.9914487748725539,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在AP侧活动_24G频段",
+     "label": 1,
+     "windows": 14570,
+     "correct_fraction": 0.9951269732326699,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在STA侧活动_24G频段",
+     "label": 1,
+     "windows": 12955,
+     "correct_fraction": 0.994596680818217,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距二堵墙_无人_24G频段",
+     "label": 0,
+     "windows": 20092,
+     "correct_fraction": 0.9983077841927135,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在AP侧活动_24G频段",
+     "label": 1,
+     "windows": 7193,
+     "correct_fraction": 0.999026831641874,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在STA侧活动_24G频段",
+     "label": 1,
+     "windows": 7256,
+     "correct_fraction": 0.9998621830209482,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在中间房间活动_24G频段",
+     "label": 1,
+     "windows": 4904,
+     "correct_fraction": 0.7740619902120718,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距木柜_无人_24G频段",
+     "label": 0,
+     "windows": 15195,
+     "correct_fraction": 0.9961171437973018,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距木柜_活动人员_在AP侧活动_24G频段",
+     "label": 1,
+     "windows": 12878,
+     "correct_fraction": 0.9999223481907128,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距木柜_活动人员_在STA侧活动_24G频段",
+     "label": 1,
+     "windows": 12281,
+     "correct_fraction": 1.0,
+     "majority_correct": true
+    },
+    {
+     "group": "小会议室场景/小会议室_APSTA间距2米_无人_加金属设备在LOS径附近转动_24G频段",
+     "label": 0,
+     "windows": 32641,
+     "correct_fraction": 0.9957721883520726,
+     "majority_correct": true
+    },
+    {
+     "group": "小会议室场景/小会议室_APSTA间距2米_无人_未加干扰_24G频段",
+     "label": 0,
+     "windows": 45427,
+     "correct_fraction": 0.9987452396152068,
+     "majority_correct": true
+    },
+    {
+     "group": "小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段",
+     "label": 0,
+     "windows": 50443,
+     "correct_fraction": 0.9972444144876396,
+     "majority_correct": true
+    },
+    {
+     "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1_在1.5米外活动_24G频段",
+     "label": 1,
+     "windows": 17678,
+     "correct_fraction": 0.9986989478447789,
+     "majority_correct": true
+    },
+    {
+     "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近AP_24G频段",
+     "label": 1,
+     "windows": 23430,
+     "correct_fraction": 1.0,
+     "majority_correct": true
+    },
+    {
+     "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近STA_24G频段",
+     "label": 1,
+     "windows": 23479,
+     "correct_fraction": 0.9998722262447294,
+     "majority_correct": true
+    },
+    {
+     "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近AP_24G频段",
+     "label": 1,
+     "windows": 25502,
+     "correct_fraction": 1.0,
+     "majority_correct": true
+    },
+    {
+     "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近STA_24G频段",
+     "label": 1,
+     "windows": 21340,
+     "correct_fraction": 0.997610121836926,
+     "majority_correct": true
+    },
+    {
+     "group": "穿墙场景/exist_厚墙STA_24G频段",
+     "label": 1,
+     "windows": 10264,
+     "correct_fraction": 0.9797349961028838,
+     "majority_correct": true
+    },
+    {
+     "group": "穿墙场景/exist_穿门_室内STA_24G频段",
+     "label": 1,
+     "windows": 8322,
+     "correct_fraction": 0.8720259552992069,
+     "majority_correct": true
+    },
+    {
+     "group": "穿墙场景/exist_穿门_室外AP侧_24G频段",
+     "label": 1,
+     "windows": 3115,
+     "correct_fraction": 0.9951845906902087,
+     "majority_correct": true
+    },
+    {
+     "group": "穿墙场景/exist_薄墙_AP侧_24G频段",
+     "label": 1,
+     "windows": 4366,
+     "correct_fraction": 0.8135593220338984,
+     "majority_correct": true
+    },
+    {
+     "group": "穿墙场景/exist_薄墙_STA侧_24G频段",
+     "label": 1,
+     "windows": 6091,
+     "correct_fraction": 0.9674930224922016,
+     "majority_correct": true
+    },
+    {
+     "group": "穿墙场景/none_厚墙无人_24G频段",
+     "label": 0,
+     "windows": 9920,
+     "correct_fraction": 0.9946572580645161,
+     "majority_correct": true
+    },
+    {
+     "group": "穿墙场景/none_穿门无人_24G频段",
+     "label": 0,
+     "windows": 10475,
+     "correct_fraction": 0.999236276849642,
+     "majority_correct": true
+    },
+    {
+     "group": "穿墙场景/none_薄墙无人_24G频段",
+     "label": 0,
+     "windows": 13318,
+     "correct_fraction": 0.9948190418981829,
+     "majority_correct": true
+    }
+   ],
+   "train_windows": 1815909,
+   "test_windows": 453978,
+   "model_bytes": 5345,
+   "seconds": 9.8
+  },
+  "128": {
+   "window_accuracy": 0.9941803347298768,
+   "window_balanced_accuracy": 0.994218698128944,
+   "group_macro_balanced_accuracy": 0.9888350539764081,
+   "group_majority_accuracy": 1.0,
+   "per_group": [
+    {
+     "group": "公寓场景/公寓场景_APSTA视距无遮挡_无人_24G频段",
+     "label": 0,
+     "windows": 14838,
+     "correct_fraction": 0.9948106213775442,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在AP侧活动_24G频段",
+     "label": 1,
+     "windows": 8948,
+     "correct_fraction": 1.0,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在STA侧活动_24G频段",
+     "label": 1,
+     "windows": 4895,
+     "correct_fraction": 0.9961184882533197,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距一堵墙_无人_24G频段",
+     "label": 0,
+     "windows": 12162,
+     "correct_fraction": 0.9925176780134847,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在AP侧活动_24G频段",
+     "label": 1,
+     "windows": 14570,
+     "correct_fraction": 0.9975291695264241,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在STA侧活动_24G频段",
+     "label": 1,
+     "windows": 12955,
+     "correct_fraction": 0.9965264376688537,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距二堵墙_无人_24G频段",
+     "label": 0,
+     "windows": 20092,
+     "correct_fraction": 0.9993529763089787,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在AP侧活动_24G频段",
+     "label": 1,
+     "windows": 7193,
+     "correct_fraction": 0.9997219518976783,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在STA侧活动_24G频段",
+     "label": 1,
+     "windows": 7256,
+     "correct_fraction": 1.0,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在中间房间活动_24G频段",
+     "label": 1,
+     "windows": 4904,
+     "correct_fraction": 0.8429853181076672,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距木柜_无人_24G频段",
+     "label": 0,
+     "windows": 15195,
+     "correct_fraction": 0.9960513326752222,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距木柜_活动人员_在AP侧活动_24G频段",
+     "label": 1,
+     "windows": 12878,
+     "correct_fraction": 0.9999223481907128,
+     "majority_correct": true
+    },
+    {
+     "group": "公寓场景/公寓场景_APSTA间距木柜_活动人员_在STA侧活动_24G频段",
+     "label": 1,
+     "windows": 12281,
+     "correct_fraction": 1.0,
+     "majority_correct": true
+    },
+    {
+     "group": "小会议室场景/小会议室_APSTA间距2米_无人_加金属设备在LOS径附近转动_24G频段",
+     "label": 0,
+     "windows": 32641,
+     "correct_fraction": 0.9982537299715082,
+     "majority_correct": true
+    },
+    {
+     "group": "小会议室场景/小会议室_APSTA间距2米_无人_未加干扰_24G频段",
+     "label": 0,
+     "windows": 45427,
+     "correct_fraction": 0.9991634930768045,
+     "majority_correct": true
+    },
+    {
+     "group": "小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段",
+     "label": 0,
+     "windows": 50443,
+     "correct_fraction": 0.998176159229229,
+     "majority_correct": true
+    },
+    {
+     "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1_在1.5米外活动_24G频段",
+     "label": 1,
+     "windows": 17678,
+     "correct_fraction": 1.0,
+     "majority_correct": true
+    },
+    {
+     "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近AP_24G频段",
+     "label": 1,
+     "windows": 23430,
+     "correct_fraction": 1.0,
+     "majority_correct": true
+    },
+    {
+     "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近STA_24G频段",
+     "label": 1,
+     "windows": 23479,
+     "correct_fraction": 1.0,
+     "majority_correct": true
+    },
+    {
+     "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近AP_24G频段",
+     "label": 1,
+     "windows": 25502,
+     "correct_fraction": 1.0,
+     "majority_correct": true
+    },
+    {
+     "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近STA_24G频段",
+     "label": 1,
+     "windows": 21340,
+     "correct_fraction": 0.9985473289597001,
+     "majority_correct": true
+    },
+    {
+     "group": "穿墙场景/exist_厚墙STA_24G频段",
+     "label": 1,
+     "windows": 10264,
+     "correct_fraction": 0.9964925954793453,
+     "majority_correct": true
+    },
+    {
+     "group": "穿墙场景/exist_穿门_室内STA_24G频段",
+     "label": 1,
+     "windows": 8322,
+     "correct_fraction": 0.9220139389569815,
+     "majority_correct": true
+    },
+    {
+     "group": "穿墙场景/exist_穿门_室外AP侧_24G频段",
+     "label": 1,
+     "windows": 3115,
+     "correct_fraction": 0.9990369181380417,
+     "majority_correct": true
+    },
+    {
+     "group": "穿墙场景/exist_薄墙_AP侧_24G频段",
+     "label": 1,
+     "windows": 4366,
+     "correct_fraction": 0.8902885936784242,
+     "majority_correct": true
+    },
+    {
+     "group": "穿墙场景/exist_薄墙_STA侧_24G频段",
+     "label": 1,
+     "windows": 6091,
+     "correct_fraction": 0.989821047447053,
+     "majority_correct": true
+    },
+    {
+     "group": "穿墙场景/none_厚墙无人_24G频段",
+     "label": 0,
+     "windows": 9920,
+     "correct_fraction": 0.9992943548387097,
+     "majority_correct": true
+    },
+    {
+     "group": "穿墙场景/none_穿门无人_24G频段",
+     "label": 0,
+     "windows": 10475,
+     "correct_fraction": 0.9995226730310263,
+     "majority_correct": true
+    },
+    {
+     "group": "穿墙场景/none_薄墙无人_24G频段",
+     "label": 0,
+     "windows": 13318,
+     "correct_fraction": 0.9948190418981829,
+     "majority_correct": true
+    }
+   ],
+   "train_windows": 1815909,
+   "test_windows": 453978,
+   "model_bytes": 5473,
+   "seconds": 5.9
   },
   "132": {
    "window_accuracy": 0.9963015828960875,
@@ -653,7 +1083,7 @@
    "train_windows": 1815909,
    "test_windows": 453978,
    "model_bytes": 5601,
-   "seconds": 6.5
+   "seconds": 5.3
   },
   "152": {
    "window_accuracy": 0.9971408306129372,
@@ -868,7 +1298,7 @@
    "train_windows": 1815909,
    "test_windows": 453978,
    "model_bytes": 6241,
-   "seconds": 7.7
+   "seconds": 6.7
   }
  },
  "group_five_fold": {
@@ -877,7 +1307,7 @@
    "mean_window_accuracy": 0.6657235278442539,
    "mean_window_balanced_accuracy": 0.6765641470436531,
    "model_bytes": 2689,
-   "seconds": 17.6,
+   "seconds": 18.8,
    "folds": [
     {
      "window_accuracy": 0.7142988978008177,
@@ -1149,7 +1579,7 @@
    "mean_window_accuracy": 0.926294212914209,
    "mean_window_balanced_accuracy": 0.911299245471613,
    "model_bytes": 5217,
-   "seconds": 28.9,
+   "seconds": 30.5,
    "folds": [
     {
      "window_accuracy": 0.9538576971379735,
@@ -1416,12 +1846,556 @@
     }
    ]
   },
+  "124": {
+   "mean_group_macro_balanced_accuracy": 0.9098655853774649,
+   "mean_window_accuracy": 0.9231566894531229,
+   "mean_window_balanced_accuracy": 0.9061160047187284,
+   "model_bytes": 5345,
+   "seconds": 27.7,
+   "folds": [
+    {
+     "window_accuracy": 0.946824005232136,
+     "window_balanced_accuracy": 0.9140004665843455,
+     "group_macro_balanced_accuracy": 0.9120147203078035,
+     "group_majority_accuracy": 1.0,
+     "per_group": [
+      {
+       "group": "公寓场景/公寓场景_APSTA间距一堵墙_无人_24G频段",
+       "label": 0,
+       "windows": 60902,
+       "correct_fraction": 0.7816163672785787,
+       "majority_correct": true
+      },
+      {
+       "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在AP侧活动_24G频段",
+       "label": 1,
+       "windows": 72804,
+       "correct_fraction": 0.9981731772979506,
+       "majority_correct": true
+      },
+      {
+       "group": "公寓场景/公寓场景_APSTA间距木柜_无人_24G频段",
+       "label": 0,
+       "windows": 75936,
+       "correct_fraction": 0.8890117994100295,
+       "majority_correct": true
+      },
+      {
+       "group": "公寓场景/公寓场景_APSTA间距木柜_活动人员_在AP侧活动_24G频段",
+       "label": 1,
+       "windows": 64880,
+       "correct_fraction": 0.9997225647348952,
+       "majority_correct": true
+      },
+      {
+       "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近AP_24G频段",
+       "label": 1,
+       "windows": 116504,
+       "correct_fraction": 0.9995879969786445,
+       "majority_correct": true
+      },
+      {
+       "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近STA_24G频段",
+       "label": 1,
+       "windows": 107432,
+       "correct_fraction": 0.9573776900737211,
+       "majority_correct": true
+      }
+     ],
+     "fold": 1,
+     "train_windows": 1771429,
+     "test_windows": 498458,
+     "model_bytes": 5345
+    },
+    {
+     "window_accuracy": 0.9798438803095038,
+     "window_balanced_accuracy": 0.9786773111546967,
+     "group_macro_balanced_accuracy": 0.9724781155222575,
+     "group_majority_accuracy": 1.0,
+     "per_group": [
+      {
+       "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在STA侧活动_24G频段",
+       "label": 1,
+       "windows": 65353,
+       "correct_fraction": 0.9818677030893762,
+       "majority_correct": true
+      },
+      {
+       "group": "小会议室场景/小会议室_APSTA间距2米_无人_未加干扰_24G频段",
+       "label": 0,
+       "windows": 227565,
+       "correct_fraction": 0.9974380946103311,
+       "majority_correct": true
+      },
+      {
+       "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1_在1.5米外活动_24G频段",
+       "label": 1,
+       "windows": 88371,
+       "correct_fraction": 0.9909812042412104,
+       "majority_correct": true
+      },
+      {
+       "group": "穿墙场景/exist_厚墙STA_24G频段",
+       "label": 1,
+       "windows": 51847,
+       "correct_fraction": 0.9707022585684804,
+       "majority_correct": true
+      },
+      {
+       "group": "穿墙场景/exist_穿门_室内STA_24G频段",
+       "label": 1,
+       "windows": 41434,
+       "correct_fraction": 0.8443307428681759,
+       "majority_correct": true
+      },
+      {
+       "group": "穿墙场景/none_穿门无人_24G频段",
+       "label": 0,
+       "windows": 51821,
+       "correct_fraction": 0.9985334130950773,
+       "majority_correct": true
+      }
+     ],
+     "fold": 2,
+     "train_windows": 1743496,
+     "test_windows": 526391,
+     "model_bytes": 5345
+    },
+    {
+     "window_accuracy": 0.9594621762520105,
+     "window_balanced_accuracy": 0.9596724889237607,
+     "group_macro_balanced_accuracy": 0.9531419664976855,
+     "group_majority_accuracy": 1.0,
+     "per_group": [
+      {
+       "group": "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在AP侧活动_24G频段",
+       "label": 1,
+       "windows": 44799,
+       "correct_fraction": 1.0,
+       "majority_correct": true
+      },
+      {
+       "group": "公寓场景/公寓场景_APSTA间距二堵墙_无人_24G频段",
+       "label": 0,
+       "windows": 100015,
+       "correct_fraction": 0.9402089686547018,
+       "majority_correct": true
+      },
+      {
+       "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在AP侧活动_24G频段",
+       "label": 1,
+       "windows": 35894,
+       "correct_fraction": 0.9980219535298378,
+       "majority_correct": true
+      },
+      {
+       "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在STA侧活动_24G频段",
+       "label": 1,
+       "windows": 36472,
+       "correct_fraction": 0.9982178109234481,
+       "majority_correct": true
+      },
+      {
+       "group": "穿墙场景/exist_薄墙_AP侧_24G频段",
+       "label": 1,
+       "windows": 21740,
+       "correct_fraction": 0.7848666053357866,
+       "majority_correct": true
+      },
+      {
+       "group": "穿墙场景/none_厚墙无人_24G频段",
+       "label": 0,
+       "windows": 49576,
+       "correct_fraction": 0.9818057124415039,
+       "majority_correct": true
+      }
+     ],
+     "fold": 3,
+     "train_windows": 1981391,
+     "test_windows": 288496,
+     "model_bytes": 5345
+    },
+    {
+     "window_accuracy": 0.7482530384859966,
+     "window_balanced_accuracy": 0.6974405938079087,
+     "group_macro_balanced_accuracy": 0.7270689818864173,
+     "group_majority_accuracy": 0.8333333333333334,
+     "per_group": [
+      {
+       "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在中间房间活动_24G频段",
+       "label": 1,
+       "windows": 24420,
+       "correct_fraction": 0.6756756756756757,
+       "majority_correct": true
+      },
+      {
+       "group": "公寓场景/公寓场景_APSTA间距木柜_活动人员_在STA侧活动_24G频段",
+       "label": 1,
+       "windows": 61202,
+       "correct_fraction": 1.0,
+       "majority_correct": true
+      },
+      {
+       "group": "小会议室场景/小会议室_APSTA间距2米_无人_加金属设备在LOS径附近转动_24G频段",
+       "label": 0,
+       "windows": 161041,
+       "correct_fraction": 0.25237672393986627,
+       "majority_correct": false
+      },
+      {
+       "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近STA_24G频段",
+       "label": 1,
+       "windows": 117158,
+       "correct_fraction": 1.0,
+       "majority_correct": true
+      },
+      {
+       "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近AP_24G频段",
+       "label": 1,
+       "windows": 127263,
+       "correct_fraction": 1.0,
+       "majority_correct": true
+      },
+      {
+       "group": "穿墙场景/none_薄墙无人_24G频段",
+       "label": 0,
+       "windows": 67171,
+       "correct_fraction": 0.8180613657679653,
+       "majority_correct": true
+      }
+     ],
+     "fold": 4,
+     "train_windows": 1711632,
+     "test_windows": 558255,
+     "model_bytes": 5345
+    },
+    {
+     "window_accuracy": 0.9814003469859675,
+     "window_balanced_accuracy": 0.9807891631229309,
+     "group_macro_balanced_accuracy": 0.9846241426731601,
+     "group_majority_accuracy": 1.0,
+     "per_group": [
+      {
+       "group": "公寓场景/公寓场景_APSTA视距无遮挡_无人_24G频段",
+       "label": 0,
+       "windows": 74910,
+       "correct_fraction": 0.9961420371112001,
+       "majority_correct": true
+      },
+      {
+       "group": "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在STA侧活动_24G频段",
+       "label": 1,
+       "windows": 24367,
+       "correct_fraction": 0.9912176304017729,
+       "majority_correct": true
+      },
+      {
+       "group": "小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段",
+       "label": 0,
+       "windows": 252445,
+       "correct_fraction": 0.9774643981857434,
+       "majority_correct": true
+      },
+      {
+       "group": "穿墙场景/exist_穿门_室外AP侧_24G频段",
+       "label": 1,
+       "windows": 16076,
+       "correct_fraction": 0.9915401841254043,
+       "majority_correct": true
+      },
+      {
+       "group": "穿墙场景/exist_薄墙_STA侧_24G频段",
+       "label": 1,
+       "windows": 30489,
+       "correct_fraction": 0.9645773885663682,
+       "majority_correct": true
+      }
+     ],
+     "fold": 5,
+     "train_windows": 1871600,
+     "test_windows": 398287,
+     "model_bytes": 5345
+    }
+   ]
+  },
+  "128": {
+   "mean_group_macro_balanced_accuracy": 0.9269034945291281,
+   "mean_window_accuracy": 0.936136618332559,
+   "mean_window_balanced_accuracy": 0.9213811186101826,
+   "model_bytes": 5473,
+   "seconds": 26.6,
+   "folds": [
+    {
+     "window_accuracy": 0.9599083573741418,
+     "window_balanced_accuracy": 0.9343951060502775,
+     "group_macro_balanced_accuracy": 0.9306096846094356,
+     "group_majority_accuracy": 1.0,
+     "per_group": [
+      {
+       "group": "公寓场景/公寓场景_APSTA间距一堵墙_无人_24G频段",
+       "label": 0,
+       "windows": 60902,
+       "correct_fraction": 0.786985649075564,
+       "majority_correct": true
+      },
+      {
+       "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在AP侧活动_24G频段",
+       "label": 1,
+       "windows": 72804,
+       "correct_fraction": 0.9997664963463546,
+       "majority_correct": true
+      },
+      {
+       "group": "公寓场景/公寓场景_APSTA间距木柜_无人_24G频段",
+       "label": 0,
+       "windows": 75936,
+       "correct_fraction": 0.9506689844079225,
+       "majority_correct": true
+      },
+      {
+       "group": "公寓场景/公寓场景_APSTA间距木柜_活动人员_在AP侧活动_24G频段",
+       "label": 1,
+       "windows": 64880,
+       "correct_fraction": 1.0,
+       "majority_correct": true
+      },
+      {
+       "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近AP_24G频段",
+       "label": 1,
+       "windows": 116504,
+       "correct_fraction": 0.9995879969786445,
+       "majority_correct": true
+      },
+      {
+       "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近STA_24G频段",
+       "label": 1,
+       "windows": 107432,
+       "correct_fraction": 0.9702137165835133,
+       "majority_correct": true
+      }
+     ],
+     "fold": 1,
+     "train_windows": 1771429,
+     "test_windows": 498458,
+     "model_bytes": 5473
+    },
+    {
+     "window_accuracy": 0.9894489077510824,
+     "window_balanced_accuracy": 0.9887892198116449,
+     "group_macro_balanced_accuracy": 0.9842978238116097,
+     "group_majority_accuracy": 1.0,
+     "per_group": [
+      {
+       "group": "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在STA侧活动_24G频段",
+       "label": 1,
+       "windows": 65353,
+       "correct_fraction": 0.9893348430829495,
+       "majority_correct": true
+      },
+      {
+       "group": "小会议室场景/小会议室_APSTA间距2米_无人_未加干扰_24G频段",
+       "label": 0,
+       "windows": 227565,
+       "correct_fraction": 0.9996440577417441,
+       "majority_correct": true
+      },
+      {
+       "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1_在1.5米外活动_24G频段",
+       "label": 1,
+       "windows": 88371,
+       "correct_fraction": 1.0,
+       "majority_correct": true
+      },
+      {
+       "group": "穿墙场景/exist_厚墙STA_24G频段",
+       "label": 1,
+       "windows": 51847,
+       "correct_fraction": 0.9927478928385441,
+       "majority_correct": true
+      },
+      {
+       "group": "穿墙场景/exist_穿门_室内STA_24G频段",
+       "label": 1,
+       "windows": 41434,
+       "correct_fraction": 0.89513443066081,
+       "majority_correct": true
+      },
+      {
+       "group": "穿墙场景/none_穿门无人_24G频段",
+       "label": 0,
+       "windows": 51821,
+       "correct_fraction": 0.9989386542135428,
+       "majority_correct": true
+      }
+     ],
+     "fold": 2,
+     "train_windows": 1743496,
+     "test_windows": 526391,
+     "model_bytes": 5473
+    },
+    {
+     "window_accuracy": 0.9802700903998669,
+     "window_balanced_accuracy": 0.9801231588985856,
+     "group_macro_balanced_accuracy": 0.9746974113953721,
+     "group_majority_accuracy": 1.0,
+     "per_group": [
+      {
+       "group": "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在AP侧活动_24G频段",
+       "label": 1,
+       "windows": 44799,
+       "correct_fraction": 1.0,
+       "majority_correct": true
+      },
+      {
+       "group": "公寓场景/公寓场景_APSTA间距二堵墙_无人_24G频段",
+       "label": 0,
+       "windows": 100015,
+       "correct_fraction": 0.9785732140178973,
+       "majority_correct": true
+      },
+      {
+       "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在AP侧活动_24G频段",
+       "label": 1,
+       "windows": 35894,
+       "correct_fraction": 0.9964060845823814,
+       "majority_correct": true
+      },
+      {
+       "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在STA侧活动_24G频段",
+       "label": 1,
+       "windows": 36472,
+       "correct_fraction": 1.0,
+       "majority_correct": true
+      },
+      {
+       "group": "穿墙场景/exist_薄墙_AP侧_24G频段",
+       "label": 1,
+       "windows": 21740,
+       "correct_fraction": 0.8535878564857405,
+       "majority_correct": true
+      },
+      {
+       "group": "穿墙场景/none_厚墙无人_24G频段",
+       "label": 0,
+       "windows": 49576,
+       "correct_fraction": 0.9952194610295304,
+       "majority_correct": true
+      }
+     ],
+     "fold": 3,
+     "train_windows": 1981391,
+     "test_windows": 288496,
+     "model_bytes": 5473
+    },
+    {
+     "window_accuracy": 0.7620478096927031,
+     "window_balanced_accuracy": 0.7128360226047286,
+     "group_macro_balanced_accuracy": 0.7534072711023674,
+     "group_majority_accuracy": 0.8333333333333334,
+     "per_group": [
+      {
+       "group": "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在中间房间活动_24G频段",
+       "label": 1,
+       "windows": 24420,
+       "correct_fraction": 0.7651515151515151,
+       "majority_correct": true
+      },
+      {
+       "group": "公寓场景/公寓场景_APSTA间距木柜_活动人员_在STA侧活动_24G频段",
+       "label": 1,
+       "windows": 61202,
+       "correct_fraction": 1.0,
+       "majority_correct": true
+      },
+      {
+       "group": "小会议室场景/小会议室_APSTA间距2米_无人_加金属设备在LOS径附近转动_24G频段",
+       "label": 0,
+       "windows": 161041,
+       "correct_fraction": 0.26776410976086834,
+       "majority_correct": false
+      },
+      {
+       "group": "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近STA_24G频段",
+       "label": 1,
+       "windows": 117158,
+       "correct_fraction": 1.0,
+       "majority_correct": true
+      },
+      {
+       "group": "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近AP_24G频段",
+       "label": 1,
+       "windows": 127263,
+       "correct_fraction": 1.0,
+       "majority_correct": true
+      },
+      {
+       "group": "穿墙场景/none_薄墙无人_24G频段",
+       "label": 0,
+       "windows": 67171,
+       "correct_fraction": 0.8632892170728439,
+       "majority_correct": true
+      }
+     ],
+     "fold": 4,
+     "train_windows": 1711632,
+     "test_windows": 558255,
+     "model_bytes": 5473
+    },
+    {
+     "window_accuracy": 0.9890079264450007,
+     "window_balanced_accuracy": 0.9907620856856764,
+     "group_macro_balanced_accuracy": 0.9915052817268557,
+     "group_majority_accuracy": 1.0,
+     "per_group": [
+      {
+       "group": "公寓场景/公寓场景_APSTA视距无遮挡_无人_24G频段",
+       "label": 0,
+       "windows": 74910,
+       "correct_fraction": 0.9892938192497663,
+       "majority_correct": true
+      },
+      {
+       "group": "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在STA侧活动_24G频段",
+       "label": 1,
+       "windows": 24367,
+       "correct_fraction": 0.998153240037756,
+       "majority_correct": true
+      },
+      {
+       "group": "小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段",
+       "label": 0,
+       "windows": 252445,
+       "correct_fraction": 0.9876646398225356,
+       "majority_correct": true
+      },
+      {
+       "group": "穿墙场景/exist_穿门_室外AP侧_24G频段",
+       "label": 1,
+       "windows": 16076,
+       "correct_fraction": 0.9981338641453098,
+       "majority_correct": true
+      },
+      {
+       "group": "穿墙场景/exist_薄墙_STA侧_24G频段",
+       "label": 1,
+       "windows": 30489,
+       "correct_fraction": 0.9873068975696153,
+       "majority_correct": true
+      }
+     ],
+     "fold": 5,
+     "train_windows": 1871600,
+     "test_windows": 398287,
+     "model_bytes": 5473
+    }
+   ]
+  },
   "132": {
    "mean_group_macro_balanced_accuracy": 0.937890032346216,
    "mean_window_accuracy": 0.9406502152055826,
    "mean_window_balanced_accuracy": 0.9274825320430796,
    "model_bytes": 5601,
-   "seconds": 23.0,
+   "seconds": 25.5,
    "folds": [
     {
      "window_accuracy": 0.9667093315785884,
@@ -1693,7 +2667,7 @@
    "mean_window_accuracy": 0.9192031369699935,
    "mean_window_balanced_accuracy": 0.9073958242017615,
    "model_bytes": 6241,
-   "seconds": 25.9,
+   "seconds": 29.9,
    "folds": [
     {
      "window_accuracy": 0.9723487234631604,
@@ -1961,5 +2935,5 @@
    ]
   }
  },
- "elapsed_seconds": 128.3
+ "elapsed_seconds": 206.9
 }

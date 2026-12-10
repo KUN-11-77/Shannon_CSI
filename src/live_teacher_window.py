@@ -3,8 +3,10 @@
 
 A thick green line at 0.8 for PERSON and 0.2 for EMPTY, with the same Chinese
 labels and title as the course display.  The model is selected with --bundle;
-the default is the final 132-D model bundle.  This display shows the
-classifier output without the periodic gate.
+the default is the 128-D deployment model.  Pass --gate to apply the
+periodic-interference gate used by the final scheme.  The 132-D bundle is kept
+as the highest-accuracy reference; its extra 300-frame spectral block makes the
+exit edge slower.
 """
 from __future__ import annotations
 
@@ -30,13 +32,16 @@ def main() -> int:
     p.add_argument("--port", required=True)
     p.add_argument("--baudrate", type=int, default=921600)
     p.add_argument("--bundle", type=Path,
-                   default=BASE / "results/final/model132.joblib")
+                   default=BASE / "results/final/model128.joblib")
     p.add_argument("--output", type=Path, default=None)
     p.add_argument("--max-seconds", type=float, default=0.0)
+    p.add_argument("--fullscreen", action="store_true")
+    p.add_argument("--gate", action="store_true",
+                   help="apply the periodic-interference gate")
     args = p.parse_args()
 
     model = FrozenModel("model", args.bundle)
-    detector = MultiDetector([model], gate=False)
+    detector = MultiDetector([model], gate=args.gate)
     out = None
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -47,6 +52,15 @@ def main() -> int:
     source = serial.Serial(args.port, args.baudrate, timeout=0.5,
                            dsrdtr=False, rtscts=False)
     fig = csi_feature_figure(x_scale=150, y_scale=1.1)
+    fig.fig.canvas.draw()
+    fig.fig.canvas.flush_events()
+    fig.fig.show()
+    if args.fullscreen:
+        try:
+            fig.fig.canvas.manager.full_screen_toggle()
+        except Exception as exc:
+            print(f"fullscreen toggle failed: {exc}")
+    print("window ready", flush=True)
     started = time.monotonic()
     frames = 0
     last_draw = 0.0

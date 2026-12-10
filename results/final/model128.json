@@ -1,0 +1,81 @@
+{
+  "model_type": "logreg",
+  "feature_count": 128,
+  "feature_layout": "0:120,148:156",
+  "source_feature_count": 160,
+  "window_size": 80,
+  "C": 0.01,
+  "gamma": 0.001,
+  "calibration": {
+    "center": 4.9608346292881516,
+    "scale": 4.497926007955906,
+    "median_empty": -4.035017386623661,
+    "median_person": 13.956686645199964
+  },
+  "thresholds": {
+    "enter": 35.39219805269536,
+    "exit": 23.649673611587723,
+    "enter_raw": 2.253785861815082,
+    "exit_raw": -0.31065815350862963
+  },
+  "hysteresis": {
+    "enter_count": 8,
+    "exit_count": 15
+  },
+  "training": {
+    "cache": "/Users/kunhongsong/Documents/2026102053_wifi感知实践/原始包/Shannon_CSI/results/features160_all.npz",
+    "windows_requested": 100000,
+    "windows_sampled": 99946,
+    "calibration_groups": [
+      "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在AP侧活动_24G频段",
+      "公寓场景/公寓场景_APSTA间距木柜_活动人员_在AP侧活动_24G频段",
+      "公寓场景/公寓场景_APSTA间距木柜_活动人员_在STA侧活动_24G频段",
+      "小会议室场景/小会议室_APSTA间距2米_无人_未加干扰_24G频段",
+      "小会议室场景/小会议室_APSTA间距2米_无人_绿植在LOS附近摆动_24G频段",
+      "穿墙场景/exist_穿门_室外AP侧_24G频段"
+    ],
+    "fit_groups": [
+      "公寓场景/公寓场景_APSTA视距无遮挡_无人_24G频段",
+      "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在AP侧活动_24G频段",
+      "公寓场景/公寓场景_APSTA间视距无遮挡_活动人员_在STA侧活动_24G频段",
+      "公寓场景/公寓场景_APSTA间距一堵墙_无人_24G频段",
+      "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在AP侧活动_24G频段",
+      "公寓场景/公寓场景_APSTA间距一堵墙_活动人员_在STA侧活动_24G频段",
+      "公寓场景/公寓场景_APSTA间距二堵墙_无人_24G频段",
+      "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在STA侧活动_24G频段",
+      "公寓场景/公寓场景_APSTA间距二堵墙_活动人员_在中间房间活动_24G频段",
+      "公寓场景/公寓场景_APSTA间距木柜_无人_24G频段",
+      "小会议室场景/小会议室_APSTA间距2米_无人_加金属设备在LOS径附近转动_24G频段",
+      "小会议室场景/小会议室_APSTA间距2米_活动人员1_在1.5米外活动_24G频段",
+      "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近AP_24G频段",
+      "小会议室场景/小会议室_APSTA间距2米_活动人员1靠近STA_24G频段",
+      "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近AP_24G频段",
+      "小会议室场景/小会议室_APSTA间距2米_活动人员2靠近STA_24G频段",
+      "穿墙场景/exist_厚墙STA_24G频段",
+      "穿墙场景/exist_穿门_室内STA_24G频段",
+      "穿墙场景/exist_薄墙_AP侧_24G频段",
+      "穿墙场景/exist_薄墙_STA侧_24G频段",
+      "穿墙场景/none_厚墙无人_24G频段",
+      "穿墙场景/none_穿门无人_24G频段",
+      "穿墙场景/none_薄墙无人_24G频段"
+    ],
+    "seed": 42,
+    "fit_seconds": 0.281,
+    "model_bytes": 5473
+  },
+  "calibration_scores": {
+    "empty_windows": 10164,
+    "person_windows": 13552,
+    "empty_median": -4.035017386623661,
+    "person_median": 13.956686645199964,
+    "empty_q95": -0.31065815350862963,
+    "empty_q99": 2.253785861815082,
+    "person_q05": 6.546932966984
+  },
+  "environment": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "scikit_learn": "1.6.1"
+  },
+  "created_at": "2026-12-10 23:20:55"
+}

@@ -62,7 +62,7 @@ def replay_one(scores: np.ndarray, enter_thr: float, exit_thr: float,
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", type=Path,
-                        default=BASE / "results/final/model.joblib")
+                        default=BASE / "results/final/model128.joblib")
     parser.add_argument("--cache", type=Path,
                         default=BASE / "results/features160_all.npz")
     parser.add_argument("--stride", type=int, default=3)

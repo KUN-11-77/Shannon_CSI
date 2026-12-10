@@ -142,7 +142,7 @@ def main() -> int:
     parser.add_argument("--train-windows", type=int, default=50000)
     parser.add_argument("--calib-fraction", type=float, default=0.2)
     parser.add_argument("--output", type=Path,
-                        default=BASE / "results/final/model.joblib")
+                        default=BASE / "results/final/model128.joblib")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     started = time.time()

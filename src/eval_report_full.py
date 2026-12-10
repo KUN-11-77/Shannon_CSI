@@ -12,7 +12,9 @@ Feature layouts in the 160-column cache
 ---------------------------------------
 41   0:41                    course variance features
 120  0:120                   amplitude statistics
-132  0:120 + 148:160         amplitude + multi-scale spectral
+124  0:120 + 148:152         amplitude + 80-frame spectral
+128  0:120 + 148:156         amplitude + 80/160-frame spectral
+132  0:120 + 148:160         amplitude + full multi-scale spectral
 152  0:120 + 128:160         amplitude + all 32 new features
 
 The script writes one JSON with per-fold and per-group metrics.  It is
@@ -47,6 +49,8 @@ from optimize_teacher_stage1 import group_splits, metrics  # noqa: E402
 LAYOUTS = {
     "41": [(0, 41)],
     "120": [(0, 120)],
+    "124": [(0, 120), (148, 152)],
+    "128": [(0, 120), (148, 156)],
     "132": [(0, 120), (148, 160)],
     "152": [(0, 120), (128, 160)],
 }

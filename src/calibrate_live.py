@@ -7,12 +7,12 @@ which is usually enough when a trained model meets a new room or a new board.
 
 Typical use
 -----------
-python src/calibrate_live.py --bundle results/final/model132.joblib \
+python src/calibrate_live.py --bundle results/final/model128.joblib \
     --port COM15 --empty-seconds 60 --person-seconds 60 \
     --output results/final/calibration_local.json
 
 Then:
-python src/live_presence.py --bundle results/final/model132.joblib \
+python src/live_presence.py --bundle results/final/model128.joblib \
     --calibration results/final/calibration_local.json --port COM15
 """
 from __future__ import annotations

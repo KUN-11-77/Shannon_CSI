@@ -1,0 +1,27 @@
+{
+ "empty_log": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_无人_未加干扰_24G频段_开发板1#_0720_122454.txt",
+ "person_log": "../数据集/发出给高校学生/小会议室场景/小会议室_APSTA间距2米_活动人员1_在1.5米外活动_24G频段_开发板1#_0727_135531.txt",
+ "segment_frames": 1500,
+ "person_start_frame": 1500,
+ "empty_start_frame": 3000,
+ "sampling_hz": 50,
+ "note": "splice replay; use exit delay for model comparison, not absolute entry delay",
+ "models": {
+  "m120": {
+   "exit_frame": 3114,
+   "exit_delay_seconds": 2.28
+  },
+  "m124": {
+   "exit_frame": 3114,
+   "exit_delay_seconds": 2.28
+  },
+  "m128": {
+   "exit_frame": 3190,
+   "exit_delay_seconds": 3.8
+  },
+  "m132": {
+   "exit_frame": 3329,
+   "exit_delay_seconds": 6.58
+  }
+ }
+}

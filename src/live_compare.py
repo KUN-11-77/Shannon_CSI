@@ -14,7 +14,7 @@ model can be compared side by side on one serial port or one raw log.
 Examples:
     python src/live_compare.py --port /dev/cu.usbmodem11101 \
         --model teacher=results/final/teacher41_72k.joblib \
-        --model final=results/final/model132.joblib \
+        --model final=results/final/model128.joblib \
         --output results/compare.csv
 
     python src/live_compare.py --log "../数据集/发出给高校学生/公寓场景/<日志>.txt" \

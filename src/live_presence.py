@@ -242,7 +242,7 @@ def serial_live(args) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", type=Path,
-                        default=BASE / "results/final/model.joblib")
+                        default=BASE / "results/final/model128.joblib")
     parser.add_argument("--log", type=Path, default=None, help="replay this log")
     parser.add_argument("--port", default=None, help="serial port for live mode")
     parser.add_argument("--baudrate", type=int, default=921600)

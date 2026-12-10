@@ -317,14 +317,15 @@ def fig_failure_full():
     save(fig, "fig_failure_full")
 
 def fig_feature_upgrade_full():
-    labels = ["幅度统计", "频谱增强", "全特征"]
-    values = np.array([91.50, 93.79, 92.07])
-    fig, ax = plt.subplots(figsize=(5.6, 3.4))
-    bars = ax.bar(labels, values, color=["#8da0cb", "#4a6fa5", "#b8c4dd"],
+    labels = ["幅度统计", "时延优化", "频谱增强", "全特征"]
+    values = np.array([91.50, 92.69, 93.79, 92.07])
+    fig, ax = plt.subplots(figsize=(6.4, 3.4))
+    bars = ax.bar(labels, values,
+                  color=["#8da0cb", "#5b8c5a", "#4a6fa5", "#b8c4dd"],
                   width=0.52, edgecolor="white")
     ax.set_ylim(90.5, 94.5)
     ax.set_ylabel("按组平衡准确率（%）")
-    ax.set_title("全量按组五折：三种特征方案", fontsize=9)
+    ax.set_title("全量按组五折：四种特征方案", fontsize=9)
     for bar, v in zip(bars, values):
         ax.text(bar.get_x() + bar.get_width() / 2, v + 0.05,
                 f"{v:.2f}%", ha="center", va="bottom", fontsize=8)
@@ -437,7 +438,7 @@ def fig_pipeline():
     top = [(1.0, 2.15, "信道状态信息\n228 个整数"),
            (3.0, 2.15, "38 个幅度\n子载波"),
            (5.0, 2.15, "Hampel 滤波\n+ 跳变剔除\n80 帧窗口"),
-           (7.0, 2.15, "132 维特征\n时序/频谱")]
+           (7.0, 2.15, "128 维特征\n时序/频谱")]
     bottom = [(7.0, 0.75, "标准化 +\n逻辑回归"),
               (5.0, 0.75, "0～100 校准\n→ 周期门控\n→ 双阈值"),
               (3.0, 0.75, "迟滞\n计数器"),
@@ -539,16 +540,20 @@ def fig_svm_grid():
 def table_classifier_compare():
     """LaTeX table for the 120-D RBF-SVM vs logistic-regression comparison."""
     d = load(BASE / "results/reference/svm_tuning.json")["dimensions"]["120"]
+    random = load(BASE / "results/reference/svm_tuning_random.json")
+    r = random["dimensions"]["120"]["random_8_2"]
     rows = [("RBF-SVM", d["mean_group_macro_balanced_accuracy"],
-             d["mean_window_accuracy"]),
+             d["mean_window_accuracy"], r["window_accuracy"]),
             ("逻辑回归", d["mean_logreg_group_macro_balanced_accuracy"],
-             d["mean_logreg_window_accuracy"])]
-    lines = [r"\begin{tabular}{lcc}", r"\toprule",
-             r"分类器 & 组宏 BA & 窗口准确率 \\", r"\midrule"]
-    for name, ba, acc in rows:
-        lines.append(f"{name} & {ba*100:.2f}\\% & {acc*100:.2f}\\% \\\\")
+             d["mean_logreg_window_accuracy"], r["logreg_window_accuracy"])]
+    lines = [r"\begin{tabular}{lccc}", r"\toprule",
+             r"分类器 & 按组五折组宏 BA & 按组五折窗口准确率 & 随机 8:2 准确率 \\",
+             r"\midrule"]
+    for name, ba, acc, rand in rows:
+        lines.append(f"{name} & {ba*100:.2f}\\% & {acc*100:.2f}\\% & "
+                     f"{rand*100:.2f}\\% \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
-    (TAB / "tab_classifier_compare.tex").write_text("\n".join(lines),
+    (TAB / "tab_classifier_compare.tex").write_text("\n".join(lines) + "\n",
                                                    encoding="utf-8")
 
 def table_dataset():
