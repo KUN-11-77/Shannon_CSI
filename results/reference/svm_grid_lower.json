@@ -1,0 +1,373 @@
+{
+ "protocol": {
+  "outer_folds": 5,
+  "seed": 42,
+  "sampling": "1000 windows/group",
+  "grid_only": true,
+  "purpose": "lower-bound check"
+ },
+ "dimensions": {
+  "41": {
+   "grid_C": [
+    0.001,
+    0.01,
+    0.1,
+    0.3
+   ],
+   "grid_gamma": [
+    1e-06,
+    1e-05,
+    0.0001
+   ],
+   "mean_grid_group_ba": [
+    [
+     0.5,
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.6255305555555555
+    ],
+    [
+     0.5,
+     0.6294472222222222,
+     0.8016611111111113
+    ],
+    [
+     0.5,
+     0.723075,
+     0.849388888888889
+    ]
+   ],
+   "folds": [
+    {
+     "fold": 1,
+     "grid": [
+      {
+       "C": 0.001,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.001,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.001,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.01,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.01,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.01,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.6481666666666667
+      },
+      {
+       "C": 0.1,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.1,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.6538333333333334
+      },
+      {
+       "C": 0.1,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.8321666666666667
+      },
+      {
+       "C": 0.3,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.3,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.7502916666666668
+      },
+      {
+       "C": 0.3,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.8781666666666667
+      }
+     ]
+    },
+    {
+     "fold": 2,
+     "grid": [
+      {
+       "C": 0.001,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.001,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.001,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.01,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.01,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.01,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.6540416666666666
+      },
+      {
+       "C": 0.1,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.1,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.6574583333333333
+      },
+      {
+       "C": 0.1,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.8381666666666667
+      },
+      {
+       "C": 0.3,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.3,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.758375
+      },
+      {
+       "C": 0.3,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.8802916666666667
+      }
+     ]
+    },
+    {
+     "fold": 3,
+     "grid": [
+      {
+       "C": 0.001,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.001,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.001,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.01,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.01,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.01,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.6425
+      },
+      {
+       "C": 0.1,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.1,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.646
+      },
+      {
+       "C": 0.1,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.8237916666666667
+      },
+      {
+       "C": 0.3,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.3,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.7427083333333333
+      },
+      {
+       "C": 0.3,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.8742083333333334
+      }
+     ]
+    },
+    {
+     "fold": 4,
+     "grid": [
+      {
+       "C": 0.001,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.001,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.001,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.01,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.01,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.01,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.5357777777777778
+      },
+      {
+       "C": 0.1,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.1,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.5364444444444445
+      },
+      {
+       "C": 0.1,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.6875555555555555
+      },
+      {
+       "C": 0.3,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.3,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.6150416666666667
+      },
+      {
+       "C": 0.3,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.739111111111111
+      }
+     ]
+    },
+    {
+     "fold": 5,
+     "grid": [
+      {
+       "C": 0.001,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.001,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.001,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.01,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.01,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.01,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.6471666666666667
+      },
+      {
+       "C": 0.1,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.1,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.6535
+      },
+      {
+       "C": 0.1,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.826625
+      },
+      {
+       "C": 0.3,
+       "gamma": 1e-06,
+       "inner_group_ba": 0.5
+      },
+      {
+       "C": 0.3,
+       "gamma": 1e-05,
+       "inner_group_ba": 0.7489583333333333
+      },
+      {
+       "C": 0.3,
+       "gamma": 0.0001,
+       "inner_group_ba": 0.8751666666666666
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -84,6 +84,16 @@ python src/tune_svm.py \
   --output results/reference/svm_grid_map.json
 ```
 
+下边界检查：把 C 和 gamma 继续往小取，确认最优点不是被网格下界截断：
+
+```bash
+python src/tune_svm.py \
+  --cache results/baseline/teacher_baseline/teacher41.npz \
+  --dims 41 --per-group 1000 --grid-only \
+  --cs 0.001,0.01,0.1,0.3 --gammas 1e-6,1e-5,1e-4 \
+  --output results/reference/svm_grid_lower.json
+```
+
 120 维上的 SVM 对照：
 
 ```bash

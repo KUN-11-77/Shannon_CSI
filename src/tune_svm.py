@@ -76,9 +76,19 @@ def main() -> int:
                    help="only score the C/gamma grid; skip refit and test")
     p.add_argument("--fold", type=int, default=0,
                    help="run one 1-based outer fold; 0 = all folds")
+    p.add_argument("--cs", default="", help="comma-separated C values; overrides the default grid")
+    p.add_argument("--gammas", default="", help="comma-separated gamma values; overrides the default grid")
     p.add_argument("--output", type=Path,
                    default=BASE / "results/reference/svm_tuning.json")
     args = p.parse_args()
+
+    if args.cs or args.gammas:
+        if not (args.cs and args.gammas):
+            raise SystemExit("--cs and --gammas must be given together")
+        grid = [(float(c), float(g)) for c in args.cs.split(",") if c.strip()
+                for g in args.gammas.split(",") if g.strip()]
+    else:
+        grid = GRID
 
     with np.load(args.cache, allow_pickle=True) as data:
         x_all = np.asarray(data["x"], dtype=np.float32)
@@ -97,7 +107,7 @@ def main() -> int:
                            "refit_cap": args.refit_cap,
                            "compare_logreg": bool(args.compare_logreg),
                            "grid_only": bool(args.grid_only),
-                           "grid": GRID,
+                           "grid": grid,
                            "logreg_grid": LR_GRID},
               "dimensions": {}}
     for dim in [int(v) for v in args.dims.split(",") if v.strip()]:
@@ -111,7 +121,7 @@ def main() -> int:
             fit_idx, val_idx = inner[0]
             best = None
             grid_rows = []
-            for c, gamma in GRID:
+            for c, gamma in grid:
                 score = fit_score(
                     x[sampled][fit_idx], y[sampled][fit_idx],
                     x[sampled][val_idx], y[sampled][val_idx],

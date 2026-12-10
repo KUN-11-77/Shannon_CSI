@@ -6,6 +6,7 @@
 |---|---|---|
 | `svm_tuning_course.json` | `python src/tune_svm.py --cache results/baseline/teacher_baseline/teacher41.npz --dims 41 --per-group 1000 --refit-cap 100000` | 3.2.4 节课程 SVM 调参 |
 | `svm_grid_map.json` | `python src/tune_svm.py --cache results/baseline/teacher_baseline/teacher41.npz --dims 41 --per-group 1000 --grid-only` | 3.2.4 节 $C/\gamma$ 热力图 |
+| `svm_grid_lower.json` | `python src/tune_svm.py --cache results/baseline/teacher_baseline/teacher41.npz --dims 41 --per-group 1000 --grid-only --cs 0.001,0.01,0.1,0.3 --gammas 1e-6,1e-5,1e-4` | 3.2.4 节下边界检查 |
 | `svm_tuning.json` | `python src/tune_svm.py --cache results/features160_all.npz --dims 120 --per-group 800 --refit-cap 20000 --compare-logreg` | 3.3.2 节 120 维分类器对照 |
 | `full_protocol.json` | `python src/eval_report_full.py` | 表 6、表 9、表 11 的窗口级数字 |
 | `gate_event.json` | `python src/eval_gate_132.py --features 132` | 表 10、表 11 的事件级数字 |
