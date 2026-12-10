@@ -18,6 +18,7 @@ from pathlib import Path
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
@@ -78,6 +79,16 @@ def main() -> int:
                    help="run one 1-based outer fold; 0 = all folds")
     p.add_argument("--cs", default="", help="comma-separated C values; overrides the default grid")
     p.add_argument("--gammas", default="", help="comma-separated gamma values; overrides the default grid")
+    p.add_argument("--random-82", action="store_true",
+                   help="evaluate a random 8:2 split, selecting C/gamma unless fixed values are given")
+    p.add_argument("--fixed-c", type=float, default=None,
+                   help="skip random-split selection and use this C")
+    p.add_argument("--fixed-gamma", type=float, default=None,
+                   help="skip random-split selection and use this gamma")
+    p.add_argument("--select-cap", type=int, default=30000,
+                   help="training windows used for random 8:2 parameter selection")
+    p.add_argument("--lr-c", type=float, default=0.01,
+                   help="logistic-regression C used with --random-82 --compare-logreg")
     p.add_argument("--output", type=Path,
                    default=BASE / "results/reference/svm_tuning.json")
     args = p.parse_args()
@@ -94,6 +105,78 @@ def main() -> int:
         x_all = np.asarray(data["x"], dtype=np.float32)
         y = data["y"].astype(np.int8)
         groups = data["groups"].astype(str)
+
+    dim = int(args.dims.split(",")[0])
+    x = x_all[:, :dim]
+
+    if args.random_82:
+        if (args.fixed_c is None) != (args.fixed_gamma is None):
+            raise SystemExit("give both or neither of --fixed-c/--fixed-gamma")
+        train_idx, test_idx = train_test_split(
+            np.arange(len(y)), test_size=0.2, random_state=42)
+        if args.fixed_c is None:
+            rng = np.random.default_rng(42)
+            select_idx = rng.choice(
+                train_idx, size=min(args.select_cap, len(train_idx)), replace=False)
+            fit_idx, val_idx = train_test_split(
+                select_idx, test_size=0.2, random_state=42,
+                stratify=y[select_idx])
+            best = None
+            for c, gamma in grid:
+                model = make_pipeline(
+                    StandardScaler(),
+                    SVC(C=c, gamma=gamma, kernel="rbf",
+                        class_weight="balanced", cache_size=500, random_state=42),
+                )
+                model.fit(x[fit_idx], y[fit_idx])
+                pred = model.predict(x[val_idx])
+                score = float(np.mean(pred == y[val_idx]))
+                if best is None or score > best[0]:
+                    best = (score, c, gamma)
+            selection_score, sel_c, sel_gamma = best
+        else:
+            selection_score, sel_c, sel_gamma = None, args.fixed_c, args.fixed_gamma
+        if args.refit_cap and len(train_idx) > args.refit_cap:
+            rng = np.random.default_rng(42)
+            chosen = []
+            for label in (0, 1):
+                idx = train_idx[y[train_idx] == label]
+                take = int(round(args.refit_cap * len(idx) / len(train_idx)))
+                chosen.append(rng.choice(idx, size=min(take, len(idx)), replace=False))
+            train_idx = np.sort(np.concatenate(chosen))
+        model = make_pipeline(
+            StandardScaler(),
+            SVC(C=sel_c, gamma=sel_gamma, kernel="rbf",
+                class_weight="balanced", cache_size=500, random_state=42),
+        )
+        model.fit(x[train_idx], y[train_idx])
+        row = metrics(y[test_idx], model.predict(x[test_idx]), groups[test_idx])
+        row.update({"C": sel_c, "gamma": sel_gamma,
+                    "selection_accuracy": selection_score,
+                    "train_windows": int(len(train_idx)),
+                    "test_windows": int(len(test_idx))})
+        if args.compare_logreg:
+            lr = make_pipeline(
+                StandardScaler(),
+                LogisticRegression(C=args.lr_c, class_weight="balanced",
+                                   max_iter=5000, random_state=42),
+            )
+            lr.fit(x[train_idx], y[train_idx])
+            lr_row = metrics(y[test_idx], lr.predict(x[test_idx]), groups[test_idx])
+            row["logreg_C"] = args.lr_c
+            row["logreg_window_accuracy"] = lr_row["window_accuracy"]
+            row["logreg_window_balanced_accuracy"] = lr_row["window_balanced_accuracy"]
+            row["logreg_group_macro_balanced_accuracy"] = lr_row["group_macro_balanced_accuracy"]
+        out = {"protocol": {"split": "random 8:2", "seed": 42,
+                            "select_cap": args.select_cap,
+                            "train_cap": args.refit_cap,
+                            "compare_logreg": bool(args.compare_logreg)},
+               "dimensions": {str(dim): {"random_8_2": row}}}
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(out, ensure_ascii=False, indent=1),
+                               encoding="utf-8")
+        print(json.dumps(row, ensure_ascii=False, indent=1))
+        return 0
 
     folds = group_splits(y, groups, 5, 42)
     if args.fold:

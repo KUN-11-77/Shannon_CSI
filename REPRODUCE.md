@@ -94,6 +94,15 @@ python src/tune_svm.py \
   --output results/reference/svm_grid_lower.json
 ```
 
+课程随机 8:2 口径：在训练集内再留验证集选 C/gamma，然后用全部训练窗口重训：
+
+```bash
+python src/tune_svm.py \
+  --cache results/baseline/teacher_baseline/teacher41.npz \
+  --dims 41 --random-82 --select-cap 30000 --refit-cap 0 \
+  --output results/reference/svm_tuning_course_random.json
+```
+
 120 维上的 SVM 对照：
 
 ```bash
@@ -104,6 +113,16 @@ python src/tune_svm.py \
 ```
 
 `--refit-cap 20000` 把重训集限制在约 2 万窗口；`--compare-logreg` 在同一训练集上训练逻辑回归，用于报告 3.3.2 节的分类器对照。
+
+同一 2 万训练集上的随机 8:2 对照：
+
+```bash
+python src/tune_svm.py \
+  --cache results/features160_all.npz \
+  --dims 120 --random-82 --fixed-c 30 --fixed-gamma 0.003 \
+  --refit-cap 20000 --compare-logreg --lr-c 0.01 \
+  --output results/reference/svm_tuning_random.json
+```
 
 ## 5. 数据集结果
 
