@@ -38,9 +38,17 @@ def main() -> int:
     p.add_argument("--fullscreen", action="store_true")
     p.add_argument("--gate", action="store_true",
                    help="apply the periodic-interference gate")
+    p.add_argument("--enter-count", type=int, default=None,
+                   help="override the bundle enter confirmation count")
+    p.add_argument("--exit-count", type=int, default=None,
+                   help="override the bundle exit confirmation count")
     args = p.parse_args()
 
     model = FrozenModel("model", args.bundle)
+    if args.enter_count is not None:
+        model.enter_count = max(1, args.enter_count)
+    if args.exit_count is not None:
+        model.exit_count = max(1, args.exit_count)
     detector = MultiDetector([model], gate=args.gate)
     out = None
     if args.output:

@@ -208,6 +208,12 @@ python src/eval_gate_132.py \
 
 `gate_event.json` 保存 132/152 对照；最终方案和时延消融使用 `latency_gate_event.json`。
 
+静态误报与进入确认扫描（报告 3.8.4 节）：
+
+```bash
+python src/tune_hysteresis.py --features 128   --enter-counts 8,15,20,25,30   --output results/reference/hysteresis_128.json
+```
+
 受控退出回放（报告表 11）：
 
 ```bash

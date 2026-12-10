@@ -1,0 +1,132 @@
+{
+ "protocol": {
+  "features": "128",
+  "train_windows": 50000,
+  "exit_count": 15,
+  "stride": 3,
+  "enter_counts": [
+   8,
+   15,
+   20,
+   25,
+   30
+  ]
+ },
+ "configs": {
+  "8": {
+   "person": {
+    "groups": 19,
+    "hours": 6.3806,
+    "events_per_hour": 61.75,
+    "positive_fraction": 0.9103,
+    "window_accuracy": 0.9671
+   },
+   "static": {
+    "groups": 8,
+    "hours": 3.9328,
+    "events_per_hour": 0.509,
+    "positive_fraction": 0.0006,
+    "window_accuracy": 0.9949
+   },
+   "artifact": {
+    "groups": 2,
+    "hours": 2.2971,
+    "events_per_hour": 3.483,
+    "positive_fraction": 0.0101,
+    "window_accuracy": 0.5276
+   }
+  },
+  "15": {
+   "person": {
+    "groups": 19,
+    "hours": 6.3806,
+    "events_per_hour": 52.19,
+    "positive_fraction": 0.8975,
+    "window_accuracy": 0.9671
+   },
+   "static": {
+    "groups": 8,
+    "hours": 3.9328,
+    "events_per_hour": 0.509,
+    "positive_fraction": 0.0003,
+    "window_accuracy": 0.9949
+   },
+   "artifact": {
+    "groups": 2,
+    "hours": 2.2971,
+    "events_per_hour": 3.047,
+    "positive_fraction": 0.0092,
+    "window_accuracy": 0.5276
+   }
+  },
+  "20": {
+   "person": {
+    "groups": 19,
+    "hours": 6.3806,
+    "events_per_hour": 48.428,
+    "positive_fraction": 0.8905,
+    "window_accuracy": 0.9671
+   },
+   "static": {
+    "groups": 8,
+    "hours": 3.9328,
+    "events_per_hour": 0.509,
+    "positive_fraction": 0.0003,
+    "window_accuracy": 0.9949
+   },
+   "artifact": {
+    "groups": 2,
+    "hours": 2.2971,
+    "events_per_hour": 3.047,
+    "positive_fraction": 0.0085,
+    "window_accuracy": 0.5276
+   }
+  },
+  "25": {
+   "person": {
+    "groups": 19,
+    "hours": 6.3806,
+    "events_per_hour": 43.726,
+    "positive_fraction": 0.8833,
+    "window_accuracy": 0.9671
+   },
+   "static": {
+    "groups": 8,
+    "hours": 3.9328,
+    "events_per_hour": 0.254,
+    "positive_fraction": 0.0001,
+    "window_accuracy": 0.9949
+   },
+   "artifact": {
+    "groups": 2,
+    "hours": 2.2971,
+    "events_per_hour": 2.612,
+    "positive_fraction": 0.0075,
+    "window_accuracy": 0.5276
+   }
+  },
+  "30": {
+   "person": {
+    "groups": 19,
+    "hours": 6.3806,
+    "events_per_hour": 37.457,
+    "positive_fraction": 0.8758,
+    "window_accuracy": 0.9671
+   },
+   "static": {
+    "groups": 8,
+    "hours": 3.9328,
+    "events_per_hour": 0.0,
+    "positive_fraction": 0.0,
+    "window_accuracy": 0.9949
+   },
+   "artifact": {
+    "groups": 2,
+    "hours": 2.2971,
+    "events_per_hour": 2.177,
+    "positive_fraction": 0.007,
+    "window_accuracy": 0.5276
+   }
+  }
+ }
+}

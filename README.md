@@ -47,6 +47,7 @@ src/
   eval_report_full.py    全量按组五折 + 随机 8:2
   eval_gate_132.py       周期门控事件评估（支持 120/124/128/132/152）
   latency_replay.py      空房—有人—空房受控回放，比较退出时延
+  tune_hysteresis.py     扫描进入/离开确认次数，分析静态误报与灵敏度
   tune_svm.py            课程 SVM 的 C/gamma 搜索
   train_robust_svm.py    训练 41 维原始 SVM
   train_final.py         训练最终模型（128 维）
