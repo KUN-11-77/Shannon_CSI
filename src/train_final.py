@@ -75,12 +75,6 @@ def make_model(kind: str, c: float, gamma: float | str):
                              SVC(C=c, gamma=gamma, kernel="rbf",
                                  class_weight="balanced", cache_size=1000,
                                  random_state=42))
-    if kind == "linear":
-        from sklearn.svm import LinearSVC
-        return make_pipeline(StandardScaler(),
-                             LinearSVC(C=c, class_weight="balanced",
-                                       dual="auto", max_iter=20000,
-                                       random_state=42))
     if kind == "logreg":
         return make_pipeline(StandardScaler(),
                              LogisticRegression(C=c, class_weight="balanced",
@@ -142,7 +136,7 @@ def main() -> int:
     parser.add_argument("--feature-count", type=int, default=120)
     parser.add_argument("--columns", default=None,
                         help="column spans into the cache, e.g. 0:120,128:160")
-    parser.add_argument("--model", choices=("rbf", "linear", "logreg"), default="logreg")
+    parser.add_argument("--model", choices=("rbf", "logreg"), default="logreg")
     parser.add_argument("--C", type=float, default=0.01)
     parser.add_argument("--gamma", type=float, default=0.001)
     parser.add_argument("--train-windows", type=int, default=50000)

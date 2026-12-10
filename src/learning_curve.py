@@ -66,7 +66,7 @@ def main() -> int:
     parser.add_argument("--cache", type=Path,
                         default=BASE / "results/features160_all.npz")
     parser.add_argument("--feature-count", type=int, default=120)
-    parser.add_argument("--model", choices=("rbf", "linear", "logreg"), default="logreg")
+    parser.add_argument("--model", choices=("rbf", "logreg"), default="logreg")
     parser.add_argument("--C", type=float, default=0.01)
     parser.add_argument("--gamma", type=float, default=0.001)
     parser.add_argument("--sizes", default="2000,5000,10000,20000,50000,100000")

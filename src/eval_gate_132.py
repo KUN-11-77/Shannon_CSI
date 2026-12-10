@@ -31,7 +31,6 @@ sys.path.insert(0, str(BASE / "src"))
 from optimize_teacher_stage1 import group_splits  # noqa: E402
 from src.event_replay import replay_one  # noqa: E402
 from src.learning_curve import nested_sample  # noqa: E402
-from src.periodic_gate import is_periodic_interference  # noqa: E402
 from src.train_final import balanced_groups, make_model, value_of  # noqa: E402
 
 FEATURES = BASE / "results/features160_all.npz"

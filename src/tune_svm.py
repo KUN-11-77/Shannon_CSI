@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Tune the course RBF-SVM on the full-data group five-fold protocol.
+"""Tune RBF-SVM hyperparameters on a feature cache with group five-fold splits.
 
-For each feature width (41 or 120), every fold samples training windows evenly
-across the training groups, selects C/gamma on a held-out 20% of those groups,
-then refits on a capped training sample and predicts every window of the outer
-test groups.  Test windows are never subsampled.  ``--grid-only`` saves the
-inner validation scores for the heatmap; ``--fold`` runs one outer fold.
+For each feature width, every fold samples training windows evenly across the
+training groups, selects C/gamma on a held-out 20% of those groups, then refits
+on a capped training sample and predicts every window of the outer test groups.
+Test windows are never subsampled.  ``--grid-only`` saves the inner validation
+scores for the heatmap; ``--fold`` runs one outer fold.  ``--compare-logreg``
+trains logistic regression on the same final training set.
 """
 from __future__ import annotations
 
@@ -17,7 +18,6 @@ from pathlib import Path
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
@@ -115,6 +115,7 @@ def main() -> int:
         fold_rows = []
         started = time.time()
         for fold, (train, test) in enumerate(folds, 1):
+            fold_no = args.fold or fold
             sampled = sample_per_group(groups[train], args.per_group)
             # one group-held-out split inside the sampled training set
             inner = group_splits(y[sampled], groups[sampled], 5, 200 + fold)
@@ -132,8 +133,8 @@ def main() -> int:
                     best = (score, c, gamma)
             inner_score, c, gamma = best
             if args.grid_only:
-                fold_rows.append({"fold": args.fold or fold, "grid": grid_rows})
-                print(f"dim {dim} fold {fold}: best C={c} gamma={gamma} "
+                fold_rows.append({"fold": fold_no, "grid": grid_rows})
+                print(f"dim {dim} fold {fold_no}: best C={c} gamma={gamma} "
                       f"inner_group_ba={inner_score:.4f}", flush=True)
                 continue
             model = make_pipeline(
@@ -150,7 +151,7 @@ def main() -> int:
             model.fit(x[fit_idx_final], y[fit_idx_final])
             pred = model.predict(x[test])
             row = metrics(y[test], pred, groups[test])
-            row.update({"fold": args.fold or fold, "C": c, "gamma": gamma,
+            row.update({"fold": fold_no, "C": c, "gamma": gamma,
                         "inner_group_ba": inner_score,
                         "sampled_windows": int(len(sampled)),
                         "fit_windows": int(len(fit_idx_final))})
@@ -177,7 +178,7 @@ def main() -> int:
                     lr_row["group_macro_balanced_accuracy"])
                 row["logreg_window_accuracy"] = lr_row["window_accuracy"]
             fold_rows.append(row)
-            print(f"dim {dim} fold {fold}: C={c} gamma={gamma} "
+            print(f"dim {dim} fold {fold_no}: C={c} gamma={gamma} "
                   f"group_ba={row['group_macro_balanced_accuracy']:.4f}", flush=True)
         if args.grid_only:
             cs = sorted({r["C"] for fold in fold_rows for r in fold["grid"]})
@@ -216,7 +217,7 @@ def main() -> int:
             "folds": fold_rows,
             "seconds": round(time.time() - started, 1),
         }
-        # Write after each width so a long 120-D pass cannot lose the 41-D result.
+        # Write after each width so a long run keeps completed results.
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=1),
                                encoding="utf-8")

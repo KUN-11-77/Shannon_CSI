@@ -3,7 +3,8 @@
 
 A thick green line at 0.8 for PERSON and 0.2 for EMPTY, with the same Chinese
 labels and title as the course display.  The model is selected with --bundle;
-the default is the final 132-D + gate bundle.
+the default is the final 132-D model bundle.  This display shows the
+classifier output without the periodic gate.
 """
 from __future__ import annotations
 

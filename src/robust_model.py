@@ -1,4 +1,4 @@
-"""Shared model/scaler utilities for the frozen robust SVM bundles."""
+"""Shared model and scaler utilities for the frozen baseline bundles."""
 from __future__ import annotations
 
 import numpy as np
@@ -6,11 +6,11 @@ from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVC, LinearSVC
+from sklearn.svm import SVC
 
 
 class ClipStandardScaler(BaseEstimator, TransformerMixin):
-    """Standardize and clip, so one odd window cannot overflow a linear SVM."""
+    """Standardize and clip, so one odd window cannot dominate a linear model."""
 
     def __init__(self, clip: float = 12.0):
         self.clip = clip
@@ -37,9 +37,6 @@ def make_model(kind: str, c: float, gamma: float, scaler: str = "clip"):
     if kind == "rbf":
         return wrap(SVC(C=c, gamma=gamma, kernel="rbf", class_weight="balanced",
                        cache_size=1000, random_state=42, max_iter=50000))
-    if kind == "linear":
-        return wrap(LinearSVC(C=c, class_weight="balanced", dual="auto",
-                              max_iter=50000, random_state=42))
     if kind == "logreg":
         return wrap(LogisticRegression(C=c, class_weight="balanced",
                                        max_iter=5000, random_state=42))

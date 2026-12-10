@@ -22,10 +22,6 @@ from pathlib import Path
 import joblib
 import numpy as np
 import sklearn
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVC, LinearSVC
 
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
@@ -41,7 +37,7 @@ LAYOUTS = {"41": "0:41"}
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--view", choices=sorted(LAYOUTS), default="41")
-    p.add_argument("--model", choices=("rbf", "linear", "logreg"), default="rbf")
+    p.add_argument("--model", choices=("rbf", "logreg"), default="rbf")
     p.add_argument("--scaler", choices=("clip", "standard", "none"), default="clip")
     p.add_argument("--C", type=float, default=1.0)
     p.add_argument("--gamma", type=float, default=0.001)

@@ -18,13 +18,12 @@ Examples:
         --output results/compare.csv
 
     python src/live_compare.py --log "../数据集/发出给高校学生/公寓场景/<日志>.txt" \
-        --model teacher=... --model robust=...
+        --model teacher=... --model candidate=...
 """
 from __future__ import annotations
 
 import argparse
 import csv
-import json
 import math
 import os
 import sys
@@ -172,7 +171,8 @@ class MultiDetector:
         out = []
         for model in self.models:
             raw, val, state = model.push(full)
-            if self.gate_on and model.name == "robust":
+            # Keep the teacher baseline ungated so the two curves remain comparable.
+            if self.gate_on and not model.name.startswith("teacher"):
                 model.force_empty()
                 val, state = 0.0, 0
             out.append((model.name, raw, val, state))

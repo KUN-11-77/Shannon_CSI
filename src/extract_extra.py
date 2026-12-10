@@ -277,7 +277,7 @@ def main() -> int:
         "mean_ms_per_window_single_core": round(
             1000.0 * total_single_core / total_windows, 3),
         "feature_layout": {
-            "base": [0, 120], "old_extra": [120, 128],
+            "base": [0, 120], "periodic_summary": [120, 128],
             "E1_signal": [128, 138], "E2a_correlation": [138, 148],
             "E2b_multiscale_spectral": [148, 160],
         },

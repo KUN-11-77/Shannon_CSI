@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import json
 import os
-import re
 from pathlib import Path
 
 import matplotlib
@@ -508,6 +507,7 @@ def fig_learning_curve():
     save(fig, "fig_learning_curve")
 
 def fig_svm_grid():
+    """Heatmap of the five-fold mean inner validation score over C/gamma."""
     d = load(BASE / "results/reference/svm_grid_map.json")["dimensions"]["41"]
     matrix = np.asarray(d["mean_grid_group_ba"]) * 100
     cs = d["grid_C"]
@@ -537,6 +537,7 @@ def fig_svm_grid():
     save(fig, "fig_svm_grid")
 
 def table_classifier_compare():
+    """LaTeX table for the 120-D RBF-SVM vs logistic-regression comparison."""
     d = load(BASE / "results/reference/svm_tuning.json")["dimensions"]["120"]
     rows = [("RBF-SVM", d["mean_group_macro_balanced_accuracy"],
              d["mean_window_accuracy"]),
@@ -574,6 +575,7 @@ def table_reproduction():
     (TAB / "tab2_reproduction.tex").write_text("\n".join(lines), encoding="utf-8")
 
 def table_svm_course():
+    """LaTeX table with per-fold C/gamma and the course-dataset scores."""
     d = load(BASE / "results/reference/svm_tuning_course.json")
     folds = d["dimensions"]["41"]["folds"]
 
