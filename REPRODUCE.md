@@ -191,3 +191,13 @@ xelatex main.tex
 - 课程基线复现：课程原来的 228,920 个窗口，41 维 SVM，C=32，gamma=2；随机 8:2 为 90.82%，按组五折为 62.59%。
 
 三类数字不能直接比较。报告里的 93.79% 是 P1，99.63% 是 P2，0.96/1.77 次/小时是 P3。
+
+## 11. 附录 A 的困难场景适配（可选）
+
+附录 A 的时域加权实验不属于最终方案，由固定协议脚本生成：
+
+```bash
+python src/hard_case_stage1.py
+```
+
+脚本读取 `results/features160_all.npz`，输出 `results/hardcase/stage1_results.json` 和 `benchmark.npz`；报告表 13 的数字由该结果整理。
