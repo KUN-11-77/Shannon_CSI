@@ -19,8 +19,8 @@ Column layout
             spectral entropy, dominant frequency (Hz), low-band (<3.75 Hz)
             energy ratio, autocorrelation peak
 
-The first 128 columns are byte-identical to ``extract_full.py`` output; the
-smoke test verifies this.  Long windows use all available history (>= 80
+The first 128 columns keep the original 120-D amplitude layout plus the
+eight periodicity summaries.  Long windows use all available history (>= 80
 frames) so early windows are still emitted with the same label/order.
 """
 from __future__ import annotations

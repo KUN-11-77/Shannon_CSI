@@ -1,18 +1,13 @@
 #!/usr/bin/env python3
 """Train a frozen, no-on-site-calibration presence model.
 
-The default feature view (``spec120``) keeps the 120-D amplitude/temporal
-features and adds only the four 80-frame spectral aggregates.  It deliberately
-drops the eight 160/300-frame spectral aggregates that made the 132-D model
-sensitive to room geometry.
+The repository uses the 41-D view for the original course baseline:
+38 subcarrier variances plus mean, std and max.
 
 Examples:
-    python src/train_robust_svm.py --view spec120 --model rbf \
-        --C 1 --gamma 0.001 --per-group 1500 \
-        --output results/final/model_spec120_rbf.joblib
-    python src/train_robust_svm.py --view spec120 --model linear \
-        --C 0.01 --per-group 2500 \
-        --output results/final/model_spec120_linear.joblib
+    python src/train_robust_svm.py --view 41 --model rbf \
+        --C 32 --gamma 2 --per-group 2500 \
+        --output results/final/teacher41_72k.joblib
 """
 from __future__ import annotations
 
@@ -40,24 +35,12 @@ from src.robust_model import make_model, choose_thresholds, value_of  # noqa: E4
 # Live-side column spans.  These must reproduce ``build(view, x)`` exactly for
 # views that are simple column selections.  Derived views (block stats) are
 # not deployable with this simple span layout.
-LAYOUTS = {
-    "spec120": "0:120,148:152",
-    "spec8": "0:41,152:160",
-    "spec120_periodic": "0:120,120:128,148:152",
-    "spec120_quality": "0:120,128:138,148:152",
-    "spec120_corr": "0:120,138:148,148:152",
-    "spec120_all": "0:160",
-    "spec8_periodic": "0:41,120:128,152:160",
-    "spec8_corr": "0:41,138:148,152:160",
-    "spec8_all": "0:41,120:160",
-    "spec8_quality": "0:41,128:138,152:160",
-    "41": "0:41",
-}
+LAYOUTS = {"41": "0:41"}
 
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--view", choices=sorted(LAYOUTS), default="spec120")
+    p.add_argument("--view", choices=sorted(LAYOUTS), default="41")
     p.add_argument("--model", choices=("rbf", "linear", "logreg"), default="rbf")
     p.add_argument("--scaler", choices=("clip", "standard", "none"), default="clip")
     p.add_argument("--C", type=float, default=1.0)

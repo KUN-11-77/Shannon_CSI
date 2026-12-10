@@ -29,53 +29,13 @@ plt.rcParams.update({"font.sans-serif": ["Heiti TC", "STHeiti", "DejaVu Sans"],
 
 
 
-def short_group(name: str) -> str:
-    full = name
-    s = name.split("/")[-1]
-    scene = "公寓" if "公寓" in full else "小会议" if "小会议" in full else "穿墙" if "穿墙" in full else "?"
-    cond = "?"
-    for token, label in (("金属", "金属"), ("绿植", "绿植"),
-                         ("中间房间", "中间房"), ("二堵墙", "二堵墙"),
-                         ("一堵墙", "一堵墙"), ("木柜", "木柜"),
-                         ("视距", "视距"), ("穿门", "穿门"),
-                         ("薄墙", "薄墙"), ("厚墙", "厚墙"), ("2米", "2米"),
-                         ("未加干扰", "无干扰")):
-        if token in s:
-            cond = label
-            break
-    role = "无人" if ("无人" in s or "none" in s) else "有人"
-    pos = ""
-    for token, label in (("靠近AP", "近接入点"),
-                         ("靠近STA", "近终端"), ("室内STA", "室内终端"),
-                         ("室外AP", "室外接入点"), ("AP侧", "接入点侧"),
-                         ("STA侧", "终端侧"), ("1.5米", "1.5米")):
-        if token in s:
-            pos = label
-            break
-    return f"{scene} {cond} {role} {pos}".strip()
-
 def save(fig, name: str) -> None:
     fig.savefig(FIG / f"{name}.pdf")
-    fig.savefig(FIG / f"{name}.png", dpi=300)
     plt.close(fig)
     print("wrote", name)
 
-
 def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
-
-
-def per_fold_from_log(path: Path, models=("rbf", "linear", "logreg")):
-    out = {m: {} for m in models}
-    if not path.exists():
-        return out
-    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-        m = re.match(r"fold (\d+) (\w+):.*outer_group=([0-9.]+)", line)
-        if m and m.group(2) in out:
-            out[m.group(2)][int(m.group(1))] = float(m.group(3))
-    return out
-
-
 
 def fig_svm():
     from matplotlib.lines import Line2D
@@ -115,7 +75,6 @@ def fig_svm():
     ax.set_title("径向基核支持向量机示意", fontsize=10)
     save(fig, "fig_svm")
 
-
 def fig_logreg():
     from sklearn.datasets import make_blobs
     from sklearn.linear_model import LogisticRegression
@@ -154,7 +113,6 @@ def fig_logreg():
     ax2.set_ylim(-0.02, 1.02)
     fig.tight_layout(w_pad=2.0)
     save(fig, "fig_logreg")
-
 
 def fig_csi_example():
     import sys
@@ -214,7 +172,6 @@ def fig_csi_example():
     fig.tight_layout(rect=(0, 0.07, 1, 0.94))
     save(fig, "fig_csi_example")
 
-
 def fig_csi_preprocess():
     import sys
     sys.path.insert(0, str(BASE))
@@ -272,36 +229,6 @@ def fig_csi_preprocess():
     fig.tight_layout(w_pad=2.0)
     save(fig, "fig_csi_preprocess")
 
-
-def fig_event_threshold():
-    labels = ["训练内\n平衡模式", "按组留出\n默认阈值", "按组留出\n99.9% 分位"]
-    fa = np.array([1.28, 51.20, 6.42])
-    pos = np.array([93.3, 85.4, 80.7])
-    colors = ["#8da0cb", "#4a6fa5", "#b8c4dd"]
-    fig, axes = plt.subplots(2, 1, figsize=(6.4, 5.0), sharex=True)
-    ax = axes[0]
-    bars = ax.bar(labels, fa, color=colors, width=0.55, edgecolor="white")
-    ax.set_yscale("log")
-    ax.set_ylabel("无人误报事件率\n（次/小时，对数刻度）")
-    ax.set_title("(a) 无人环境：误报事件率越低越好", fontsize=9)
-    for bar, v in zip(bars, fa):
-        ax.text(bar.get_x() + bar.get_width() / 2, v * 1.15,
-                f"{v:.2f}", ha="center", va="bottom", fontsize=8)
-    ax.set_ylim(0.8, 120)
-    ax.grid(axis="y", alpha=0.25)
-    ax = axes[1]
-    bars = ax.bar(labels, pos, color=colors, width=0.55, edgecolor="white")
-    ax.set_ylim(0, 105)
-    ax.set_ylabel("有人正状态比例（%）")
-    ax.set_title("(b) 有人环境：正状态比例越高越好", fontsize=9)
-    for bar, v in zip(bars, pos):
-        ax.text(bar.get_x() + bar.get_width() / 2, v + 1.5,
-                f"{v:.1f}%", ha="center", va="bottom", fontsize=8)
-    ax.grid(axis="y", alpha=0.25)
-    fig.tight_layout(h_pad=1.6)
-    save(fig, "fig_event_threshold")
-
-
 def fig_failure_timeseries():
     import sys
     sys.path.insert(0, str(BASE))
@@ -334,24 +261,6 @@ def fig_failure_timeseries():
                frameon=False, fontsize=8)
     fig.tight_layout(rect=(0, 0.07, 1, 1))
     save(fig, "fig_failure_timeseries")
-
-
-def fig_feature_upgrade():
-    labels = ["120 维", "132 维", "152 维"]
-    values = np.array([91.80, 93.36, 93.55])
-    fig, ax = plt.subplots(figsize=(5.6, 3.4))
-    bars = ax.bar(labels, values, color=["#8da0cb", "#6f8fbd", "#4a6fa5"],
-                  width=0.52, edgecolor="white")
-    ax.set_ylim(90.5, 94.2)
-    ax.set_ylabel("按组平衡准确率（%）")
-    ax.set_title("不同特征组合的按组五折结果", fontsize=9)
-    for bar, v in zip(bars, values):
-        ax.text(bar.get_x() + bar.get_width() / 2, v + 0.05,
-                f"{v:.2f}%", ha="center", va="bottom", fontsize=8)
-    ax.grid(axis="y", alpha=0.25)
-    fig.tight_layout()
-    save(fig, "fig_feature_upgrade")
-
 
 def fig_gate_spectrum():
     import sys
@@ -390,33 +299,6 @@ def fig_gate_spectrum():
     fig.tight_layout()
     save(fig, "fig_gate_spectrum")
 
-
-def fig_gate_effect():
-    labels = ["全部空房", "金属转动", "静态空房"]
-    before = np.array([9.15, 60.4, 1.00])
-    after = np.array([1.61, 7.8, 1.00])
-    x = np.arange(len(labels))
-    fig, ax = plt.subplots(figsize=(6.2, 3.4))
-    ax.bar(x - 0.18, before, width=0.34, color="#8da0cb",
-           edgecolor="white", label="门控前")
-    ax.bar(x + 0.18, after, width=0.34, color="#4a6fa5",
-           edgecolor="white", label="门控后")
-    ax.set_yscale("log")
-    ax.set_xticks(x)
-    ax.set_xticklabels(labels)
-    ax.set_ylabel("事件率（次/小时，对数刻度）")
-    ax.set_title("周期门控前后的空房事件率", fontsize=9)
-    for xi, b, a in zip(x, before, after):
-        ax.text(xi - 0.18, b * 1.15, f"{b:.2f}", ha="center", va="bottom",
-                fontsize=7.5)
-        ax.text(xi + 0.18, a * 1.15, f"{a:.2f}", ha="center", va="bottom",
-                fontsize=7.5)
-    ax.legend(fontsize=8, frameon=False)
-    ax.grid(axis="y", alpha=0.25)
-    fig.tight_layout()
-    save(fig, "fig_gate_effect")
-
-
 def fig_failure_full():
     labels = ["公寓 中间房 有人", "小会议 金属 无人", "穿墙 薄墙 无人",
               "公寓 木柜 有人", "小会议 有人1近STA", "小会议 有人2近AP"]
@@ -435,7 +317,6 @@ def fig_failure_full():
     fig.tight_layout()
     save(fig, "fig_failure_full")
 
-
 def fig_feature_upgrade_full():
     labels = ["幅度统计", "频谱增强", "全特征"]
     values = np.array([91.50, 93.79, 92.07])
@@ -451,7 +332,6 @@ def fig_feature_upgrade_full():
     ax.grid(axis="y", alpha=0.25)
     fig.tight_layout()
     save(fig, "fig_feature_upgrade_full")
-
 
 def fig_csi_principle():
     from matplotlib.patches import (Arc, Circle, FancyArrowPatch,
@@ -548,7 +428,6 @@ def fig_csi_principle():
     fig.tight_layout()
     save(fig, "fig_csi_principle")
 
-
 def fig_pipeline():
     from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
     fig, ax = plt.subplots(figsize=(8.2, 3.0))
@@ -587,32 +466,6 @@ def fig_pipeline():
             fontsize=8, color="#444444")
     save(fig, "fig0_pipeline")
 
-def fig_dataset():
-    inv = load(BASE / "results/baseline/inventory.json")
-    scenes = inv["scenes"]
-    names = list(scenes)
-    pos = [scenes[s]["positive"] for s in names]
-    neg = [scenes[s]["negative"] for s in names]
-    hours = [scenes[s]["seconds"] / 3600 for s in names]
-    fig, ax = plt.subplots(figsize=(5.2, 3.0))
-    x = np.arange(len(names))
-    ax.bar(x, pos, 0.6, label="有人", color="#d95f02")
-    ax.bar(x, neg, 0.6, bottom=pos, label="无人", color="#7570b3")
-    for i, h in enumerate(hours):
-        ax.text(i, pos[i] / 2, f"{pos[i]} 份", ha="center", va="center",
-                fontsize=8, color="white")
-        ax.text(i, pos[i] + neg[i] / 2, f"{neg[i]} 份", ha="center", va="center",
-                fontsize=8, color="white")
-        ax.text(i, pos[i] + neg[i] + 0.8,
-                f"共 {pos[i] + neg[i]} 份 / {h:.1f} 小时", ha="center", fontsize=8)
-    ax.set_xticks(x, names)
-    ax.set_ylabel("日志数")
-    ax.set_ylim(0, 31)
-    ax.set_title("三类场景的日志数量与采集时长", fontsize=10)
-    ax.legend(frameon=False, loc="upper right")
-    save(fig, "fig1_dataset")
-
-
 def fig_reproduction():
     r = load(BASE / "results/baseline/teacher_baseline/teacher_baseline_result.json")
     labels = ["随机 8:2", "按组五折"]
@@ -637,370 +490,6 @@ def fig_reproduction():
               ncol=2, fontsize=8)
     save(fig, "fig2_reproduction")
 
-
-def fig_features():
-    scores = {
-        "41 维": load(BASE / "results/model_screen_41_logreg.json"),
-        "120 维": load(BASE / "results/model_screen_120_logreg.json"),
-    }
-    fig, ax = plt.subplots(figsize=(5.8, 3.2))
-    x = np.arange(1, 6)
-    w = 0.36
-    stored = []
-    for name, data, color, off in (
-            ("41 维", scores["41 维"], "#999999", -w / 2),
-            ("120 维", scores["120 维"], "#1b9e77", w / 2)):
-        vals = [f["models"]["logreg"]["group_macro_balanced_accuracy"] * 100
-                for f in sorted(data["folds"], key=lambda f: f["fold"])]
-        stored.append((name, vals))
-        ax.bar(x + off, vals, w, label=name, color=color)
-        for xi, v in zip(x, vals):
-            ax.text(xi + off, v + 1.2, f"{v:.1f}", ha="center", fontsize=7)
-    ax.set_xticks(x, ["第 1 折", "第 2 折", "第 3 折", "第 4 折", "第 5 折"])
-    ax.set_ylim(0, 112)
-    ax.set_ylabel("按组平衡准确率（%）")
-    ax.set_title("补充时间结构特征后，五折均有提升", fontsize=10)
-    ax.text(0.02, 0.97,
-            f"均值：41 维 {np.mean(stored[0][1]):.2f}%，"
-            f"120 维 {np.mean(stored[1][1]):.2f}%",
-            transform=ax.transAxes, va="top", fontsize=8)
-    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.13),
-              ncol=2, fontsize=8)
-    save(fig, "fig3_features")
-
-
-def fig_models():
-    svm = load(BASE / "results/baseline/optimization_stage2/expanded120.json")
-    log = load(BASE / "results/model_screen_120_logreg.json")
-    svm_vals = [f["tuned"]["group_macro_balanced_accuracy"] * 100 for f in svm["folds"]]
-    log_vals = [f["models"]["logreg"]["group_macro_balanced_accuracy"] * 100
-                for f in log["folds"]]
-    fig, ax = plt.subplots(figsize=(5.8, 3.2))
-    x = np.arange(1, 6)
-    w = 0.36
-    ax.bar(x - w / 2, svm_vals, w, label="改进支持向量机", color="#1b9e77")
-    ax.bar(x + w / 2, log_vals, w, label="逻辑回归", color="#d95f02")
-    for off, vals in ((-w / 2, svm_vals), (w / 2, log_vals)):
-        for xi, v in zip(x, vals):
-            ax.text(xi + off, v + 0.6, f"{v:.1f}", ha="center", fontsize=7)
-    ax.set_xticks(x, ["第 1 折", "第 2 折", "第 3 折", "第 4 折", "第 5 折"])
-    ax.set_ylim(60, 106)
-    ax.set_xlabel("外层折")
-    ax.set_ylabel("按组平衡准确率（%）")
-    ax.set_title("逻辑回归均值略高，第 4 折两者都明显下降", fontsize=10)
-    ax.text(0.02, 0.97,
-            f"均值：支持向量机 {np.mean(svm_vals):.2f}%，"
-            f"逻辑回归 {np.mean(log_vals):.2f}%",
-            transform=ax.transAxes, va="top", fontsize=8)
-    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.13),
-              ncol=2, fontsize=8)
-    save(fig, "fig4_models")
-
-
-def fig_search():
-    grid = load(BASE / "results/baseline/optimization_stage2/expanded120.json")
-    bayes = load(BASE / "results/baseline/optimization_stage2/bayes120.json")
-    trials = [t["inner_group_macro_ba"] for t in grid["folds"][0]["trials"]]
-    # average best-so-far over random orderings of the grid
-    rng = np.random.default_rng(42)
-    curves = []
-    for fold in grid["folds"]:
-        s = np.asarray([t["inner_group_macro_ba"] for t in fold["trials"]])
-        curves.append(np.mean([np.maximum.accumulate(rng.permutation(s))
-                               for _ in range(200)], axis=0))
-    grid_curve = np.mean(curves, axis=0) * 100
-    bayes_curve = np.mean([np.asarray([h["best_so_far"] for h in f["history"]])
-                           for f in bayes["folds"]], axis=0) * 100
-    fig, ax = plt.subplots(figsize=(5.2, 3.0))
-    ax.plot(np.arange(1, len(grid_curve) + 1), grid_curve, label="网格（48 点）",
-            color="#7570b3", lw=1.7)
-    ax.plot(np.arange(1, len(bayes_curve) + 1), bayes_curve,
-            label="贝叶斯（48 次）", color="#d95f02", lw=1.7)
-    ax.set_xlabel("内层交叉验证评估次数")
-    ax.set_ylabel("内层按组平衡准确率均值（%）")
-    ax.legend(frameon=False, loc="lower right")
-    save(fig, "fig5_search")
-
-
-def fig_failure():
-    data = load(BASE / "results/model_screen_120_logreg.json")
-    fold4 = [f for f in data["folds"] if f["fold"] == 4][0]["models"]["logreg"]
-    groups = fold4["per_group"]
-    order = np.argsort([g["correct_fraction"] for g in groups])[::-1]
-    groups = [groups[i] for i in order]
-    names = [short_group(g["group"]) for g in groups]
-    vals = [g["correct_fraction"] * 100 for g in groups]
-    colors = ["#d95f02" if g["label"] == 1 else "#7570b3" for g in groups]
-    fig, ax = plt.subplots(figsize=(7.0, 3.2))
-    ax.barh(range(len(names)), vals, color=colors)
-    for i, v in enumerate(vals):
-        ax.text(v + 1.5, i, f"{v:.0f}", va="center", fontsize=8)
-    ax.set_yticks(range(len(names)), names, fontsize=8)
-    ax.set_xlabel("逐组正确率（%）")
-    ax.set_xlim(0, 112)
-    ax.set_title("第 4 折只有两个测试组的正确率明显偏低", fontsize=10)
-    from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color="#d95f02", label="有人"),
-                       Patch(color="#7570b3", label="无人")],
-              frameon=False, loc="upper right", fontsize=8)
-    save(fig, "fig6_failure")
-
-
-def fig_learning():
-    d = load(BASE / "results/learning_curve_verified.json")
-    sizes = [int(k) for k in d["summary"]]
-    ba = [d["summary"][str(s)]["group_macro_balanced_accuracy"] * 100 for s in sizes]
-    folds = sorted({r["fold"] for r in d["folds"]})
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(7.0, 3.2))
-    ax.plot(sizes, ba, "o-", color="#1b9e77", lw=1.8, ms=5, label="五折均值")
-    for s, v in zip(sizes, ba):
-        if s in (2000, 100000, 1600000):
-            ax.text(s, v + 0.1, f"{v:.2f}", ha="center", fontsize=7)
-    ax.axvline(100000, color="#d95f02", ls="--", lw=1.0)
-    ax.text(110000, min(ba) + 0.05, "采用 10 万窗口",
-            color="#d95f02", fontsize=8, va="bottom", ha="left")
-    ax.set_xscale("log")
-    ax.set_xlabel("训练窗口数")
-    ax.set_ylabel("按组平衡准确率（%）")
-    ax.set_ylim(min(ba) - 0.25, max(ba) + 0.55)
-    ax.set_title("(a) 五折均值", fontsize=9)
-    ends = []
-    for fold in folds:
-        by_size = {r["requested_size"]: r["group_macro_balanced_accuracy"] * 100
-                   for r in d["folds"] if r["fold"] == fold}
-        line, = ax2.plot(sizes, [by_size[s] for s in sizes], "-o", lw=1.0, ms=3,
-                         alpha=0.85)
-        ends.append((by_size[sizes[-1]], fold, line.get_color()))
-    ax2.axvline(100000, color="#d95f02", ls="--", lw=1.0)
-    ax2.set_xscale("log")
-    ax2.set_xlabel("训练窗口数")
-    ax2.set_title("(b) 各折", fontsize=9)
-    ends.sort()
-    placed = []
-    for y, fold, color in ends:
-        label_y = max(y, placed[-1] + 1.9) if placed else y
-        placed.append(label_y)
-        ax2.text(1.85e6, label_y, f"第 {fold} 折", fontsize=7,
-                 va="center", ha="left", color=color)
-    ax2.set_xlim(1.5e3, 5.0e6)
-    fig.tight_layout()
-    save(fig, "fig7_learning")
-
-
-def fig_event():
-    d = load(BASE / "results/fold_event_eval_full.json")
-    groups = [g for f in d["folds"] for g in f["groups"]]
-    empty = [g for g in groups if g["label"] == 0]
-    person = [g for g in groups if g["label"] == 1]
-    empty = sorted(empty, key=lambda g: -g["state_rises_per_hour"])
-    person = sorted(person, key=lambda g: g["positive_fraction"])
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.2, 4.7))
-    fig.suptitle("按组留出的逐组事件结果", fontsize=11)
-    empty_vals = [g["state_rises_per_hour"] for g in empty]
-    ax1.barh(range(len(empty)), empty_vals, color="#7570b3")
-    for i, v in enumerate(empty_vals):
-        ax1.text(max(v, 0.02) * 1.3, i, f"{v:.1f}", va="center", fontsize=7)
-    ax1.set_yticks(range(len(empty)), [short_group(g["group"]) for g in empty],
-                   fontsize=7.5)
-    ax1.set_xlabel("每小时状态上升次数（按组留出）")
-    ax1.set_xscale("symlog", linthresh=1)
-    ax1.set_title("(a) 无人组：上升次数越低越好", fontsize=9)
-    ax1.set_xlim(0, max(empty_vals) * 2.2)
-    person_vals = [g["positive_fraction"] * 100 for g in person]
-    ax2.barh(range(len(person)), person_vals, color="#d95f02")
-    for i, v in enumerate(person_vals):
-        ax2.text(v + 1.5, i, f"{v:.0f}", va="center", fontsize=7)
-    ax2.set_yticks(range(len(person)), [short_group(g["group"]) for g in person],
-                   fontsize=7)
-    ax2.set_xlabel("正状态比例（%）")
-    ax2.set_xlim(0, 112)
-    ax2.set_title("(b) 有人组：正状态比例越高越好", fontsize=9)
-    fig.tight_layout(w_pad=3.2, rect=(0, 0, 1, 0.94))
-    save(fig, "fig8_event")
-
-
-def fig_curves():
-    meta = load(BASE / "results/event_replay_final_balanced.json")
-    wanted = {
-        "金属转动（无人）": "加金属设备",
-        "绿植摆动（无人）": "绿植",
-        "二堵墙中间房间（有人）": "中间房间",
-        "视距有人（近处）": "视距无遮挡_活动人员_在AP侧",
-    }
-    fig, axes = plt.subplots(2, 2, figsize=(8.6, 5.6), sharey=True)
-    fig.suptitle("四份典型日志的存在值曲线", fontsize=11)
-    for ax, (title, key) in zip(axes.ravel(), wanted.items()):
-        rec = next((r for r in meta["logs"] if key in r["file"]), None)
-        if rec is None:
-            ax.set_title(title + "（缺失）")
-            continue
-        arr = np.loadtxt(meta["csv"][rec["file"]], delimiter=",", skiprows=1)
-        t = np.arange(len(arr)) * 3 / 50.0
-        keep = t <= 240
-        ax.plot(t[keep], arr[keep, 1], color="#1b9e77", lw=0.9)
-        ax.fill_between(t[keep], 0, 100, where=arr[keep, 2] > 0,
-                        color="#d95f02", alpha=0.15, step="pre")
-        ax.axhline(25, color="#d95f02", ls="--", lw=0.8)
-        ax.axhline(17, color="#d95f02", ls=":", lw=0.8)
-        ax.set_title(title, fontsize=9)
-        ax.set_ylim(0, 105)
-        ax.set_xlabel("时间（秒）")
-        ax.set_ylabel("存在值")
-    fig.tight_layout(rect=(0, 0, 1, 0.96))
-    save(fig, "fig9_curves")
-
-
-def fig_operating():
-    d = load(BASE / "results/operating_sweep.json")
-    rows = d["grid"]
-    fig, ax = plt.subplots(figsize=(5.6, 3.4))
-    x = [r["empty_events_per_hour"] for r in rows]
-    y = [r["person_positive_fraction"] * 100 for r in rows]
-    ax.scatter(x, y, s=18, color="#4a6fa5", alpha=0.55, zorder=3)
-    ax.set_xscale("log")
-    ax.set_xlabel("每小时误报次数（训练内）")
-    ax.set_ylabel("有人正状态比例（%）")
-    ax.set_title("误报越低，检出越低", fontsize=10)
-    ax.text(0.02, 0.03, "每个点为一组阈值与迟滞参数", transform=ax.transAxes,
-            fontsize=8, color="#555555")
-    mode_names = {"balanced": "平衡模式", "sensitive": "高灵敏模式"}
-    offsets = {"balanced": (10, -18), "sensitive": (-8, -22)}
-    halign = {"balanced": "left", "sensitive": "right"}
-    for mode, color in (("balanced", "#d95f02"), ("sensitive", "#7570b3")):
-        cfg = load(BASE / "results/final/model.json")["modes"][mode]
-        cx = cfg["in_sample"]["empty_events_per_hour"]
-        cy = cfg["in_sample"]["person_positive_fraction"] * 100
-        ax.scatter([cx], [cy], marker="*", s=180, color=color, zorder=5)
-        ax.annotate(mode_names[mode], (cx, cy), textcoords="offset points",
-                    xytext=offsets[mode], ha=halign[mode], fontsize=8,
-                    color="#333333")
-    ax.set_ylim(44, 101)
-    save(fig, "fig10_operating")
-
-
-def table_dataset():
-    inv = load(BASE / "results/baseline/inventory.json")
-    lines = [r"\begin{tabular}{lrrrr}", r"\toprule",
-             r"场景 & 日志数 & 有人 & 无人 & 时长（小时） \\", r"\midrule"]
-    for name, s in inv["scenes"].items():
-        lines.append(f"{name} & {s['logs']} & {s['positive']} & {s['negative']} & "
-                     f"{s['seconds']/3600:.2f} \\\\")
-    lines += [r"\midrule",
-              f"合计 & {inv['logs']} & {inv['positive_logs']} & {inv['negative_logs']} & "
-              f"{inv['total_hours']:.2f} \\\\", r"\bottomrule", r"\end{tabular}"]
-    (TAB / "tab1_dataset.tex").write_text("\n".join(lines), encoding="utf-8")
-
-
-def table_reproduction():
-    r = load(BASE / "results/baseline/teacher_baseline/teacher_baseline_result.json")
-    rows = [("随机 8:2", r["protocol_random_8_2"]),
-            ("按组五折", r["protocol_grouped_5fold"])]
-    lines = [r"\begin{tabular}{lrr}", r"\toprule",
-             r"划分方式 & 准确率（\%） & 平衡准确率（\%） \\", r"\midrule"]
-    for name, m in rows:
-        lines.append(f"{name} & {m['accuracy']*100:.2f} & {m['balanced_accuracy']*100:.2f} \\\\")
-    lines += [r"\bottomrule", r"\end{tabular}"]
-    (TAB / "tab2_reproduction.tex").write_text("\n".join(lines), encoding="utf-8")
-
-
-def table_features():
-    specs = [("41 维", BASE / "results/model_screen_41_logreg.json"),
-             ("120 维", BASE / "results/model_screen_120_logreg.json")]
-    lines = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
-             r"特征 & 公寓召回 & 公寓误报 & 会议召回 & 会议误报 & 穿墙召回 & 穿墙误报 \\",
-             r"\midrule"]
-    for name, path in specs:
-        d = load(path)["summary"]["logreg"]
-        ps = d["per_scene"]
-        lines.append(
-            f"{name} & "
-            f"{ps['公寓场景']['positive_recall']*100:.1f} & "
-            f"{ps['公寓场景']['empty_false_alarm_rate']*100:.1f} & "
-            f"{ps['小会议室场景']['positive_recall']*100:.1f} & "
-            f"{ps['小会议室场景']['empty_false_alarm_rate']*100:.1f} & "
-            f"{ps['穿墙场景']['positive_recall']*100:.1f} & "
-            f"{ps['穿墙场景']['empty_false_alarm_rate']*100:.1f} \\\\")
-    lines += [r"\bottomrule", r"\end{tabular}"]
-    (TAB / "tab3_features.tex").write_text("\n".join(lines), encoding="utf-8")
-
-
-def table_models():
-    svm = load(BASE / "results/baseline/optimization_stage2/expanded120.json")
-    log = load(BASE / "results/model_screen_120_logreg.json")
-    rows = [
-        ("改进支持向量机", [f["tuned"]["group_macro_balanced_accuracy"] * 100
-                          for f in svm["folds"]]),
-        ("逻辑回归", [f["models"]["logreg"]["group_macro_balanced_accuracy"] * 100
-                                 for f in log["folds"]]),
-    ]
-    lines = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
-             r"模型 & 第 1 折 & 第 2 折 & 第 3 折 & 第 4 折 & 第 5 折 & 均值 \\", r"\midrule"]
-    for name, row in rows:
-        cells = " & ".join(f"{v:.1f}" for v in row)
-        lines.append(f"{name} & {cells} & {np.mean(row):.2f} \\\\")
-    lines += [r"\bottomrule", r"\end{tabular}"]
-    (TAB / "tab4_models.tex").write_text("\n".join(lines), encoding="utf-8")
-
-
-def table_search():
-    c = load(BASE / "results/baseline/optimization_stage2/search_comparison.json")
-    lines = [r"\begin{tabular}{lrrr}", r"\toprule",
-             r"方法 & 外层按组平衡准确率 & 内层最优@16 & 预算 \\", r"\midrule",
-             f"扩展网格 & {c['grid_outer_mean']*100:.2f} & "
-             f"{c['grid_inner_best_at_16']*100:.2f} & 48 \\\\",
-             f"贝叶斯（GP-EI） & {c['bayes_outer_mean']*100:.2f} & "
-             f"{c['bayes_inner_best_at_16']*100:.2f} & 48 \\\\",
-             r"\bottomrule", r"\end{tabular}"]
-    (TAB / "tab5_search.tex").write_text("\n".join(lines), encoding="utf-8")
-
-
-def table_event():
-    ins = load(BASE / "results/event_replay_final_balanced.json")["summary"]
-    oof = load(BASE / "results/fold_event_eval_full.json")["summary"]
-    strict_path = BASE / "results/fold_event_eval_strict.json"
-    lines = [r"\begin{tabular}{lrrrr}", r"\toprule",
-             r"设置 & 无人事件/小时 & 有人正状态比例 & 无人时长（小时） & 有人时长（小时） \\",
-             r"\midrule",
-             f"120 维模型，训练内（平衡模式） & {ins['empty_events_per_hour']:.2f} & "
-             f"{ins['person_mean_positive_fraction']*100:.1f}\\% & "
-             f"{ins['empty_hours']:.2f} & {ins['person_hours']:.2f} \\\\",
-             f"120 维模型，按组留出，默认阈值 & {oof['empty_events_per_hour']:.2f} & "
-             f"{oof['person_mean_positive_fraction']*100:.1f}\\% & "
-             f"{oof['empty_hours']:.2f} & {oof['person_hours']:.2f} \\\\"]
-    if strict_path.exists():
-        st = load(strict_path)["summary"]
-        lines.append(f"120 维模型，按组留出，99.9\\% 分位阈值 & {st['empty_events_per_hour']:.2f} & "
-                     f"{st['person_mean_positive_fraction']*100:.1f}\\% & "
-                     f"{st['empty_hours']:.2f} & {st['person_hours']:.2f} \\\\")
-    lines += [r"\bottomrule", r"\end{tabular}"]
-    (TAB / "tab6_event.tex").write_text("\n".join(lines), encoding="utf-8")
-
-
-
-def table_random():
-    teacher = load(BASE / "results/baseline/teacher_baseline/teacher_baseline_result.json")
-    r160 = load(BASE / "results/random_split_120_160.json")
-    rall = load(BASE / "results/random_split_120_all.json")
-    grouped = load(BASE / "results/model_screen_120_logreg.json")["summary"]["logreg"]
-    rows = [
-        ("41 维课程基线", "随机 8:2", teacher["protocol_random_8_2"]["accuracy"] * 100,
-         teacher["protocol_random_8_2"]["balanced_accuracy"] * 100, 228920),
-        ("120 维逻辑回归", "随机 8:2", r160["accuracy"] * 100,
-         r160["balanced_accuracy"] * 100, r160["windows_total"]),
-        ("120 维逻辑回归", "随机 8:2", rall["accuracy"] * 100,
-         rall["balanced_accuracy"] * 100, rall["windows_total"]),
-        ("120 维逻辑回归", "按组五折", grouped["window_accuracy"] * 100,
-         grouped["window_balanced_accuracy"] * 100, 9440),
-    ]
-    lines = [r"\begin{tabular}{llrrr}", r"\toprule",
-             r"设置 & 划分方式 & 窗口数 & 准确率（\%） & 平衡准确率（\%） \\", r"\midrule"]
-    for name, split, acc, ba, n in rows:
-        lines.append(f"{name} & {split} & {n:,} & {acc:.2f} & {ba:.2f} \\\\")
-    lines += [r"\bottomrule", r"\end{tabular}"]
-    (TAB / "tab7_random.tex").write_text("\n".join(lines), encoding="utf-8")
-
-
-
 def fig_learning_curve():
     d = load(BASE / "results/reference/learning_curve_verified.json")
     sizes = [int(s) for s in d["sizes"]]
@@ -1017,6 +506,29 @@ def fig_learning_curve():
     ax.grid(alpha=0.25)
     fig.tight_layout()
     save(fig, "fig_learning_curve")
+
+def table_dataset():
+    inv = load(BASE / "results/baseline/inventory.json")
+    lines = [r"\begin{tabular}{lrrrr}", r"\toprule",
+             r"场景 & 日志数 & 有人 & 无人 & 时长（小时） \\", r"\midrule"]
+    for name, s in inv["scenes"].items():
+        lines.append(f"{name} & {s['logs']} & {s['positive']} & {s['negative']} & "
+                     f"{s['seconds']/3600:.2f} \\\\")
+    lines += [r"\midrule",
+              f"合计 & {inv['logs']} & {inv['positive_logs']} & {inv['negative_logs']} & "
+              f"{inv['total_hours']:.2f} \\\\", r"\bottomrule", r"\end{tabular}"]
+    (TAB / "tab1_dataset.tex").write_text("\n".join(lines), encoding="utf-8")
+
+def table_reproduction():
+    r = load(BASE / "results/baseline/teacher_baseline/teacher_baseline_result.json")
+    rows = [("随机 8:2", r["protocol_random_8_2"]),
+            ("按组五折", r["protocol_grouped_5fold"])]
+    lines = [r"\begin{tabular}{lrr}", r"\toprule",
+             r"划分方式 & 准确率（\%） & 平衡准确率（\%） \\", r"\midrule"]
+    for name, m in rows:
+        lines.append(f"{name} & {m['accuracy']*100:.2f} & {m['balanced_accuracy']*100:.2f} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "tab2_reproduction.tex").write_text("\n".join(lines), encoding="utf-8")
 
 def main() -> int:
     fig_csi_principle()

@@ -44,7 +44,7 @@ from optimize_teacher_stage1 import group_splits  # noqa: E402
 from src.train_final import make_model, sample_windows  # noqa: E402
 
 OUT = BASE / "results/hardcase"
-CACHE = BASE / "results/features128_all.npz"
+CACHE = BASE / "results/features160_all.npz"
 FEATURE_COUNT = 120
 TRAIN_WINDOWS = 100_000
 GUARD = 300

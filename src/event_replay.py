@@ -65,7 +65,7 @@ def main() -> int:
     parser.add_argument("--bundle", type=Path,
                         default=BASE / "results/final/model.joblib")
     parser.add_argument("--cache", type=Path,
-                        default=BASE / "results/features128_all.npz")
+                        default=BASE / "results/features160_all.npz")
     parser.add_argument("--stride", type=int, default=3)
     parser.add_argument("--warmup", type=int, default=80)
     parser.add_argument("--output", type=Path,

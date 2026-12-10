@@ -46,14 +46,12 @@ src/
   train_final.py         训练 132 维模型
   live_teacher_window.py 老师同款绿色 0/1 窗口，可切换模型
   live_compare.py        同一串口流对比多个模型
-  live_web.py            浏览器版绿色波形
-  live_presence.py       离线回放和串口在线检测
   calibrate_live.py      本地分数/阈值校准
+  live_presence.py       串口/日志检测
 course_tools/            课程预处理工具和老师原始基线
 results/reference/       报告引用的规范结果 JSON
 results/final/           小体积模型元数据；.joblib 不入库
 report/                  LaTeX 源码、PDF、图表
-experiments/             一次性实验脚本和草稿（本地保留，不入库）
 ```
 
 共享模块放在仓库根目录：`csi_baseline.py`、`optimize_teacher_stage1.py`、`build_teacher_extended_features.py`、`stage1_teacher_baseline.py`。

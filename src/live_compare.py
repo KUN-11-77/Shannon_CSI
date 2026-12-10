@@ -13,11 +13,11 @@ model can be compared side by side on one serial port or one raw log.
 
 Examples:
     python src/live_compare.py --port /dev/cu.usbmodem11101 \
-        --model teacher=results/final/teacher41.joblib \
-        --model robust=results/final/model_spec120_linear.joblib \
-        --output results/live_20261210/compare.csv
+        --model teacher=results/final/teacher41_72k.joblib \
+        --model final=results/final/model132.joblib \
+        --output results/compare.csv
 
-    python src/live_compare.py --log results/live_20261210/raw/csi_x.txt \
+    python src/live_compare.py --log "../数据集/发出给高校学生/公寓场景/<日志>.txt" \
         --model teacher=... --model robust=...
 """
 from __future__ import annotations

@@ -126,13 +126,6 @@ python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
   --bundle results/final/model132.joblib
 ```
 
-浏览器版：
-
-```bash
-python src/live_web.py --port /dev/cu.usbmodem11301 \
-  --bundle results/final/model132.joblib
-```
-
 ## 8. 报告
 
 ```bash

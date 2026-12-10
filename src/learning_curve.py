@@ -64,7 +64,7 @@ def cap_test(test_idx: np.ndarray, groups: np.ndarray, cap: int,
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path,
-                        default=BASE / "results/features128_all.npz")
+                        default=BASE / "results/features160_all.npz")
     parser.add_argument("--feature-count", type=int, default=120)
     parser.add_argument("--model", choices=("rbf", "linear", "logreg"), default="logreg")
     parser.add_argument("--C", type=float, default=0.01)

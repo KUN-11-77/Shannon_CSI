@@ -30,7 +30,7 @@ from src.train_final import (balanced_groups, choose_thresholds,  # noqa: E402
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path,
-                        default=BASE / "results/features128_all.npz")
+                        default=BASE / "results/features160_all.npz")
     parser.add_argument("--feature-count", type=int, default=120)
     parser.add_argument("--columns", default=None,
                         help="column spans into the cache, e.g. 0:120,128:160")
