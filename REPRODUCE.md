@@ -153,7 +153,7 @@ python src/eval_gate_132.py \
 老师同款绿色 0/1 窗口：
 
 ```bash
-# 部署版：41 维 + 融合
+# 回退版：41 维 + 融合
 python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
   --bundle results/final/teacher41_72k.joblib
 
@@ -161,7 +161,7 @@ python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
 python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
   --bundle results/final/model_varspan_linear.joblib --no-fusion
 
-# 132 维
+# 最终方案：132 维
 python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
   --bundle results/final/model132.joblib
 ```
