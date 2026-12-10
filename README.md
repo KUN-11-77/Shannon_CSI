@@ -5,8 +5,7 @@
 项目最后得到三个不同层面的结论：
 
 1. **最终方案**：132 维逻辑回归 + 周期门控，按组五折 93.79%，随机 8:2 99.63%，模型 5.5 KB；部署前提是 2 米标准视距。
-2. **部署回退**：41 维 SVM + 时域融合，空房误报 0.057%，坐着/轻活动 100%，离开约 2.56 秒回落；几何不确定时更稳。
-3. **跨域研究**：82 维 varspan 的 LODO 最高，95.9%，但现场坐着只有 23%，不作为最终部署。
+2. **原始基线**：课程 41 维 SVM，随机 8:2 90.82%，按组五折 62.59%；加时域融合后可作为几何不确定时的回退。
 
 数据集指标和部署效果不是一回事，这三个结论要分开看。
 
@@ -20,15 +19,6 @@
 | 幅度统计 120 维 | 91.50% | 98.64% | 5.1 KB |
 | 频谱增强 132 维 | 93.79% | 99.63% | 5.5 KB |
 | 全特征 152 维 | 92.07% | 99.71% | 6.1 KB |
-| **82 维 varspan** | **95.2%** | 96.2% | 3.0 KB |
-
-82 维 varspan 的留一采集域 LODO BA 是 **95.9%**，老师 41 维是 79.0%。它只保留：
-
-```text
-41 维方差 + 38 维稳健 90–10 跨度 + 3 维汇总
-```
-
-去掉频谱、信号质量和周期特征后，跨房间指标反而更好。
 
 ## 部署结果
 
@@ -38,7 +28,6 @@
 |---|---:|---:|---:|
 | **132 维，2 米视距** | **空房 value 约 14** | **value 约 65** | **高** |
 | 41 维 + 时域融合 | 0.057% | 100% | 100% |
-| 82 维 varspan，阈值 92 | 0.041% | 23% | 高 |
 
 132 维是最终方案，前提是 2 米视距；41+融合作为几何不确定时的回退，离开延迟约 2.56 秒。
 
@@ -60,12 +49,6 @@
 - 慢速通道：最近 10 秒分数的 90% 分位 ≥50 锁存有人；连续 3 秒 <20 清除
 - 最终状态 = 快速通道 OR 慢速通道
 
-### 82 维 varspan（跨域研究）
-
-- 41 维方差 + 38 维稳健 90–10 跨度 + 3 维汇总
-- 线性 SVM，`C=0.01`，约 3 KB
-- 数据集跨域最好，但现场坐着分数低，不能单独作为验收方案
-
 ## 仓库结构
 
 ```text
@@ -74,9 +57,8 @@ src/
   diag_longwindow.py     门控用 1200 帧长时特征
   eval_report_full.py    全量按组五折 + 随机 8:2
   eval_gate_132.py       132 维周期门控事件评估
-  eval_lodo_event.py     82 维留一采集域评估
   eval_fusion.py         41 维时域融合事件评估
-  train_robust_svm.py    训练 41/82 维冻结模型
+  train_robust_svm.py    训练 41 维原始 SVM
   train_final.py         训练 132 维模型
   live_teacher_window.py 老师同款绿色 0/1 窗口，可切换模型
   live_fusion.py         41 维 + 时域融合实时检测
@@ -115,10 +97,6 @@ python src/diag_longwindow.py --all-logs --workers 8 --max-frames 0 \
 python src/train_robust_svm.py --view 41 --model rbf --C 32 --gamma 2 \
   --per-group 2500 --output results/final/teacher41_72k.joblib
 
-# 82 维 varspan（跨域研究）
-python src/train_robust_svm.py --view varspan --model linear --C 0.01 \
-  --per-group 5000 --output results/final/model_varspan_linear.joblib
-
 # 132 维（高精度对照）
 python src/train_final.py --cache results/features160_all.npz \
   --columns "0:120,148:160" --model logreg --C 0.01 \
@@ -131,10 +109,6 @@ python src/train_final.py --cache results/features160_all.npz \
 # 回退版：41 维 + 融合
 python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
   --bundle results/final/teacher41_72k.joblib
-
-# 82 维
-python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
-  --bundle results/final/model_varspan_linear.joblib --no-fusion
 
 # 132 维
 python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
@@ -162,5 +136,5 @@ RSSI：约 -35 ～ -60 dBm
 
 - 金属转动仍会误报，周期门控只能压制已知转速，不是独立留出验证。
 - 12 小时连续空房未验证；目前有 60 分钟现场空房记录。
-- 82 维数据集指标最好，但现场坐着分数低；132 维需要 2 米几何；41+融合是当前最稳部署。
+- 132 维需要 2 米几何；41+融合是几何不确定时的回退。
 - 数据集 95.9% 和现场效果不能直接互换，报告里已把这一点写成核心结论。

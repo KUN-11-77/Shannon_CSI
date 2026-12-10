@@ -41,7 +41,6 @@ from src.robust_model import make_model, choose_thresholds, value_of  # noqa: E4
 # views that are simple column selections.  Derived views (block stats) are
 # not deployable with this simple span layout.
 LAYOUTS = {
-    "varspan": "0:41,79:120",
     "spec120": "0:120,148:152",
     "spec8": "0:41,152:160",
     "spec120_periodic": "0:120,120:128,148:152",

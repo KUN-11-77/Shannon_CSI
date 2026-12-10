@@ -177,8 +177,6 @@ def build(name: str, x: np.ndarray) -> np.ndarray:
         # 120-D plus only the four aggregate spectral features most likely to
         # survive a room change; used for the 132-D ablation.
         return _concat([x[:, 0:120], x[:, 148:152]])
-    if name == "varspan":
-        return _concat([x[:, 0:41], x[:, 79:120]])
     if name == "vs_diff":
         return _concat([x[:, 0:41], x[:, 41:79], x[:, 79:120]])
     if name == "vs_quality":

@@ -38,7 +38,7 @@ canvas{display:block;width:100%;height:520px;background:#fff;border:1px solid #9
 .big{font-size:26px;font-weight:700}
 </style></head><body><div class="wrap">
 <h1>基于Wifi的人员存在感知检测</h1>
-<div class="meta">老师同款绿色高低电平 · 82 维 varspan · 实时 CSI</div>
+<div class="meta">老师同款绿色高低电平 · 132 维 · 实时 CSI</div>
 <canvas id="c" width="1200" height="520"></canvas>
 <div class="row"><div>状态：<span id="s" class="big" style="color:#18a558">EMPTY</span></div>
 <div>value：<span id="v" class="big">0.0</span></div>
@@ -131,7 +131,7 @@ def main() -> int:
     p.add_argument("--port", required=True)
     p.add_argument("--baudrate", type=int, default=921600)
     p.add_argument("--bundle", type=Path,
-                   default=BASE / "results/final/model_varspan_linear.joblib")
+                   default=BASE / "results/final/model132.joblib")
     p.add_argument("--http-port", type=int, default=8765)
     p.add_argument("--no-browser", action="store_true")
     args = p.parse_args()

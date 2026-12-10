@@ -33,7 +33,7 @@ def main() -> int:
     p.add_argument("--bundle", type=Path,
                    default=BASE / "results/final/teacher41_72k.joblib")
     p.add_argument("--no-fusion", action="store_true",
-                   help="use the bundle's own state only (for varspan)")
+                   help="use the bundle's own state only (no temporal fusion)")
     p.add_argument("--output", type=Path, default=None)
     p.add_argument("--max-seconds", type=float, default=0.0)
     args = p.parse_args()
