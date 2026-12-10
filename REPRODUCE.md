@@ -77,36 +77,7 @@ python src/eval_report_full.py \
 | 132 | 93.79% | 99.63% |
 | 152 | 92.07% | 99.71% |
 
-## 5. 41 维原始模型 + 时域融合
-
-训练轻量老师模型：
-
-```bash
-python src/train_robust_svm.py \
-  --view 41 --model rbf --C 32 --gamma 2 --per-group 2500 \
-  --output results/final/teacher41_72k.joblib
-```
-
-事件级融合评估：
-
-```bash
-python src/eval_fusion.py \
-  --teacher results/final/teacher41_72k.joblib \
-  --cache results/features160_all.npz \
-  --windows-per-file 2000 \
-  --output results/reference/fusion_event.json
-```
-
-预期：
-
-```text
-空房状态上升：约 16.4 次/小时
-有人覆盖率：约 87.4%
-现场坐着/轻活动：100%
-离开延迟：约 2.56 秒
-```
-
-## 6. 132 维模型和门控
+## 5. 132 维模型和门控
 
 训练：
 
@@ -128,12 +99,12 @@ python src/eval_gate_132.py \
   --output results/reference/gate_event.json
 ```
 
-## 7. 实时绿色窗口
+## 6. 实时绿色窗口
 
 老师同款绿色 0/1 窗口：
 
 ```bash
-# 回退版：41 维 + 融合
+# 原始基线：41 维
 python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
   --bundle results/final/teacher41_72k.joblib
 
@@ -149,14 +120,7 @@ python src/live_web.py --port /dev/cu.usbmodem11301 \
   --bundle results/final/model132.joblib
 ```
 
-单模型实时检测（不画图）：
-
-```bash
-python src/live_fusion.py --port /dev/cu.usbmodem11301 \
-  --bundle results/final/teacher41_72k.joblib
-```
-
-## 8. 部署要求
+## 7. 部署要求
 
 ```text
 距离：约 2 米视距
@@ -169,7 +133,7 @@ RSSI：约 -35 ～ -60 dBm
 
 近距离强信号会让 132 的空房 value 从约 14 抬到 94；这不是阈值问题，是采集几何超出了训练分布。
 
-## 9. 报告
+## 8. 报告
 
 ```bash
 python src/build_report_assets.py
@@ -180,7 +144,7 @@ xelatex main.tex
 
 需要 TeX Live，包含 ctex 和 fandol 字体。编译产物是 `report/main.pdf`。
 
-## 10. 口径说明
+## 9. 口径说明
 
 - P1 全量按组五折：2,269,887 个窗口，按采集组五折，固定 C=0.01。
 - P2 全量随机 8:2：同样的窗口，测试集 453,978 个。
