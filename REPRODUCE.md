@@ -144,7 +144,7 @@ python src/eval_report_full.py \
 | 132 | 93.79% | 99.63% |
 | 152 | 92.07% | 99.71% |
 
-128 维是最终部署方案；132 维是最高精度上界。
+124 维是最终部署方案；128 维和 132 维是更高精度对照。
 
 ## 6. 训练规模曲线（可选）
 
@@ -158,19 +158,9 @@ python src/learning_curve.py \
 
 对应报告图 9。全量跑完需要一些时间，可先减小 `--sizes` 做冒烟测试。
 
-## 7. 128 维最终模型和门控
+## 7. 124 维最终模型和门控
 
-训练最终部署模型（120 维幅度 + 80/160 帧频谱）：
-
-```bash
-python src/train_final.py \
-  --cache results/features160_all.npz \
-  --columns "0:120,148:156" \
-  --model logreg --C 0.01 --train-windows 100000 \
-  --output results/final/model128.joblib
-```
-
-124 维低时延对照：
+训练最终部署模型（120 维幅度 + 80 帧频谱）：
 
 ```bash
 python src/train_final.py \
@@ -178,6 +168,16 @@ python src/train_final.py \
   --columns "0:120,148:152" \
   --model logreg --C 0.01 --train-windows 100000 \
   --output results/final/model124.joblib
+```
+
+128 维高精度对照：
+
+```bash
+python src/train_final.py \
+  --cache results/features160_all.npz \
+  --columns "0:120,148:156" \
+  --model logreg --C 0.01 --train-windows 100000 \
+  --output results/final/model128.joblib
 ```
 
 132 维最高精度对照：
@@ -208,7 +208,7 @@ python src/eval_gate_132.py \
 
 `gate_event.json` 保存 132/152 对照；最终方案和时延消融使用 `latency_gate_event.json`。
 
-静态误报与进入确认扫描（报告 3.8.4 节）：
+128 维静态误报对照（最终方案为 124 维，非必需）：
 
 ```bash
 python src/tune_hysteresis.py --features 128   --enter-counts 8,15,20,25,30   --output results/reference/hysteresis_128.json
@@ -235,9 +235,9 @@ python src/latency_replay.py \
 python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
   --bundle results/final/teacher41_72k.joblib
 
-# 最终方案：128 维 + 周期门控
+# 最终方案：124 维 + 周期门控
 python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
-  --bundle results/final/model128.joblib --gate
+  --bundle results/final/model124.joblib --gate
 
 # 最高精度对照：132 维 + 周期门控
 python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
@@ -262,7 +262,7 @@ xelatex main.tex
 - P3 事件回放：按组五折，每折训练 5 万个窗口，步长 3，双阈值 8/15。
 - 课程基线复现：课程原来的 228,920 个窗口，41 维 SVM，C=32，gamma=2；随机 8:2 为 90.82%，按组五折为 62.59%。
 
-三类数字不能直接比较。最终方案 128 维的 92.69% 是 P1，99.42% 是 P2，1.61 次/小时是 P3；132 维上界的 93.79% 是 P1，99.63% 是 P2，1.77 次/小时是 P3。
+三类数字不能直接比较。最终方案 124 维的 90.99% 是 P1，99.03% 是 P2，2.57 次/小时是 P3；128 维的 92.69% 是 P1，99.42% 是 P2，1.61 次/小时是 P3。
 
 ## 11. 附录 A 的困难场景适配（可选）
 

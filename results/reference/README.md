@@ -17,10 +17,11 @@
 | `hysteresis_128.json` | `python src/tune_hysteresis.py --features 128` | 静态误报与进入确认扫描 |
 | `latency_ablation.md` | 由上述结果整理 | 3.7 节时延消融与取舍 |
 | `latency_demo.md` | 现场秒表记录 | 3.7.2 节现场时延 |
-| `live_128.json` | `src/live_presence.py` 回放一条日志 | 3.8.3 节的 316 窗/秒 |
+| `live_124.json` | `src/live_presence.py` 回放一条日志 | 3.8.3 节的 309 窗/秒 |
+| `live_128.json` | `src/live_presence.py` 回放一条日志 | 128 维对照的 316 窗/秒 |
 | `live_132.json` | `src/live_presence.py` 回放一条日志 | 132 维对照的 311 窗/秒 |
 | `learning_curve_verified.json` | `python src/learning_curve.py --cache results/features160_all.npz --feature-count 120 ...` | 图 9 训练规模曲线 |
 
-`full_protocol.json` 中 41/120/124/128/132/152 分别对应六组特征列。最终部署方案是 `feature_sets.128`，`feature_sets.132` 是最高精度上界。
+`full_protocol.json` 中 41/120/124/128/132/152 分别对应六组特征列。最终部署方案是 `feature_sets.124`，`feature_sets.128` 和 `feature_sets.132` 是更高精度对照。
 
 随机 8:2 使用 `train_test_split(test_size=0.2, random_state=42)`，测试集 453,978 个窗口。

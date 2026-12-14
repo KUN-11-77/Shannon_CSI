@@ -317,15 +317,15 @@ def fig_failure_full():
     save(fig, "fig_failure_full")
 
 def fig_feature_upgrade_full():
-    labels = ["幅度统计", "时延优化", "频谱增强", "全特征"]
-    values = np.array([91.50, 92.69, 93.79, 92.07])
-    fig, ax = plt.subplots(figsize=(6.4, 3.4))
+    labels = ["幅度统计", "低时延", "时延优化", "频谱增强", "全特征"]
+    values = np.array([91.50, 90.99, 92.69, 93.79, 92.07])
+    fig, ax = plt.subplots(figsize=(7.2, 3.4))
     bars = ax.bar(labels, values,
-                  color=["#8da0cb", "#5b8c5a", "#4a6fa5", "#b8c4dd"],
+                  color=["#8da0cb", "#e6a23c", "#5b8c5a", "#4a6fa5", "#b8c4dd"],
                   width=0.52, edgecolor="white")
-    ax.set_ylim(90.5, 94.5)
+    ax.set_ylim(90.0, 94.5)
     ax.set_ylabel("按组平衡准确率（%）")
-    ax.set_title("全量按组五折：四种特征方案", fontsize=9)
+    ax.set_title("全量按组五折：五种特征方案", fontsize=9)
     for bar, v in zip(bars, values):
         ax.text(bar.get_x() + bar.get_width() / 2, v + 0.05,
                 f"{v:.2f}%", ha="center", va="bottom", fontsize=8)
@@ -438,7 +438,7 @@ def fig_pipeline():
     top = [(1.0, 2.15, "信道状态信息\n228 个整数"),
            (3.0, 2.15, "38 个幅度\n子载波"),
            (5.0, 2.15, "Hampel 滤波\n+ 跳变剔除\n80 帧窗口"),
-           (7.0, 2.15, "128 维特征\n时序/频谱")]
+           (7.0, 2.15, "124 维特征\n时序/频谱")]
     bottom = [(7.0, 0.75, "标准化 +\n逻辑回归"),
               (5.0, 0.75, "0～100 校准\n→ 周期门控\n→ 双阈值"),
               (3.0, 0.75, "迟滞\n计数器"),

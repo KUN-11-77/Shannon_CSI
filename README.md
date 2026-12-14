@@ -4,7 +4,7 @@
 
 项目最后保留三个结果：
 
-1. **最终方案**：128 维逻辑回归 + 周期门控，按组五折 92.69%，随机 8:2 99.42%，模型 5.3 KB；受控退出时延 3.80 s。
+1. **最终方案**：124 维逻辑回归 + 周期门控，按组五折 90.99%，随机 8:2 99.03%，模型 5.2 KB；受控退出时延 2.28 s，满足离开 ≤3 s。
 2. **原始基线**：课程 41 维 SVM，随机 8:2 90.82%，按组五折 62.59%，作为最终方案的对照。
 3. **课程 SVM 网格搜索**：41 维 SVM 在课程同口径的 228,920 个窗口上做 20 组 C/gamma 搜索，五折窗口准确率从 62.59% 提高到 71.78%，组宏 BA 为 74.70%。
 
@@ -18,25 +18,25 @@
 |---|---:|---:|---:|
 | 41 维逻辑回归基线 | 71.13% | 84.37% | 2.6 KB |
 | 幅度统计 120 维 | 91.50% | 98.64% | 5.1 KB |
-| 低时延 124 维 | 90.99% | 99.03% | 5.2 KB |
-| 时延优化 128 维（最终） | 92.69% | 99.42% | 5.3 KB |
+| 低时延 124 维（最终） | 90.99% | 99.03% | 5.2 KB |
+| 时延优化 128 维 | 92.69% | 99.42% | 5.3 KB |
 | 频谱增强 132 维（上界） | 93.79% | 99.63% | 5.5 KB |
 | 全特征 152 维 | 92.07% | 99.71% | 6.1 KB |
 
 ## 方法
 
-### 128 维 + 门控（最终方案）
+### 124 维 + 门控（最终方案）
 
-- 120 维幅度统计与时间变化 + 8 维双尺度频谱（80/160 帧）
-- 逻辑回归，`C=0.01`，5.3 KB、129 参数
+- 120 维幅度统计与时间变化 + 4 维 80 帧频谱
+- 逻辑回归，`C=0.01`，5.2 KB、125 参数
 - 周期门控抑制金属转动，冷启动约 42 秒
-- 132 维另加 300 帧频谱，作为最高精度上界；它退出更慢，默认不部署
+- 128/132 维另加 160/300 帧频谱，精度更高但退出超过 3 s，作为对照
 
 ### 41 维原始基线（对照）
 
 - 41 维方差特征，RBF-SVM，`C=32, gamma=2`
 - 按课程原始流程做迟滞判决
-- 用于和 128 维方案对照
+- 用于和 124 维方案对照
 
 ## 仓库结构
 
@@ -50,7 +50,7 @@ src/
   tune_hysteresis.py     扫描进入/离开确认次数，分析静态误报与灵敏度
   tune_svm.py            课程 SVM 的 C/gamma 搜索
   train_robust_svm.py    训练 41 维原始 SVM
-  train_final.py         训练最终模型（128 维）
+  train_final.py         训练最终模型（124 维）
   live_teacher_window.py 老师同款绿色 0/1 窗口，可切换模型
   live_compare.py        同一串口流对比多个模型
   calibrate_live.py      本地分数/阈值校准
@@ -85,10 +85,10 @@ python src/diag_longwindow.py --all-logs --workers 8 --max-frames 0 \
 python src/train_robust_svm.py --view 41 --model rbf --C 32 --gamma 2 \
   --per-group 2500 --output results/final/teacher41_72k.joblib
 
-# 128 维（最终方案）
+# 124 维（最终方案）
 python src/train_final.py --cache results/features160_all.npz \
-  --columns "0:120,148:156" --model logreg --C 0.01 \
-  --train-windows 100000 --output results/final/model128.joblib
+  --columns "0:120,148:152" --model logreg --C 0.01 \
+  --train-windows 100000 --output results/final/model124.joblib
 ```
 
 实时绿色窗口：
@@ -98,9 +98,9 @@ python src/train_final.py --cache results/features160_all.npz \
 python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
   --bundle results/final/teacher41_72k.joblib
 
-# 128 维 + 门控（最终方案）
+# 124 维 + 门控（最终方案）
 python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
-  --bundle results/final/model128.joblib --gate
+  --bundle results/final/model124.joblib --gate
 ```
 
 报告在 [report/main.pdf](report/main.pdf)，源码是 [report/main.tex](report/main.tex)。

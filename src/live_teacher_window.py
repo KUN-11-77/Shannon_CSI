@@ -87,7 +87,7 @@ def main() -> int:
             frames += 1
             if out:
                 out.write(f"{frames},{parsed[1]:.1f},{value:.3f},{state}\n")
-            if time.monotonic() - last_draw >= 0.04:
+            if time.monotonic() - last_draw >= 0.20:
                 fig.reflash_figure(0.8 if state else 0.2)
                 last_draw = time.monotonic()
     except KeyboardInterrupt:
