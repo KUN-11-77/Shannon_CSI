@@ -133,16 +133,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path,
                         default=BASE / "results/features160_all.npz")
-    parser.add_argument("--feature-count", type=int, default=120)
-    parser.add_argument("--columns", default=None,
-                        help="column spans into the cache, e.g. 0:120,128:160")
+    parser.add_argument("--feature-count", type=int, default=124)
+    parser.add_argument("--columns", default="0:120,148:152",
+                        help="column spans into the cache; default is the final 124-D layout")
     parser.add_argument("--model", choices=("rbf", "logreg"), default="logreg")
     parser.add_argument("--C", type=float, default=0.01)
     parser.add_argument("--gamma", type=float, default=0.001)
     parser.add_argument("--train-windows", type=int, default=50000)
     parser.add_argument("--calib-fraction", type=float, default=0.2)
     parser.add_argument("--output", type=Path,
-                        default=BASE / "results/final/model128.joblib")
+                        default=BASE / "results/final/model124.joblib")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     started = time.time()

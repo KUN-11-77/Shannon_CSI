@@ -3,10 +3,10 @@
 
 A thick green line at 0.8 for PERSON and 0.2 for EMPTY, with the same Chinese
 labels and title as the course display.  The model is selected with --bundle;
-the default is the 128-D deployment model.  Pass --gate to apply the
-periodic-interference gate used by the final scheme.  The 132-D bundle is kept
-as the highest-accuracy reference; its extra 300-frame spectral block makes the
-exit edge slower.
+the default is the 124-D low-latency deployment model.  Pass --gate to apply the
+periodic-interference gate used by the final scheme.  The 128-D and 132-D bundles are kept
+as higher-accuracy references; their extra 160/300-frame spectral blocks make
+the exit edge slower.
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ def main() -> int:
     p.add_argument("--port", required=True)
     p.add_argument("--baudrate", type=int, default=921600)
     p.add_argument("--bundle", type=Path,
-                   default=BASE / "results/final/model128.joblib")
+                   default=BASE / "results/final/model124.joblib")
     p.add_argument("--output", type=Path, default=None)
     p.add_argument("--max-seconds", type=float, default=0.0)
     p.add_argument("--fullscreen", action="store_true")

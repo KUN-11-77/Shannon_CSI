@@ -16,6 +16,7 @@ Example:
     python src/latency_replay.py \
       --empty-log "../数据集/发出给高校学生/小会议室场景/<empty>.txt" \
       --person-log "../数据集/发出给高校学生/小会议室场景/<person>.txt" \
+      --model m124=results/final/model124.joblib \
       --model m128=results/final/model128.joblib \
       --model m132=results/final/model132.joblib \
       --output results/reference/latency_replay.csv
