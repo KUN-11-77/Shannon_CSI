@@ -59,6 +59,7 @@ course_tools/            课程预处理工具和老师原始基线
 results/reference/       报告引用的规范结果 JSON
 results/final/           小体积模型元数据；.joblib 不入库
 report/                  LaTeX 源码、PDF、图表
+demo/                    演示视频
 ```
 
 共享模块放在仓库根目录：`csi_baseline.py`、`optimize_teacher_stage1.py`、`build_teacher_extended_features.py`、`stage1_teacher_baseline.py`。
@@ -104,6 +105,10 @@ python src/live_teacher_window.py --port /dev/cu.usbmodem11301 \
 ```
 
 报告在 [report/main.pdf](report/main.pdf)，源码是 [report/main.tex](report/main.tex)。
+
+## 演示视频
+
+[观看/下载第三组演示视频](demo/group3_presence_demo.mp4)（MP4，约 2 分 34 秒，19 MB）。
 
 ## 数据与边界
 
